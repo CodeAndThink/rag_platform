@@ -1,0 +1,32 @@
+[
+  {
+    "question": "LLMLingua rút gọn prompt bằng cách nào?",
+    "calls": [
+      "router_fast",
+      "rag_answer",
+      "evidence_judge",
+      "rag_answer",
+      "evidence_judge"
+    ],
+    "status": "answered",
+    "answer": "LLMLingua thực hiện nén (compression) prompt bằng cách sử dụng các mô hình ngôn ngữ nhỏ đã được huấn luyện và căn chỉnh (như GPT‑2 Small hoặc LLaMA‑7B) để phát hiện và loại bỏ các token không quan trọng trong prompt. Kết quả là một prompt ngắn hơn, khó hiểu với con người nhưng vẫn được LLM lớn hiểu tốt, mà không cần huấn luyện thêm LLM chính.",
+    "rewritten": true,
+    "false_statement_removed": true,
+    "seconds": 31.44
+  },
+  {
+    "question": "What effect did query rewriting have at Taobao?",
+    "calls": [
+      "router_fast",
+      "rag_answer",
+      "evidence_judge",
+      "rag_answer",
+      "evidence_judge"
+    ],
+    "status": "answered",
+    "answer": "The query‑rewriting method implemented at Taobao markedly improved recall for long‑tail queries, which resulted in an increase in Gross Merchandise Volume (GMV).",
+    "rewritten": true,
+    "false_statement_removed": true,
+    "seconds": 23.46
+  }
+]

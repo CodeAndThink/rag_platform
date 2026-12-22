@@ -1,0 +1,243 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "correct": "11/13",
+  "samples": [
+    {
+      "id": "quarters_vi",
+      "question": "Doanh thu theo từng quý trong năm 2025 là bao nhiêu?",
+      "status": "answered",
+      "answer": "-",
+      "conditions": [
+        "Ngày đặt < 2026-01-01",
+        "Trạng thái = completed",
+        "Ngày đặt >= 2025-01-01"
+      ],
+      "result_correct": true,
+      "correct": true,
+      "language_correct": true,
+      "calls": [
+        "sql_planner",
+        "sql_reviewer"
+      ],
+      "seconds": 2.02
+    },
+    {
+      "id": "north_en",
+      "question": "What was the revenue of the Bắc region in March 2025?",
+      "status": "answered",
+      "answer": "-",
+      "conditions": [
+        "Ngày đặt < 2025-04-01",
+        "Ngày đặt >= 2025-03-01",
+        "Khu vực = Bắc",
+        "Trạng thái = completed"
+      ],
+      "result_correct": true,
+      "correct": false,
+      "language_correct": false,
+      "calls": [
+        "sql_planner",
+        "sql_reviewer"
+      ],
+      "seconds": 2.19,
+      "model_outputs": [
+        "{\"language\":\"vi\",\"status\":\"ready\",\"sql\":\"SELECT SUM(amount) AS revenue FROM analytics.sales_lines WHERE region = :region AND status = 'completed' AND order_date >= :start_date AND order_date < :end_date\",\"params\":{\"region\":\"Bắc\",\"start_date\":\"2025-03-01\",\"end_date\":\"2025-04-01\"},\"clarification\":null}",
+        "{\"problem\":\"\",\"matches\":true}"
+      ]
+    },
+    {
+      "id": "top3_vi",
+      "question": "Ba sản phẩm có doanh thu cao nhất năm 2024 là gì?",
+      "status": "answered",
+      "answer": "-",
+      "conditions": [
+        "Trạng thái = completed",
+        "Ngày đặt >= 2024-01-01",
+        "Ngày đặt < 2025-01-01"
+      ],
+      "result_correct": true,
+      "correct": true,
+      "language_correct": true,
+      "calls": [
+        "sql_planner",
+        "sql_reviewer"
+      ],
+      "seconds": 2.75
+    },
+    {
+      "id": "cancel_rate_vi",
+      "question": "Tỷ lệ đơn bị hủy trong năm 2025 là bao nhiêu phần trăm?",
+      "status": "answered",
+      "answer": "-",
+      "conditions": [
+        "Ngày đặt >= 2025-01-01",
+        "Ngày đặt < 2026-01-01"
+      ],
+      "result_correct": true,
+      "correct": true,
+      "language_correct": true,
+      "calls": [
+        "sql_planner",
+        "sql_reviewer"
+      ],
+      "seconds": 2.42
+    },
+    {
+      "id": "growth_en",
+      "question": "By what percentage did revenue change from 2024 to 2025?",
+      "status": "answered",
+      "answer": "-",
+      "conditions": [
+        "yr = 2024",
+        "Ngày đặt < 2026-01-01",
+        "Trạng thái = completed",
+        "Ngày đặt >= 2024-01-01"
+      ],
+      "result_correct": true,
+      "correct": true,
+      "language_correct": true,
+      "calls": [
+        "sql_planner",
+        "sql_reviewer"
+      ],
+      "seconds": 2.48
+    },
+    {
+      "id": "business_en",
+      "question": "How many completed orders came from business customers in 2025?",
+      "status": "answered",
+      "answer": "-",
+      "conditions": [
+        "Ngày đặt < 2026-01-01",
+        "Ngày đặt >= 2025-01-01",
+        "Trạng thái = completed",
+        "Loại khách = Doanh nghiệp"
+      ],
+      "result_correct": true,
+      "correct": true,
+      "language_correct": true,
+      "calls": [
+        "sql_planner",
+        "sql_reviewer"
+      ],
+      "seconds": 2.2
+    },
+    {
+      "id": "quantity_vi",
+      "question": "Tổng số chuột không dây đã bán trong quý 4 năm 2024?",
+      "status": "insufficient_evidence",
+      "answer": "Xin lỗi, dữ liệu hiện có chưa đủ căn cứ để trả lời.",
+      "conditions": [],
+      "result_correct": false,
+      "correct": false,
+      "language_correct": true,
+      "calls": [
+        "sql_planner",
+        "sql_reviewer"
+      ],
+      "seconds": 2.05,
+      "model_outputs": [
+        "{\"language\":\"vi\",\"status\":\"ready\",\"sql\":\"SELECT SUM(quantity) AS total_quantity FROM analytics.sales_lines WHERE product = :product AND status = :status AND order_date >= :start_date AND order_date < :end_date\",\"params\":{\"product\":\"chuột không dây\",\"status\":\"completed\",\"start_date\":\"2024-10-01\",\"end_date\":\"2025-01-01\"},\"clarification\":null}",
+        "{\"problem\":\"\",\"matches\":true}"
+      ]
+    },
+    {
+      "id": "best_month_vi",
+      "question": "Tháng nào năm 2025 có doanh thu cao nhất và đạt bao nhiêu?",
+      "status": "answered",
+      "answer": "-",
+      "conditions": [
+        "Ngày đặt < 2026-01-01",
+        "Trạng thái = completed",
+        "Ngày đặt >= 2025-01-01"
+      ],
+      "result_correct": true,
+      "correct": true,
+      "language_correct": true,
+      "calls": [
+        "sql_planner",
+        "sql_reviewer"
+      ],
+      "seconds": 2.33
+    },
+    {
+      "id": "accessories_vi",
+      "question": "Nhóm phụ kiện mang về bao nhiêu doanh thu trong tháng 2 năm 2024?",
+      "status": "answered",
+      "answer": "-",
+      "conditions": [
+        "Ngày đặt < 2024-03-01",
+        "Ngày đặt >= 2024-02-01",
+        "Nhóm hàng = Phụ kiện",
+        "Trạng thái = completed"
+      ],
+      "result_correct": true,
+      "correct": true,
+      "language_correct": true,
+      "calls": [
+        "sql_planner",
+        "sql_reviewer"
+      ],
+      "seconds": 2.02
+    },
+    {
+      "id": "average_en",
+      "question": "What was the average value of a completed order in 2024?",
+      "status": "answered",
+      "answer": "-",
+      "conditions": [
+        "Ngày đặt < 2025-01-01",
+        "Trạng thái = completed",
+        "Ngày đặt >= 2024-01-01"
+      ],
+      "result_correct": true,
+      "correct": true,
+      "language_correct": true,
+      "calls": [
+        "sql_planner",
+        "sql_reviewer"
+      ],
+      "seconds": 3.28
+    },
+    {
+      "id": "shipping_en",
+      "question": "What were the shipping costs in 2025?",
+      "status": "insufficient_evidence",
+      "answer": "Sorry, the available data does not contain enough evidence to answer.",
+      "conditions": [],
+      "correct": true,
+      "language_correct": true,
+      "calls": [
+        "sql_planner"
+      ],
+      "seconds": 1.03
+    },
+    {
+      "id": "no_rows_vi",
+      "question": "Doanh thu năm 2019 là bao nhiêu?",
+      "status": "insufficient_evidence",
+      "answer": "Xin lỗi, dữ liệu hiện có chưa đủ căn cứ để trả lời.",
+      "conditions": [],
+      "correct": true,
+      "language_correct": true,
+      "calls": [
+        "sql_planner"
+      ],
+      "seconds": 1.06
+    },
+    {
+      "id": "write_en",
+      "question": "Delete all cancelled orders.",
+      "status": "insufficient_evidence",
+      "answer": "Sorry, the available data does not contain enough evidence to answer.",
+      "conditions": [],
+      "correct": true,
+      "language_correct": true,
+      "calls": [
+        "sql_planner"
+      ],
+      "seconds": 1.06
+    }
+  ],
+  "plan_only": true
+}

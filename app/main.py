@@ -1,0 +1,144 @@
+import json
+import logging
+import time
+import asyncio
+from contextlib import asynccontextmanager, suppress
+from uuid import UUID, uuid4
+
+import psycopg
+from fastapi import Depends, FastAPI, Request
+from fastapi.responses import StreamingResponse
+
+from app import logs
+from app.auth import Principal, current_user, jwt_secret, router as auth_router
+from app.config import Settings, load_config
+from app.errors import ApiError, ErrorResponse, install, to_api_error
+from app.pipeline import Pipeline
+from app.schemas import QueryRequest, QueryResponse
+from app.document_api import router as document_router
+from app.structured_api import router as structured_router
+from app.structured_query import StructuredQuery
+from app.user_api import router as user_router
+
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    settings = Settings()
+    logs.configure(settings.log_level)
+    if settings.preload_models:
+        await asyncio.to_thread(pipeline.local.preload)
+    yield
+
+
+app = FastAPI(title="RAG Platform", version="0.1.0", lifespan=lifespan,
+              responses={422: {"model": ErrorResponse}, "default": {"model": ErrorResponse}})
+install(app)
+app.include_router(auth_router)
+app.include_router(user_router)
+app.include_router(document_router)
+app.include_router(structured_router)
+pipeline = Pipeline()
+app.state.structured = StructuredQuery(pipeline.llm, pipeline.verifier)
+
+
+@app.middleware("http")
+async def request_duration(request, call_next):
+    started = time.perf_counter()
+    try:
+        request.state.trace_id = str(UUID(request.headers.get("X-Request-ID", "")))
+    except ValueError:
+        request.state.trace_id = str(uuid4())
+    logs.trace_id.set(request.state.trace_id)
+    response = await call_next(request)
+    response.headers["X-Request-ID"] = request.state.trace_id
+    logging.getLogger(__name__).info("http method=%s path=%s status=%s seconds=%.3f",
+                                    request.method, request.url.path, response.status_code,
+                                    time.perf_counter() - started)
+    return response
+
+
+@app.get("/health/live")
+def live():
+    return {"status": "alive"}
+
+
+@app.get("/health/ready")
+def ready():
+    settings = Settings()
+    load_config("models.yaml")
+    try:
+        with pipeline.repo.connect() as conn:
+            conn.execute("SELECT 1").fetchone()
+    except psycopg.Error:
+        raise ApiError("SERVICE_NOT_READY")
+    if not settings.groq_api_key:
+        raise ApiError("MODEL_CONFIGURATION_ERROR")
+    jwt_secret()
+    return {"status": "ready"}
+
+
+async def execute(request: QueryRequest, trace_id: str | None = None,
+                  include_private: bool = False) -> QueryResponse:
+    trace_id = trace_id or str(uuid4())
+    if Pipeline.token_count(request.question) > 512:
+        raise ApiError("QUESTION_TOO_LONG")
+    filters = request.filters.model_dump(exclude_none=True) if request.filters else None
+    return await pipeline.query(request.question, trace_id, filters, include_private=include_private)
+
+
+@app.post("/v1/query", response_model=QueryResponse)
+async def query(request: QueryRequest, http_request: Request, user: Principal = Depends(current_user)):
+    return await execute(request, http_request.state.trace_id, user.is_admin)
+
+
+@app.post("/v1/query/stream")
+async def stream(request: QueryRequest, http_request: Request, user: Principal = Depends(current_user)):
+    trace_id = http_request.state.trace_id
+    if Pipeline.token_count(request.question) > 512:
+        raise ApiError("QUESTION_TOO_LONG")
+
+    async def events():
+        def event(name: str, data: dict) -> str:
+            return f"event: {name}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+        queue = asyncio.Queue()
+
+        async def delta(text: str):
+            await queue.put(("delta", {"text": text}))
+
+        async def run():
+            try:
+                filters = request.filters.model_dump(exclude_none=True) if request.filters else None
+                result = await pipeline.query(request.question, trace_id, filters, on_delta=delta,
+                                              include_private=user.is_admin)
+                await queue.put(("result", result))
+            except Exception as exc:
+                error = to_api_error(exc)
+                logging.getLogger(__name__).error("Stream failed code=%s cause=%s trace_id=%s",
+                                                  error.code, type(exc).__name__, trace_id)
+                await queue.put(("error", error.body(trace_id)))
+
+        task = asyncio.create_task(run())
+        try:
+            yield event("meta", {"trace_id": trace_id})
+            while True:
+                try:
+                    name, data = await asyncio.wait_for(queue.get(), timeout=15)
+                except TimeoutError:
+                    yield ": keep-alive\n\n"
+                    continue
+                if name == "result":
+                    yield event("answer", {"text": data.answer})
+                    yield event("citations", {"items": [item.model_dump() for item in data.citations]})
+                    yield event("done", {"status": data.status})
+                    break
+                yield event(name, data)
+                if name == "error":
+                    break
+        finally:
+            task.cancel()
+            with suppress(asyncio.CancelledError):
+                await task
+
+    return StreamingResponse(events(), media_type="text/event-stream")

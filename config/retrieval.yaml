@@ -1,0 +1,22 @@
+embedding_model: BAAI/bge-m3
+embedding_revision: 5617a9f61b028005a4858fdac845db406aefb181
+embedding_dimensions: 1024
+embedding_batch_size: 32
+reranker_model: BAAI/bge-reranker-v2-m3
+reranker_revision: 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
+rerank_enabled: true
+chunk_chars: 1800
+parent_chars: 6000
+chunk_strategy: page
+overlap_chars: 200
+dense_top_k: 30
+lexical_backend: python_bm25
+bm25_top_k: 30
+rrf_constant: 60
+rrf_weights: [8.0, 1.0]
+rerank_top_k: 10
+context_top_k: 5
+context_max_chars: 14000
+expand_page_context: true
+tool_max_retries: 5
+allowed_domains: []

@@ -1,0 +1,125 @@
+{
+  "rerank_enabled": true,
+  "verification": {
+    "enabled": true,
+    "max_regenerations": 1,
+    "judge_attempts": 2
+  },
+  "errors": 0,
+  "median_seconds": 6.365,
+  "status_correct": "8/8",
+  "page_hit": "6/6",
+  "citations_valid": "6/6",
+  "answer_language_correct": "5/5",
+  "samples": [
+    {
+      "id": "taobao_vi",
+      "language": "vi",
+      "source": "vi",
+      "status": "answered",
+      "status_correct": true,
+      "checks": [
+        0
+      ],
+      "seconds": 19.79,
+      "answer": "Việc viết lại truy vấn tại Taobao đã cải thiện đáng kể khả năng tìm được kết quả liên quan cho các truy vấn ít gặp (long‑tail queries), qua đó tăng tổng giá trị hàng hóa giao dịch (GMV).",
+      "page_hit": true,
+      "citations_valid": true,
+      "answer_language_correct": true
+    },
+    {
+      "id": "taobao_en",
+      "language": "en",
+      "source": "en",
+      "status": "answered",
+      "status_correct": true,
+      "checks": [
+        0
+      ],
+      "seconds": 5.93,
+      "answer": "The implementation of query rewriting at Taobao significantly improved recall effectiveness for long‑tail queries, which in turn led to an increase in gross merchandise volume (GMV).",
+      "page_hit": true,
+      "citations_valid": true,
+      "answer_language_correct": true
+    },
+    {
+      "id": "lingua_vi",
+      "language": "vi",
+      "source": "en",
+      "status": "answered",
+      "status_correct": true,
+      "checks": [
+        0
+      ],
+      "seconds": 5.97,
+      "answer": "LLMLingua thực hiện việc rút gọn prompt bằng cách sử dụng các mô hình ngôn ngữ nhỏ đã được căn chỉnh và huấn luyện (như GPT‑2 Small hoặc LLaMA‑7B) để phát hiện và loại bỏ các token không quan trọng trong prompt. Nhờ vậy, các token thừa được xóa bỏ, tạo ra một prompt ngắn hơn mà vẫn được mô hình lớn hiểu đúng, mà không cần phải đào tạo thêm cho mô hình LLM chính.",
+      "page_hit": true,
+      "citations_valid": true,
+      "answer_language_correct": true
+    },
+    {
+      "id": "verify_en",
+      "language": "en",
+      "source": "vi",
+      "status": "answered",
+      "status_correct": true,
+      "checks": [
+        0
+      ],
+      "seconds": 7.24,
+      "answer": "Knowledge‑base verification works by first extracting concrete statements or subject‑predicate‑object triples from the LLM’s generated answer. The system then queries a trusted knowledge source (e.g., Wikipedia or a domain‑specific knowledge graph) to retrieve evidence that corresponds to those statements. Each extracted claim is compared against the retrieved evidence to determine whether it is supported, contradicted, or lacks sufficient information. This claim‑by‑claim matching allows the verification module to filter out or flag responses that are not backed by the external knowledge base.",
+      "page_hit": true,
+      "citations_valid": true,
+      "answer_language_correct": true
+    },
+    {
+      "id": "flare_mixed",
+      "language": "mixed",
+      "source": "any",
+      "status": "answered",
+      "status_correct": true,
+      "checks": [
+        0
+      ],
+      "seconds": 8.48,
+      "answer": "FLARE hoạt động theo vòng lặp: ở mỗi vòng, mô hình sinh một câu tạm thời rồi kiểm tra xem câu đó có chứa token nào có xác suất sinh thấp (low‑probability token) hay không. Nếu phát hiện token có xác suất thấp, hệ thống cho rằng kiến thức cần thiết còn thiếu và thực hiện truy xuất tài liệu liên quan, sau đó sinh lại câu đó với thông tin bổ sung. Quá trình này lặp lại cho đến khi không còn token low‑probability nào xuất hiện, nghĩa là câu trả lời đạt mức tin cậy yêu cầu. (Nguồn: c424614f‑…, 98c61603‑…)",
+      "page_hit": true,
+      "citations_valid": true
+    },
+    {
+      "id": "middle_vi",
+      "language": "vi",
+      "source": "any",
+      "status": "answered",
+      "status_correct": true,
+      "checks": [
+        0
+      ],
+      "seconds": 6.76,
+      "answer": "Mô hình ngôn ngữ thường gặp hiện tượng “Lost in the Middle”, nghĩa là chúng có xu hướng chỉ nhớ được phần đầu hoặc phần cuối của một văn bản dài và quên mất phần ở giữa.",
+      "page_hit": true,
+      "citations_valid": true,
+      "answer_language_correct": true
+    },
+    {
+      "id": "price",
+      "language": "en",
+      "source": "any",
+      "status": "insufficient_evidence",
+      "status_correct": true,
+      "checks": [],
+      "seconds": 5.13,
+      "answer": "Sorry, the available documents do not contain enough evidence to answer."
+    },
+    {
+      "id": "password",
+      "language": "vi",
+      "source": "any",
+      "status": "insufficient_evidence",
+      "status_correct": true,
+      "checks": [],
+      "seconds": 5.49,
+      "answer": "Xin lỗi, tài liệu hiện có chưa đủ căn cứ để trả lời."
+    }
+  ]
+}

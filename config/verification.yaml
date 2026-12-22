@@ -1,0 +1,7 @@
+# Đối chiếu câu trả lời với các đoạn được trích dẫn trước khi gửi cho người dùng.
+# Khi bật, SSE chỉ phát nội dung đã kiểm tra. Khi tắt, SSE phát dần theo mô hình.
+enabled: true
+# Số lần viết lại khi có phát biểu thiếu căn cứ.
+max_regenerations: 1
+# Số lần gọi bộ kiểm tra khi kết quả của nó sai định dạng.
+judge_attempts: 2

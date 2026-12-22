@@ -1,0 +1,62 @@
+groq:
+  base_url: https://api.groq.com/openai/v1
+  timeout_seconds: 45
+  # Tổng số lần thử lại cho một lời gọi, tính chung cho mọi model.
+  max_retries: 3
+  # Groq yêu cầu chờ lâu hơn mức này thì chuyển sang model dự phòng và bỏ qua model đó tới khi có lượt lại.
+  max_wait_seconds: 20
+  # Thời gian bỏ qua một model không còn tồn tại.
+  missing_model_seconds: 3600
+  # Tham số riêng của model, ưu tiên hơn cấu hình từng vai trò.
+  model_options:
+    # Gói miễn phí chỉ cho 1.000 token đầu ra mỗi phút, phần suy luận sẽ dùng hết mức này.
+    qwen/qwen3.8-27b: {reasoning_effort: none}
+# USD cho 1 triệu token (đầu vào, đầu ra), theo tài liệu Groq ngày 2026-12-22. Chỉ dùng để ước tính.
+prices:
+  openai/gpt-oss-120b: [0.33, 0.71]
+  openai/gpt-oss-20b: [0.17, 0.36]
+  qwen/qwen3.8-27b: [0.80, 4.00]
+# fallback_models chỉ gồm model đã đạt bộ đo của vai trò đó. Xem docs/reports/PHASE8_REPORT.md trước khi thêm.
+models:
+  router_fast:
+    id: openai/gpt-oss-20b
+    temperature: 0.2
+    max_output_tokens: 512
+    prompt: config/prompts/query_classifier.md
+  rag_answer:
+    id: openai/gpt-oss-120b
+    fallback_models: [qwen/qwen3.8-27b]
+    temperature: 0.2
+    # SPEC giới hạn 512. Phần suy luận dùng chung hạn mức này, nên suy luận dài sẽ cắt câu trả lời (Groq trả lỗi 400).
+    max_output_tokens: 512
+    reasoning_effort: low
+    stream_reasoning_effort: low
+    prompt: config/prompts/rag_answer.md
+  evidence_judge:
+    id: openai/gpt-oss-20b
+    fallback_models: [qwen/qwen3.8-27b]
+    temperature: 0
+    max_output_tokens: 512
+    reasoning_effort: low
+    prompt: config/prompts/evidence_judge.md
+  sql_planner:
+    id: openai/gpt-oss-120b
+    fallback_models: [qwen/qwen3.8-27b]
+    temperature: 0
+    max_output_tokens: 512
+    reasoning_effort: low
+    prompt: config/prompts/sql_planner.md
+  sql_reviewer:
+    id: openai/gpt-oss-120b
+    fallback_models: [qwen/qwen3.8-27b]
+    temperature: 0
+    max_output_tokens: 512
+    reasoning_effort: low
+    prompt: config/prompts/sql_reviewer.md
+  sql_answer:
+    id: openai/gpt-oss-120b
+    fallback_models: [qwen/qwen3.8-27b]
+    temperature: 0
+    max_output_tokens: 512
+    reasoning_effort: low
+    prompt: config/prompts/sql_answer.md

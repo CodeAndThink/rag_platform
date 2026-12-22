@@ -1,0 +1,3 @@
+caption_model: Salesforce/blip-image-captioning-base
+caption_revision: 82a37760796d32b1411fe092ab5d4e227313294b
+max_new_tokens: 48

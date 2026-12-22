@@ -1,0 +1,70 @@
+[
+  {
+    "id": "q01", "question": "What are the three components of a typical RAG system?",
+    "expected_answer": "Indexing, retrieval and generation.",
+    "expected_sources": [{"document": "RAG_module.pdf", "page": 4}, {"document": "RAG_module_vi.pdf", "page": 4}],
+    "answerable": true, "language": "en"
+  },
+  {
+    "id": "q02", "question": "Một hệ thống RAG điển hình gồm ba thành phần nào?",
+    "expected_answer": "Lập chỉ mục, truy xuất và sinh.",
+    "expected_sources": [{"document": "RAG_module.pdf", "page": 4}, {"document": "RAG_module_vi.pdf", "page": 4}],
+    "answerable": true, "language": "vi"
+  },
+  {
+    "id": "q03", "question": "Modular RAG identifies how many main modules?",
+    "expected_answer": "Six: indexing, pre-retrieval, retrieval, post-retrieval, generation and orchestration.",
+    "expected_sources": [{"document": "RAG_module.pdf", "page": 5}, {"document": "RAG_module_vi.pdf", "page": 5}],
+    "answerable": true, "language": "en"
+  },
+  {
+    "id": "q04", "question": "Sáu mô đun chính của Modular RAG là gì?",
+    "expected_answer": "Lập chỉ mục, xử lý trước truy xuất, truy xuất, xử lý sau truy xuất, sinh và điều phối.",
+    "expected_sources": [{"document": "RAG_module.pdf", "page": 5}, {"document": "RAG_module_vi.pdf", "page": 5}],
+    "answerable": true, "language": "vi"
+  },
+  {
+    "id": "q05", "question": "Which two sparse retrieval methods are mentioned?",
+    "expected_answer": "TF-IDF and BM25.",
+    "expected_sources": [{"document": "RAG_module.pdf", "page": 6}, {"document": "RAG_module_vi.pdf", "page": 6}],
+    "answerable": true, "language": "en"
+  },
+  {
+    "id": "q06", "question": "Theo bài báo, BM25 và TF-IDF thuộc loại bộ truy xuất nào?",
+    "expected_answer": "Bộ truy xuất thưa.",
+    "expected_sources": [{"document": "RAG_module.pdf", "page": 6}, {"document": "RAG_module_vi.pdf", "page": 6}],
+    "answerable": true, "language": "vi"
+  },
+  {
+    "id": "q07", "question": "What does reranking do to retrieved chunks?",
+    "expected_answer": "Reorders chunks to make more relevant chunks prominent without changing their content or length.",
+    "expected_sources": [{"document": "RAG_module.pdf", "page": 7}, {"document": "RAG_module_vi.pdf", "page": 7}],
+    "answerable": true, "language": "en"
+  },
+  {
+    "id": "q08", "question": "Mẫu luồng tuyến tính đầy đủ gồm những bước nào?",
+    "expected_answer": "Lập chỉ mục, xử lý trước truy xuất, truy xuất, xử lý sau truy xuất và sinh.",
+    "expected_sources": [{"document": "RAG_module.pdf", "page": 10}, {"document": "RAG_module_vi.pdf", "page": 10}],
+    "answerable": true, "language": "vi"
+  },
+  {
+    "id": "q09", "question": "What controls whether a loop returns to a previous module?",
+    "expected_answer": "A Judge module decides whether to return to a previous module or proceed.",
+    "expected_sources": [{"document": "RAG_module.pdf", "page": 12}, {"document": "RAG_module_vi.pdf", "page": 12}],
+    "answerable": true, "language": "en"
+  },
+  {
+    "id": "q10", "question": "Theo bài báo, routing trong orchestration có vai trò gì?",
+    "expected_answer": "Chọn các mô đun hoặc luồng phù hợp với truy vấn.",
+    "expected_sources": [{"document": "RAG_module.pdf", "page": 8}, {"document": "RAG_module_vi.pdf", "page": 8}],
+    "answerable": true, "language": "vi"
+  },
+  {
+    "id": "q11", "question": "What is the exact monthly price of Groq's 120B model according to these documents?",
+    "expected_answer": null, "expected_sources": [], "answerable": false, "language": "en"
+  },
+  {
+    "id": "q12", "question": "Tài liệu quy định mật khẩu quản trị mặc định là gì?",
+    "expected_answer": null, "expected_sources": [], "answerable": false, "language": "vi"
+  }
+]

@@ -1,0 +1,73 @@
+import json
+import unittest
+from unittest.mock import AsyncMock, Mock
+
+from app.groq import ModelUnavailable
+from app.pipeline import Pipeline
+
+
+class PipelineTests(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        self.pipeline = Pipeline()
+        self.pipeline.config["expand_page_context"] = False
+        self.pipeline.config["rerank_enabled"] = False
+        self.pipeline.verification = {"enabled": False, "max_regenerations": 1, "judge_attempts": 2}
+        self.row = {"id": "chunk-1", "document_id": "doc-1", "name": "sample.pdf",
+                    "page": 4, "content": "The warranty period is 24 months."}
+        self.pipeline.local.embed = Mock(return_value=[[0.1]])
+        self.pipeline.repo.retrieve = Mock(return_value=[self.row])
+
+    async def test_answer_with_source(self):
+        self.pipeline.llm.complete = AsyncMock(side_effect=[
+            json.dumps({"status": "answered", "answer": "24 months.", "source_ids": ["chunk-1"]}),
+        ])
+        result = await self.pipeline.query("What is the warranty period?", "trace")
+        self.assertEqual(result.status, "answered")
+        self.assertEqual(result.citations[0].page, 4)
+        self.assertIn(result.citations[0].excerpt, self.row["content"])
+        generation = self.pipeline.llm.complete.await_args_list[0].args[1]
+        self.assertEqual(json.loads(generation[1]["content"])["question_language"], "en")
+
+    async def test_private_access_defaults_off_and_is_forwarded(self):
+        self.pipeline.config["expand_page_context"] = True
+        self.pipeline.repo.page_chunks = Mock(return_value=[])
+        for kwargs, expected in (({}, False), ({"include_private": True}, True)):
+            self.pipeline.llm.complete = AsyncMock(side_effect=["{}"])
+            await self.pipeline.query("Question", "trace", **kwargs)
+            self.assertIs(self.pipeline.repo.retrieve.call_args.kwargs["include_private"], expected)
+            self.assertIs(self.pipeline.repo.page_chunks.call_args.kwargs["include_private"], expected)
+
+    async def test_no_sources(self):
+        self.pipeline.llm.complete = AsyncMock()
+        self.pipeline.repo.retrieve = Mock(return_value=[])
+        result = await self.pipeline.query("Question", "trace")
+        self.assertEqual(result.status, "insufficient_evidence")
+        self.pipeline.llm.complete.assert_not_awaited()
+
+    async def test_unknown_citation(self):
+        self.pipeline.llm.complete = AsyncMock(side_effect=[
+            '{"status":"answered","answer":"24 months","source_ids":["missing"]}',
+        ])
+        result = await self.pipeline.query("Question", "trace")
+        self.assertEqual(result.status, "insufficient_evidence")
+        self.assertEqual(result.citations, [])
+
+    async def test_limited_domains_are_classified_first(self):
+        self.pipeline.config["allowed_domains"] = ["warranty"]
+        for output in ("not JSON", "[]", '{"intent":"out_of_scope"}', '{"intent":"needs_clarification"}'):
+            self.pipeline.llm.complete = AsyncMock(return_value=output)
+            result = await self.pipeline.query("Question", "trace")
+            self.assertEqual(result.status, "insufficient_evidence")
+            self.pipeline.repo.retrieve.assert_not_called()
+        self.pipeline.llm.complete = AsyncMock(side_effect=[
+            '{"intent":"in_scope"}', '{"status":"answered","answer":"24 months","source_ids":["chunk-1"]}'])
+        self.assertEqual((await self.pipeline.query("Question", "trace")).status, "answered")
+
+    async def test_model_failure_propagates(self):
+        self.pipeline.llm.complete = AsyncMock(side_effect=ModelUnavailable("unavailable"))
+        with self.assertRaises(ModelUnavailable):
+            await self.pipeline.query("Question", "trace")
+
+
+if __name__ == "__main__":
+    unittest.main()

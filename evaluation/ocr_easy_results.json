@@ -1,0 +1,24 @@
+[
+  {
+    "source": "RAG_module.pdf",
+    "original_page": 4,
+    "language": "en",
+    "characters": 3440,
+    "keywords": {
+      "indexing": true,
+      "retrieval": true,
+      "generation": true
+    }
+  },
+  {
+    "source": "RAG_module_vi.pdf",
+    "original_page": 4,
+    "language": "vi",
+    "characters": 2776,
+    "keywords": {
+      "lập chỉ mục": true,
+      "truy xuất": true,
+      "sinh": true
+    }
+  }
+]

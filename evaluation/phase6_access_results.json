@@ -1,0 +1,140 @@
+{
+  "checks": {
+    "documents_ready": true,
+    "no_token_401": true,
+    "user_upload_403": true,
+    "visibility_conflict_409": true,
+    "still_private": true,
+    "admin_lists_both": true,
+    "user_lists_public": true,
+    "private_reads_404": true,
+    "admin_reads_private": true,
+    "private_filter_is_insufficient": true,
+    "user_never_gets_private": true,
+    "user_gets_public": true,
+    "admin_gets_private": true,
+    "hnsw_index_used": true,
+    "hnsw_filter_keeps_public": true,
+    "publish_needs_confirmation": true,
+    "publish_bound_to_requester": true,
+    "confirmations_not_interchangeable": true,
+    "publish_confirmed": true,
+    "already_public_409": true,
+    "private_is_immediate": true,
+    "old_publish_request_cancelled": true,
+    "publish_expires": true,
+    "user_delete_403": true,
+    "other_admin_confirm_409": true,
+    "requester_confirm_200": true,
+    "reuse_409": true,
+    "lock.user_success_resets": true,
+    "lock.user_sixth_failure_locks": true,
+    "lock.user_lock_not_revealed": true,
+    "lock.user_session_kept": true,
+    "lock.user_lock_duration": true,
+    "lock.admin_success_resets": true,
+    "lock.admin_sixth_failure_locks": true,
+    "lock.admin_lock_not_revealed": true,
+    "lock.admin_session_kept": true,
+    "lock.admin_lock_duration": true,
+    "unlock_restores_login": true,
+    "parallel_guesses_limited_to_six": true,
+    "account_created": true,
+    "account_hides_secrets": true,
+    "duplicate_username_409": true,
+    "role_change_is_immediate": true,
+    "change_password": true,
+    "change_password_guesses_lock": true,
+    "reset_password": true,
+    "deactivate_revokes": true,
+    "missing_account_404": true,
+    "last_admin_kept": true,
+    "disabled_token_401": true,
+    "old_password_token_401": true,
+    "new_password_login": true,
+    "audit_complete": true
+  },
+  "rows_without_iterative_scan": 1,
+  "audit": [
+    {
+      "action": "account.locked",
+      "outcome": "denied",
+      "total": 4
+    },
+    {
+      "action": "document.delete",
+      "outcome": "success",
+      "total": 1
+    },
+    {
+      "action": "document.delete_request",
+      "outcome": "success",
+      "total": 2
+    },
+    {
+      "action": "document.make_private",
+      "outcome": "success",
+      "total": 1
+    },
+    {
+      "action": "document.publish",
+      "outcome": "success",
+      "total": 1
+    },
+    {
+      "action": "document.publish_request",
+      "outcome": "success",
+      "total": 3
+    },
+    {
+      "action": "document.read",
+      "outcome": "denied",
+      "total": 10
+    },
+    {
+      "action": "document.upload",
+      "outcome": "success",
+      "total": 2
+    },
+    {
+      "action": "GET /v1/users",
+      "outcome": "denied",
+      "total": 2
+    },
+    {
+      "action": "POST /v1/documents",
+      "outcome": "denied",
+      "total": 1
+    },
+    {
+      "action": "POST /v1/documents/{document_id}/delete-requests",
+      "outcome": "denied",
+      "total": 1
+    },
+    {
+      "action": "user.change_password",
+      "outcome": "success",
+      "total": 1
+    },
+    {
+      "action": "user.create",
+      "outcome": "success",
+      "total": 7
+    },
+    {
+      "action": "user.reset_password",
+      "outcome": "success",
+      "total": 2
+    },
+    {
+      "action": "user.unlock",
+      "outcome": "success",
+      "total": 2
+    },
+    {
+      "action": "user.update",
+      "outcome": "success",
+      "total": 15
+    }
+  ]
+}

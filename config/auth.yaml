@@ -1,0 +1,6 @@
+access_token_ttl_seconds: 1800
+password_min_length: 12
+# Số lần sai liên tiếp được phép. Lần sai kế tiếp sẽ khóa tài khoản.
+max_failed_logins: 5
+# User bị khóa đến khi được mở. Admin tự mở sau thời gian này để không mất quyền quản trị.
+admin_lock_seconds: 900

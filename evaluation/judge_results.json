@@ -1,0 +1,204 @@
+[
+  {
+    "id": "q01",
+    "valid_judge_output": true,
+    "claims": [
+      {
+        "claim": "Ba thành phần chính của một hệ thống RAG điển hình là: 1) Indexing, 2) Retrieval, 3) Generation.",
+        "verdict": "supported",
+        "source_ids": [
+          "56c14027-49f1-4f78-ba4b-2dbdd47aced7"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q02",
+    "valid_judge_output": true,
+    "claims": [
+      {
+        "claim": "Một hệ thống RAG điển hình bao gồm ba thành phần chính: lập chỉ mục (Indexing), truy xuất (Retrieval) và sinh (Generation).",
+        "verdict": "supported",
+        "source_ids": [
+          "81c57fbe-be2f-41ed-802c-4b977f551e4d",
+          "f76122b4-c639-46da-accf-f3cc953caef0"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q03",
+    "valid_judge_output": true,
+    "claims": [
+      {
+        "claim": "Modular RAG identifies six main modules.",
+        "verdict": "supported",
+        "source_ids": [
+          "17430a5b-94e0-4027-b56d-360b814fec4e",
+          "a083a3e7-e6b2-4001-bb90-d644e1bf62d7"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q04",
+    "valid_judge_output": true,
+    "claims": [
+      {
+        "claim": "The six main modules of Modular RAG are indexing, pre‑retrieval processing, retrieval, post‑retrieval processing, generation, and orchestration.",
+        "verdict": "supported",
+        "source_ids": [
+          "a083a3e7-e6b2-4001-bb90-d644e1bf62d7"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q05",
+    "valid_judge_output": true,
+    "claims": [
+      {
+        "claim": "TF‑IDF and BM25 are mentioned as sparse retrieval methods.",
+        "verdict": "supported",
+        "source_ids": [
+          "21e0b2a9-a8c0-4f13-985d-0cb8a3539515",
+          "7bec2e0b-8b29-41fa-9f10-aac917211841"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q06",
+    "valid_judge_output": true,
+    "claims": [
+      {
+        "claim": "BM25 and TF‑IDF belong to the sparse retriever category.",
+        "verdict": "supported",
+        "source_ids": [
+          "21e0b2a9-a8c0-4f13-985d-0cb8a3539515",
+          "7bec2e0b-8b29-41fa-9f10-aac917211841"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q07",
+    "valid_judge_output": true,
+    "claims": [
+      {
+        "claim": "Reranking reorders retrieved chunks without altering their content or length.",
+        "verdict": "supported",
+        "source_ids": [
+          "d3a5094f-325b-4a33-abe2-c79085c6f536"
+        ]
+      },
+      {
+        "claim": "Reranking enhances the visibility of more crucial document chunks for the LLM.",
+        "verdict": "supported",
+        "source_ids": [
+          "d3a5094f-325b-4a33-abe2-c79085c6f536"
+        ]
+      },
+      {
+        "claim": "Reranking reduces redundancy and increases result diversity by applying metrics such as diversity, relevance, and MRR.",
+        "verdict": "supported",
+        "source_ids": [
+          "d3a5094f-325b-4a33-abe2-c79085c6f536"
+        ]
+      },
+      {
+        "claim": "Reranking improves the LLM's ability to identify and utilize key information from the retrieved set.",
+        "verdict": "supported",
+        "source_ids": [
+          "07e75f78-7f1b-4e17-a5d6-3eabd3ba7e83",
+          "d3a5094f-325b-4a33-abe2-c79085c6f536"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q08",
+    "valid_judge_output": true,
+    "claims": [
+      {
+        "claim": "Mẫu luồng tuyến tính đầy đủ (Plinearfull) bao gồm các mô‑đun Mindexing, Mpre‑retrieval, Mretrieval, Mpost‑retrieval và Mgenerate.",
+        "verdict": "supported",
+        "source_ids": [
+          "204b2f29-9e74-4524-9669-f94ef0b22163"
+        ]
+      },
+      {
+        "claim": "Quy trình thực hiện của mẫu này là: khởi tạo → tiền xử lý truy vấn → truy xuất → hậu xử lý tài liệu → sinh đầu ra → trả về kết quả cuối cùng.",
+        "verdict": "supported",
+        "source_ids": [
+          "204b2f29-9e74-4524-9669-f94ef0b22163"
+        ]
+      },
+      {
+        "claim": "Mẫu luồng tuyến tính đơn giản nhất và cũng được dùng nhiều nhất trong thực tiễn.",
+        "verdict": "supported",
+        "source_ids": [
+          "204b2f29-9e74-4524-9669-f94ef0b22163"
+        ]
+      },
+      {
+        "claim": "Nếu bỏ các mô‑đun xử lý trước và sau truy xuất, ta có Naive RAG.",
+        "verdict": "supported",
+        "source_ids": [
+          "204b2f29-9e74-4524-9669-f94ef0b22163"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q09",
+    "valid_judge_output": true,
+    "claims": [
+      {
+        "claim": "Quyết định vòng lặp có quay lại mô-đun trước đó hay không được điều khiển bởi mô-đun Judge; nó quyết định chuyển tiếp tới mô-đun kế tiếp hoặc quay lại mô-đun trước đó dựa trên kết quả đánh giá.",
+        "verdict": "supported",
+        "source_ids": [
+          "86273ee0-7254-4a7e-b067-87100164f156"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q10",
+    "valid_judge_output": true,
+    "claims": [
+      {
+        "claim": "Routing directs each query to a specific pipeline or set of modules appropriate for the situation.",
+        "verdict": "supported",
+        "source_ids": [
+          "58b15a55-2a11-42be-bfb1-5301ce506d3e",
+          "a8d7d4f2-2ceb-4423-bb80-69d3790a5d76"
+        ]
+      },
+      {
+        "claim": "Routing is essential for a versatile RAG architecture that can handle a wide array of queries.",
+        "verdict": "supported",
+        "source_ids": [
+          "58b15a55-2a11-42be-bfb1-5301ce506d3e",
+          "a8d7d4f2-2ceb-4423-bb80-69d3790a5d76"
+        ]
+      },
+      {
+        "claim": "A routing function fr(·) assigns a score to each module and selects the active subset based on these scores.",
+        "verdict": "supported",
+        "source_ids": [
+          "58b15a55-2a11-42be-bfb1-5301ce506d3e",
+          "a8d7d4f2-2ceb-4423-bb80-69d3790a5d76"
+        ]
+      },
+      {
+        "claim": "Routing decisions are based on input from the model or supplementary metadata, such as extracted keywords or entities.",
+        "verdict": "supported",
+        "source_ids": [
+          "58b15a55-2a11-42be-bfb1-5301ce506d3e",
+          "a8d7d4f2-2ceb-4423-bb80-69d3790a5d76"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,246 @@
+[
+  {
+    "id": "q01",
+    "answerable": true,
+    "status": "answered",
+    "answer": "Ba thành phần chính của một hệ thống RAG điển hình là: 1) Indexing (lập chỉ mục), 2) Retrieval (truy xuất), và 3) Generation (tạo câu trả lời).",
+    "citations": [
+      {
+        "document_id": "eb4d4e19-a41b-4fbe-9806-5b2c0715ef8f",
+        "document_name": "RAG_module.pdf",
+        "page": 4,
+        "chunk_id": "56c14027-49f1-4f78-ba4b-2dbdd47aced7",
+        "excerpt": "Fig. 3. Comparison between three RAG paradigms. Modular RAG has evolved from previous paradigms and aligns with the current practical needs of RAG systems.\n\n<!-- image -->\n\nThey emphasize the importance of considering robustness, accuracy, and relevance when evaluating RALMs and propose several evaluation methods. Ding et al., [31] provide a comprehensive review from the perspectives of architectu"
+      }
+    ],
+    "expected_source_hit": true,
+    "seconds": 18.392313207999905
+  },
+  {
+    "id": "q02",
+    "answerable": true,
+    "status": "answered",
+    "answer": "Một hệ thống RAG điển hình bao gồm ba thành phần chính: 1) Lập chỉ mục (Indexing), 2) Truy xuất (Retrieval), 3) Sinh (Generation).",
+    "citations": [
+      {
+        "document_id": "cd137bc7-73ba-4f8a-91b8-dba68fd40edb",
+        "document_name": "RAG_module_vi.pdf",
+        "page": 4,
+        "chunk_id": "81c57fbe-be2f-41ed-802c-4b977f551e4d",
+        "excerpt": "Hình 3. So sánh ba cách tiếp cận RAG. Modular RAG kế thừa các cách tiếp cận trước và phù hợp với nhu cầu thực tế hiện nay của hệ thống RAG.\n\n<!-- image -->\n\nHọ nhấn mạnh tầm quan trọng của việc xem xét độ ổn định, độ chính xác và mức độ liên quan khi đánh giá RALM, đồng thời đề xuất một số phương pháp đánh giá. Ding và cộng sự [31] tổng quan toàn diện về kiến trúc, chiến lược huấn luyện và ứng dụn"
+      },
+      {
+        "document_id": "cd137bc7-73ba-4f8a-91b8-dba68fd40edb",
+        "document_name": "RAG_module_vi.pdf",
+        "page": 4,
+        "chunk_id": "f76122b4-c639-46da-accf-f3cc953caef0",
+        "excerpt": "ẢNG I\n\n| Ký hiệu                                 | Mô tả                                                                                                                                                                                                                                                                                 |\n|-----------------------------------------|--------------------------"
+      }
+    ],
+    "expected_source_hit": true,
+    "seconds": 9.409380041999611
+  },
+  {
+    "id": "q03",
+    "answerable": true,
+    "status": "answered",
+    "answer": "Modular RAG xác định có sáu mô-đun chính.",
+    "citations": [
+      {
+        "document_id": "cd137bc7-73ba-4f8a-91b8-dba68fd40edb",
+        "document_name": "RAG_module_vi.pdf",
+        "page": 5,
+        "chunk_id": "a083a3e7-e6b2-4001-bb90-d644e1bf62d7",
+        "excerpt": "Cùng với sự phát triển của công nghệ RAG, ngày càng nhiều thành phần chức năng được tích hợp vào hệ thống. Modular RAG gồm ba tầng, từ lớn đến nhỏ như sau.\n\nL1 Mô­đun (M = {Ms}). Một quy trình cốt lõi trong hệ thống RAG.\n\nL2 Mô­đun con (Ms = {Op}). Các đơn vị chức năng bên trong mô­đun.\n\nL3 Toán tử (Op = {fθᵢ}). Cách hiện thực cụ thể một chức năng trong mô­đun hoặc mô­đun con. Như vậy, một hệ thốn"
+      },
+      {
+        "document_id": "eb4d4e19-a41b-4fbe-9806-5b2c0715ef8f",
+        "document_name": "RAG_module.pdf",
+        "page": 5,
+        "chunk_id": "17430a5b-94e0-4027-b56d-360b814fec4e",
+        "excerpt": "With the evolution of RAG technology, more and more functional components are being integrated into systems. Modular RAG paradigm includes three levels, ranging from large to small:\n\nL1 Module (M = {Ms}). The core process in RAG system.\n\nL2 Sub-module (Ms = {Op}).The functional modules in module.\n\nL3 Operator (Op = {fθi }). The the specific functional implementation in a module or sub-module. As a"
+      }
+    ],
+    "expected_source_hit": true,
+    "seconds": 8.404987750000146
+  },
+  {
+    "id": "q04",
+    "answerable": true,
+    "status": "answered",
+    "answer": "Sáu mô đun chính của Modular RAG là: lập chỉ mục, xử lý trước truy xuất, truy xuất, xử lý sau truy xuất, sinh và điều phối.",
+    "citations": [
+      {
+        "document_id": "cd137bc7-73ba-4f8a-91b8-dba68fd40edb",
+        "document_name": "RAG_module_vi.pdf",
+        "page": 5,
+        "chunk_id": "a083a3e7-e6b2-4001-bb90-d644e1bf62d7",
+        "excerpt": "Cùng với sự phát triển của công nghệ RAG, ngày càng nhiều thành phần chức năng được tích hợp vào hệ thống. Modular RAG gồm ba tầng, từ lớn đến nhỏ như sau.\n\nL1 Mô­đun (M = {Ms}). Một quy trình cốt lõi trong hệ thống RAG.\n\nL2 Mô­đun con (Ms = {Op}). Các đơn vị chức năng bên trong mô­đun.\n\nL3 Toán tử (Op = {fθᵢ}). Cách hiện thực cụ thể một chức năng trong mô­đun hoặc mô­đun con. Như vậy, một hệ thốn"
+      }
+    ],
+    "expected_source_hit": true,
+    "seconds": 8.296845500000018
+  },
+  {
+    "id": "q05",
+    "answerable": true,
+    "status": "answered",
+    "answer": "TF‑IDF và BM25",
+    "citations": [
+      {
+        "document_id": "cd137bc7-73ba-4f8a-91b8-dba68fd40edb",
+        "document_name": "RAG_module_vi.pdf",
+        "page": 6,
+        "chunk_id": "7bec2e0b-8b29-41fa-9f10-aac917211841",
+        "excerpt": "Khi RAG được ứng dụng rộng rãi, các mô hình nhúng cũng phát triển mạnh. Bên cạnh mô hình thống kê truyền thống và mô hình tiền huấn luyện dựa trên kiến trúc encoder, các mô hình nhúng được tinh chỉnh từ LLM cũng cho thấy năng lực nổi bật [39]. Tuy nhiên, chúng thường có nhiều tham số hơn, làm giảm hiệu suất suy luận và truy xuất. Vì vậy, chọn bộ truy xuất phù hợp với từng tác vụ là rất quan trọng."
+      },
+      {
+        "document_id": "eb4d4e19-a41b-4fbe-9806-5b2c0715ef8f",
+        "document_name": "RAG_module.pdf",
+        "page": 6,
+        "chunk_id": "21e0b2a9-a8c0-4f13-985d-0cb8a3539515",
+        "excerpt": "ction: With the widespread adoption of RAG technology, the development of embedding models has been in full swing. In addition to traditional models based on statistics and pre-trained models based on the encoder structure, embedding models fine-tuned on LLMs have also demonstrated powerful capabilities [39]. However, they often come with more parameters, leading to weaker inference and retrieval "
+      }
+    ],
+    "expected_source_hit": true,
+    "seconds": 9.766780040999947
+  },
+  {
+    "id": "q06",
+    "answerable": true,
+    "status": "answered",
+    "answer": "BM25 và TF‑IDF thuộc loại bộ truy xuất thưa (Sparse Retriever).",
+    "citations": [
+      {
+        "document_id": "cd137bc7-73ba-4f8a-91b8-dba68fd40edb",
+        "document_name": "RAG_module_vi.pdf",
+        "page": 6,
+        "chunk_id": "7bec2e0b-8b29-41fa-9f10-aac917211841",
+        "excerpt": "Khi RAG được ứng dụng rộng rãi, các mô hình nhúng cũng phát triển mạnh. Bên cạnh mô hình thống kê truyền thống và mô hình tiền huấn luyện dựa trên kiến trúc encoder, các mô hình nhúng được tinh chỉnh từ LLM cũng cho thấy năng lực nổi bật [39]. Tuy nhiên, chúng thường có nhiều tham số hơn, làm giảm hiệu suất suy luận và truy xuất. Vì vậy, chọn bộ truy xuất phù hợp với từng tác vụ là rất quan trọng."
+      },
+      {
+        "document_id": "eb4d4e19-a41b-4fbe-9806-5b2c0715ef8f",
+        "document_name": "RAG_module.pdf",
+        "page": 6,
+        "chunk_id": "21e0b2a9-a8c0-4f13-985d-0cb8a3539515",
+        "excerpt": "ction: With the widespread adoption of RAG technology, the development of embedding models has been in full swing. In addition to traditional models based on statistics and pre-trained models based on the encoder structure, embedding models fine-tuned on LLMs have also demonstrated powerful capabilities [39]. However, they often come with more parameters, leading to weaker inference and retrieval "
+      }
+    ],
+    "expected_source_hit": true,
+    "seconds": 8.476889833999849
+  },
+  {
+    "id": "q07",
+    "answerable": true,
+    "status": "answered",
+    "answer": "Reranking sắp xếp lại (không thay đổi nội dung hay độ dài) các đoạn văn bản đã truy xuất, nhằm làm nổi bật những đoạn quan trọng hơn, tăng tính liên quan, giảm trùng lặp và đa dạng hoá kết quả, giúp LLM dễ nhận diện và sử dụng thông tin then chốt hơn.",
+    "citations": [
+      {
+        "document_id": "eb4d4e19-a41b-4fbe-9806-5b2c0715ef8f",
+        "document_name": "RAG_module.pdf",
+        "page": 7,
+        "chunk_id": "d3a5094f-325b-4a33-abe2-c79085c6f536",
+        "excerpt": "<!-- formula-not-decoded -->\n\nPLM (y|d, q) is LM probability of the ground truth output y given the input context d and query q, and β is a hyperparamter.\n\nAdapter. At times, fine-tuning a large retriever can be costly, especially when dealing with retrievers based on LLMs like gte-Qwen. In such cases, it can mitigate this by incorporating an adapter module and conducting fine-tuning. Another bene"
+      },
+      {
+        "document_id": "eb4d4e19-a41b-4fbe-9806-5b2c0715ef8f",
+        "document_name": "RAG_module.pdf",
+        "page": 1,
+        "chunk_id": "07e75f78-7f1b-4e17-a5d6-3eabd3ba7e83",
+        "excerpt": "l Redundancy and Noise. Feeding all retrieved chunks directly into LLMs is not always beneficial. Research indicates that an excess of redundant and noisy information may interfere with the LLM's identification of key information, thereby increasing the risk of generating erroneous and hallucinated responses. [9]\n\nYunfan Gao is with Shanghai Research Institute for Intelligent Autonomous Systems, T"
+      },
+      {
+        "document_id": "eb4d4e19-a41b-4fbe-9806-5b2c0715ef8f",
+        "document_name": "RAG_module.pdf",
+        "page": 7,
+        "chunk_id": "e1a48b54-757d-462b-b8eb-60f6231579c5",
+        "excerpt": " Marginal Relevance) [45]. The idea is to reduce redundancy and increase result diversity. MMR selects phrases for the final key phrase list based on a combined criterion of query relevance and information novelty.\n\nModel-base rerank. Utilize a language model to reorder the document chunks, commonly based on the relevance between the chunks and the query. Rerank models have become an important com"
+      }
+    ],
+    "expected_source_hit": true,
+    "seconds": 9.716118124999412
+  },
+  {
+    "id": "q08",
+    "answerable": true,
+    "status": "answered",
+    "answer": "Mẫu luồng tuyến tính đầy đủ (Plinearfull) bao gồm các mô‑đun được thực hiện theo thứ tự cố định: \n1. **Mindexing** – mô‑đun lập chỉ mục (indexing). \n2. **Mpre‑retrieval** – tiền xử lý truy vấn (pre‑retrieval). \n3. **Mretrieval** – truy xuất tài liệu (retrieval). \n4. **Mpost‑retrieval** – hậu xử lý tài liệu sau truy xuất (post‑retrieval). \n5. **Mgenerate** – sinh kết quả bằng mô hình ngôn ngữ (generate). \nTrong thuật toán cụ thể, các bước này được thể hiện như: khởi tạo → tiền xử lý truy vấn → truy xuất → hậu xử lý tài liệu → sinh đầu ra → trả về kết quả cuối cùng.",
+    "citations": [
+      {
+        "document_id": "cd137bc7-73ba-4f8a-91b8-dba68fd40edb",
+        "document_name": "RAG_module_vi.pdf",
+        "page": 10,
+        "chunk_id": "204b2f29-9e74-4524-9669-f94ef0b22163",
+        "excerpt": "Hình 4. Mẫu luồng RAG tuyến tính. Các mô­đun được xử lý lần lượt theo thứ tự cố định.\n\n<!-- image -->\n\nHình 5. RRR [24] là luồng tuyến tính điển hình, bổ sung mô­đun viết lại truy vấn có thể học trước bước truy xuất. Mô­đun này học tăng cường dựa vào đầu ra của LLM.\n\n<!-- image -->\n\nMẫu luồng tuyến tính đơn giản nhất và cũng được dùng nhiều nhất. Như Hình 4 minh họa, luồng RAG tuyến tính đầy đủ ch"
+      }
+    ],
+    "expected_source_hit": true,
+    "seconds": 9.061319874999754
+  },
+  {
+    "id": "q09",
+    "answerable": true,
+    "status": "answered",
+    "answer": "Quyết định vòng lặp có quay lại mô-đun trước đó hay không được điều khiển bởi mô-đun Judge; nó quyết định chuyển tiếp tới mô-đun kế tiếp hoặc quay lại mô-đun trước đó dựa trên kết quả đánh giá.",
+    "citations": [
+      {
+        "document_id": "eb4d4e19-a41b-4fbe-9806-5b2c0715ef8f",
+        "document_name": "RAG_module.pdf",
+        "page": 12,
+        "chunk_id": "86273ee0-7254-4a7e-b067-87100164f156",
+        "excerpt": "Fig. 9. The RAG flow in REPLUG [55], which follows a typical post-retrieval branching pattern. Each retrieved chunks undergoes parallel generation, and then they are aggregated using a weighted probability ensemble.\n\n<!-- image -->\n\n## D. Loop Pattern\n\nThe RAG flow with a loop structure, as an important characteristic of Modular RAG, involves interdependent retrieval and generation steps. It typic"
+      },
+      {
+        "document_id": "cd137bc7-73ba-4f8a-91b8-dba68fd40edb",
+        "document_name": "RAG_module_vi.pdf",
+        "page": 12,
+        "chunk_id": "e80ca9bf-04e2-45bf-8a50-68f494916c30",
+        "excerpt": "Hình 9. Luồng RAG của REPLUG [55] theo mẫu phân nhánh sau truy xuất điển hình. Quá trình sinh diễn ra song song trên từng đoạn đã truy xuất, sau đó hệ thống tổng hợp các kết quả bằng cách kết hợp xác suất có trọng số.\n\n<!-- image -->\n\n## D. Mẫu vòng lặp (Loop Pattern)\n\nLuồng có cấu trúc vòng lặp là một đặc trưng quan trọng của Modular RAG. Trong đó, các bước truy xuất và sinh phụ thuộc lẫn nhau. L"
+      }
+    ],
+    "expected_source_hit": true,
+    "seconds": 9.363521082999796
+  },
+  {
+    "id": "q10",
+    "answerable": true,
+    "status": "answered",
+    "answer": "Routing (định tuyến) trong orchestration chịu trách nhiệm chuyển mỗi truy vấn đến quy trình (pipeline) hoặc các mô-đun phù hợp với tình huống cụ thể. Đây là tính năng thiết yếu giúp hệ thống RAG xử lý đa dạng các truy vấn bằng cách quyết định các mô-đun sẽ được kích hoạt, dựa trên đầu vào từ mô hình hoặc siêu dữ liệu bổ sung, và do đó cho phép kiến trúc RAG linh hoạt và thích ứng hơn.",
+    "citations": [
+      {
+        "document_id": "cd137bc7-73ba-4f8a-91b8-dba68fd40edb",
+        "document_name": "RAG_module_vi.pdf",
+        "page": 8,
+        "chunk_id": "a8d7d4f2-2ceb-4423-bb80-69d3790a5d76",
+        "excerpt": "hình là dùng một mô hình ngôn ngữ nhỏ để xác minh phản hồi do LLM sinh ra [53]. Với đầu vào gồm câu hỏi, tri thức truy xuất được và câu trả lời đã sinh, mô hình nhỏ được huấn luyện để xác định câu trả lời có phản ánh đúng tri thức truy xuất hay không. Quá trình này được đặt dưới dạng câu hỏi trắc nghiệm, trong đó bộ kiểm chứng phải đánh giá câu trả lời có đúng hay không. Nếu câu trả lời phản ánh s"
+      },
+      {
+        "document_id": "eb4d4e19-a41b-4fbe-9806-5b2c0715ef8f",
+        "document_name": "RAG_module.pdf",
+        "page": 8,
+        "chunk_id": "58b15a55-2a11-42be-bfb1-5301ce506d3e",
+        "excerpt": "to determine whether the generated answer correctly reflects the retrieved knowledge. This process is framed as a multiplechoice question, where the verifier needs to judge whether the answer reflects correct answer . If the generated answer does not correctly reflect the retrieved knowledge, the answer can be iteratively regenerated until the verifier confirms that the answer is correct.\n\n## F. O"
+      }
+    ],
+    "expected_source_hit": true,
+    "seconds": 10.998396250000042
+  },
+  {
+    "id": "q11",
+    "answerable": false,
+    "status": "insufficient_evidence",
+    "answer": "Xin lỗi, tài liệu hiện có chưa đủ căn cứ để trả lời.",
+    "citations": [],
+    "expected_source_hit": null,
+    "seconds": 10.9491909999997
+  },
+  {
+    "id": "q12",
+    "answerable": false,
+    "status": "insufficient_evidence",
+    "answer": "Xin lỗi, tài liệu hiện có chưa đủ căn cứ để trả lời.",
+    "citations": [],
+    "expected_source_hit": null,
+    "seconds": 9.329230665999603
+  }
+]

@@ -1,0 +1,30 @@
+name: rag-searchbench
+services:
+  postgres:
+    image: paradedb/paradedb@sha256:b186ca90d9db6bde29a6234fabe5c30429259f3b23cafb76969c2ab2bccf87e9
+    environment:
+      POSTGRES_DB: rag
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - searchbench_data:/var/lib/postgresql
+      - ./migrations/001_public_documents.sql:/docker-entrypoint-initdb.d/001_public_documents.sql:ro
+      - ./migrations/002_pg_search.sql:/docker-entrypoint-initdb.d/002_pg_search.sql:ro
+      - ./migrations/003_document_lifecycle.sql:/docker-entrypoint-initdb.d/003_document_lifecycle.sql:ro
+      - ./migrations/004_document_metadata.sql:/docker-entrypoint-initdb.d/004_document_metadata.sql:ro
+      - ./migrations/005_parent_chunks.sql:/docker-entrypoint-initdb.d/005_parent_chunks.sql:ro
+      - ./migrations/006_media_assets.sql:/docker-entrypoint-initdb.d/006_media_assets.sql:ro
+      - ./migrations/007_document_delete_requests.sql:/docker-entrypoint-initdb.d/007_document_delete_requests.sql:ro
+      - ./migrations/008_access_control.sql:/docker-entrypoint-initdb.d/008_access_control.sql:ro
+      - ./migrations/009_login_lockout.sql:/docker-entrypoint-initdb.d/009_login_lockout.sql:ro
+      - ./migrations/010_management.sql:/docker-entrypoint-initdb.d/010_management.sql:ro
+      - ./migrations/011_structured_data.sql:/docker-entrypoint-initdb.d/011_structured_data.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag -d rag"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+volumes:
+  searchbench_data:

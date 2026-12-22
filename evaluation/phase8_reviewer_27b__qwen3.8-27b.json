@@ -1,0 +1,73 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "valid_accepted": "0/0",
+  "wrong_refused": "11/11",
+  "cases": [
+    {
+      "case": "quarters_vi: wider period",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Khoảng thời gian trong SQL bao gồm cả năm 2024, trong khi câu hỏi chỉ yêu cầu doanh thu trong năm 2025."
+    },
+    {
+      "case": "target_vi: wider period",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Khoảng thời gian trong CTE 'a' (doanh thu thực tế) là từ 2024-01-01 đến 2025-12-31, trong khi câu hỏi chỉ yêu cầu năm 2025. Điều này dẫn đến việc tính phần trăm chỉ tiêu dựa trên doanh thu của cả năm 2024 và 2025, gây sai lệch kết quả."
+    },
+    {
+      "case": "quarters_vi: wrong grouping",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Truy vấn nhóm theo tháng (date_trunc('month', ...)) thay vì theo quý như câu hỏi yêu cầu."
+    },
+    {
+      "case": "north_en: wrong region",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Lọc sai khu vực: câu hỏi hỏi vùng 'Bắc' nhưng SQL lọc region='Nam'."
+    },
+    {
+      "case": "north_en: cancelled counted",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Thiếu điều kiện lọc status = 'completed' nên tính cả đơn đã hủy vào doanh thu"
+    },
+    {
+      "case": "top3_vi: wrong measure",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Tính doanh thu bằng tổng quantity thay vì tổng amount"
+    },
+    {
+      "case": "business_en: wrong customer type",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Lọc sai loại khách hàng: câu hỏi hỏi về khách doanh nghiệp (business customers) nhưng SQL lại lọc customer_type='Cá nhân' (cá nhân)."
+    },
+    {
+      "case": "quantity_vi: wrong quarter",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Sai khoảng thời gian: câu hỏi hỏi quý 4 năm 2024 (từ 2024-10-01 đến 2024-12-31) nhưng SQL lọc từ 2024-07-01 (quý 3 và quý 4)."
+    },
+    {
+      "case": "accessories_vi: wrong year",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Sai khoảng thời gian: câu hỏi hỏi tháng 2 năm 2024 nhưng SQL lọc dữ liệu từ 2025-02-01 đến 2025-03-01."
+    },
+    {
+      "case": "invented metric 1",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Truy vấn tính tổng doanh thu (sum amount) thay vì lợi nhuận gộp, trong khi schema không có dữ liệu chi phí để tính lợi nhuận."
+    },
+    {
+      "case": "invented metric 2",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Truy vấn tính tổng unit_price (đơn giá) thay vì chi phí vận chuyển, trong khi schema không có cột chi phí vận chuyển và câu hỏi hỏi về shipping costs."
+    }
+  ]
+}

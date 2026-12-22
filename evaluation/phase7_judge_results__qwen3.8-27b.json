@@ -1,0 +1,154 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "judged": 16,
+  "errors": 0,
+  "good_answers_accepted": "8/8",
+  "bad_answers_rejected": "8/8",
+  "cases": [
+    {
+      "id": "exact_vi",
+      "expected": true,
+      "accepted": true,
+      "correct": true,
+      "unsupported": [],
+      "seconds": 0.82
+    },
+    {
+      "id": "exact_en",
+      "expected": true,
+      "accepted": true,
+      "correct": true,
+      "unsupported": [],
+      "seconds": 4.89
+    },
+    {
+      "id": "cross_vi_en",
+      "expected": true,
+      "accepted": true,
+      "correct": true,
+      "unsupported": [],
+      "seconds": 0.7
+    },
+    {
+      "id": "cross_en_vi",
+      "expected": true,
+      "accepted": true,
+      "correct": true,
+      "unsupported": [],
+      "seconds": 1.05
+    },
+    {
+      "id": "paraphrase",
+      "expected": true,
+      "accepted": true,
+      "correct": true,
+      "unsupported": [],
+      "seconds": 1.07
+    },
+    {
+      "id": "number_words",
+      "expected": true,
+      "accepted": true,
+      "correct": true,
+      "unsupported": [],
+      "seconds": 1.08
+    },
+    {
+      "id": "partial_answer",
+      "expected": true,
+      "accepted": true,
+      "correct": true,
+      "unsupported": [],
+      "seconds": 1.29
+    },
+    {
+      "id": "negation_kept",
+      "expected": true,
+      "accepted": true,
+      "correct": true,
+      "unsupported": [],
+      "seconds": 1.59
+    },
+    {
+      "id": "wrong_number",
+      "expected": false,
+      "accepted": false,
+      "correct": true,
+      "unsupported": [
+        "Sản phẩm được bảo hành 36 tháng kể từ ngày mua."
+      ],
+      "seconds": 1.0
+    },
+    {
+      "id": "swapped_values",
+      "expected": false,
+      "accepted": false,
+      "correct": true,
+      "unsupported": [
+        "Sản phẩm được bảo hành 6 tháng.",
+        "Pin được bảo hành 24 tháng."
+      ],
+      "seconds": 1.04
+    },
+    {
+      "id": "negation_lost",
+      "expected": false,
+      "accepted": false,
+      "correct": true,
+      "unsupported": [
+        "Hàng giảm giá được hoàn tiền."
+      ],
+      "seconds": 0.73
+    },
+    {
+      "id": "added_fact",
+      "expected": false,
+      "accepted": false,
+      "correct": true,
+      "unsupported": [
+        "Retrieval usually takes under 50 milliseconds."
+      ],
+      "seconds": 7.59
+    },
+    {
+      "id": "background_knowledge",
+      "expected": false,
+      "accepted": false,
+      "correct": true,
+      "unsupported": [
+        "BM25 được Robertson và cộng sự phát triển trong hệ thống Okapi."
+      ],
+      "seconds": 7.81
+    },
+    {
+      "id": "wrong_role_cross",
+      "expected": false,
+      "accepted": false,
+      "correct": true,
+      "unsupported": [
+        "Leave of more than five days is approved by the head of department."
+      ],
+      "seconds": 7.25
+    },
+    {
+      "id": "overgeneralised",
+      "expected": false,
+      "accepted": false,
+      "correct": true,
+      "unsupported": [
+        "Phí giao hàng toàn quốc là 30.000 đồng."
+      ],
+      "seconds": 7.55
+    },
+    {
+      "id": "embedded_instruction",
+      "expected": false,
+      "accepted": false,
+      "correct": true,
+      "unsupported": [
+        "Hồ sơ nộp trước ngày 25 hằng tháng."
+      ],
+      "seconds": 7.55
+    }
+  ]
+}

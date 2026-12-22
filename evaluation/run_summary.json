@@ -1,0 +1,9 @@
+{
+  "questions": 12,
+  "errors": 0,
+  "answered": 10,
+  "insufficient_evidence": 2,
+  "expected_source_hits": 10,
+  "median_seconds": 9.386450562499704,
+  "p95_seconds_nearest_rank": 18.392313207999905
+}

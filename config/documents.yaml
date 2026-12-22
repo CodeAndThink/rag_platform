@@ -1,0 +1,2 @@
+delete_confirmation_ttl_seconds: 300
+publish_confirmation_ttl_seconds: 300

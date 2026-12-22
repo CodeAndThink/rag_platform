@@ -1,0 +1,39 @@
+[
+  {
+    "format": "md",
+    "status": "ready",
+    "duplicate_reuses_id": true,
+    "confirmation_status": 409,
+    "original_matches": true,
+    "metadata_matches": true,
+    "markdown_pages": 1,
+    "filters_passed": true
+  },
+  {
+    "format": "docx",
+    "status": "ready",
+    "duplicate_reuses_id": true,
+    "confirmation_status": 409,
+    "original_matches": true,
+    "metadata_matches": true,
+    "markdown_pages": 1,
+    "filters_passed": true
+  },
+  {
+    "format": "pdf",
+    "status": "ready",
+    "duplicate_reuses_id": true,
+    "confirmation_status": 409,
+    "original_matches": true,
+    "metadata_matches": true,
+    "markdown_pages": 1,
+    "filters_passed": true
+  },
+  {
+    "format": "retry",
+    "status": "ready",
+    "failed_before_retry": true,
+    "duplicate_reuses_id": true,
+    "confirmation_status": 409
+  }
+]

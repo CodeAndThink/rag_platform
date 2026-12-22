@@ -1,0 +1,39 @@
+# Danh sách view được phép hỏi bằng ngôn ngữ tự nhiên. Chỉ view và cột khai báo ở đây mới truy vấn được.
+# Mô tả cột và kết quả truy vấn được gửi tới Groq.
+limits:
+  statement_timeout_ms: 3000
+  max_rows: 50
+  max_result_chars: 6000
+  # Số lần mô hình được viết SQL cho một câu hỏi, tính cả lần đầu.
+  sql_attempts: 2
+datasets:
+  sales_demo:
+    description: Bán hàng (dữ liệu mẫu giả lập)
+    as_of: "2025-12-31"
+    # Role được đọc. Mặc định chỉ Admin. Thêm User để mở cho mọi tài khoản.
+    # Cần giới hạn theo dòng thì tạo view riêng đã lọc và khai báo thành dataset khác.
+    roles: [Admin]
+    notes: >-
+      Tiền tính bằng VND. Doanh thu là tổng amount của các dòng có status = 'completed'.
+      Đơn hủy có status = 'cancelled' và không tính vào doanh thu. Dữ liệu từ 2024-01-01 đến 2025-12-31.
+      Chỉ dùng sales_targets khi câu hỏi nói về chỉ tiêu. Khi đó nối hai view theo region và tháng: date_trunc('month', order_date) = month. Tổng hợp từng view trước khi nối. Dữ liệu chỉ có loại khách, không có tên khách.
+    views:
+      sales_lines:
+        description: Mỗi dòng là một đơn hàng gồm một sản phẩm
+        columns:
+          order_id: {type: int, description: Mã đơn}
+          order_date: {type: date, description: Ngày đặt}
+          region: {type: text, description: Khu vực, values: [Bắc, Trung, Nam]}
+          customer_type: {type: text, description: Loại khách, values: [Cá nhân, Doanh nghiệp]}
+          product: {type: text, description: Tên sản phẩm}
+          category: {type: text, description: Nhóm hàng, values: [Máy tính, Màn hình, Phụ kiện, Thiết bị văn phòng]}
+          quantity: {type: int, description: Số lượng}
+          unit_price: {type: numeric, description: Đơn giá VND}
+          amount: {type: numeric, description: Thành tiền VND}
+          status: {type: text, description: Trạng thái, values: [completed, cancelled]}
+      sales_targets:
+        description: Chỉ tiêu doanh thu theo tháng và khu vực
+        columns:
+          month: {type: date, description: Ngày đầu tháng}
+          region: {type: text, description: Khu vực, values: [Bắc, Trung, Nam]}
+          target_amount: {type: numeric, description: Chỉ tiêu doanh thu VND}

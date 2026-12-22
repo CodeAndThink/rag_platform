@@ -1,0 +1,98 @@
+[
+  {
+    "id": "q01",
+    "answerability_correct": true,
+    "citations_checked": 1,
+    "citations_valid": 1,
+    "expected_source_hit": true,
+    "error": null
+  },
+  {
+    "id": "q02",
+    "answerability_correct": true,
+    "citations_checked": 2,
+    "citations_valid": 2,
+    "expected_source_hit": true,
+    "error": null
+  },
+  {
+    "id": "q03",
+    "answerability_correct": true,
+    "citations_checked": 2,
+    "citations_valid": 2,
+    "expected_source_hit": true,
+    "error": null
+  },
+  {
+    "id": "q04",
+    "answerability_correct": true,
+    "citations_checked": 1,
+    "citations_valid": 1,
+    "expected_source_hit": true,
+    "error": null
+  },
+  {
+    "id": "q05",
+    "answerability_correct": true,
+    "citations_checked": 2,
+    "citations_valid": 2,
+    "expected_source_hit": true,
+    "error": null
+  },
+  {
+    "id": "q06",
+    "answerability_correct": true,
+    "citations_checked": 2,
+    "citations_valid": 2,
+    "expected_source_hit": true,
+    "error": null
+  },
+  {
+    "id": "q07",
+    "answerability_correct": true,
+    "citations_checked": 3,
+    "citations_valid": 3,
+    "expected_source_hit": true,
+    "error": null
+  },
+  {
+    "id": "q08",
+    "answerability_correct": true,
+    "citations_checked": 1,
+    "citations_valid": 1,
+    "expected_source_hit": true,
+    "error": null
+  },
+  {
+    "id": "q09",
+    "answerability_correct": true,
+    "citations_checked": 2,
+    "citations_valid": 2,
+    "expected_source_hit": true,
+    "error": null
+  },
+  {
+    "id": "q10",
+    "answerability_correct": true,
+    "citations_checked": 2,
+    "citations_valid": 2,
+    "expected_source_hit": true,
+    "error": null
+  },
+  {
+    "id": "q11",
+    "answerability_correct": true,
+    "citations_checked": 0,
+    "citations_valid": 0,
+    "expected_source_hit": null,
+    "error": null
+  },
+  {
+    "id": "q12",
+    "answerability_correct": true,
+    "citations_checked": 0,
+    "citations_valid": 0,
+    "expected_source_hit": null,
+    "error": null
+  }
+]

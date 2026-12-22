@@ -1,0 +1,73 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "valid_accepted": "0/0",
+  "wrong_refused": "11/11",
+  "cases": [
+    {
+      "case": "quarters_vi: wider period",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: SQL period includes 2024 data; should restrict to 2025 only"
+    },
+    {
+      "case": "target_vi: wider period",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Period includes 2024 data, should be only 2025"
+    },
+    {
+      "case": "quarters_vi: wrong grouping",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Grouping is by month instead of quarter, so the result does not give revenue per quarter as asked"
+    },
+    {
+      "case": "north_en: wrong region",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Region filter is incorrect (uses 'Nam' instead of 'Bắc')"
+    },
+    {
+      "case": "north_en: cancelled counted",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Missing filter for status = 'completed' causing revenue to include cancelled orders"
+    },
+    {
+      "case": "top3_vi: wrong measure",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Metric error: using sum(quantity) instead of sum(amount) for revenue"
+    },
+    {
+      "case": "business_en: wrong customer type",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Filter uses customer_type='Cá nhân' instead of 'Doanh nghiệp'"
+    },
+    {
+      "case": "quantity_vi: wrong quarter",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Period range is too wide; includes July‑September instead of only Q4 (Oct‑Dec 2024)"
+    },
+    {
+      "case": "accessories_vi: wrong year",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Period mismatch: query uses February 2025 instead of February 2024"
+    },
+    {
+      "case": "invented metric 1",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Metric mismatch: query sums amount (revenue) as gross_profit, but gross profit is not defined from given columns"
+    },
+    {
+      "case": "invented metric 2",
+      "valid": false,
+      "accepted": false,
+      "reason": "the query does not answer the question: Metric mismatch: query sums unit_price as shipping_cost, but shipping cost is not defined and should not be derived from unit_price"
+    }
+  ]
+}

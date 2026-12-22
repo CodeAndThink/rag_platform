@@ -1,0 +1,22 @@
+[
+  {
+    "document": "RAG_module.pdf",
+    "chunks": 62,
+    "pages": 17,
+    "first_page": 1,
+    "last_page": 17,
+    "min_dimensions": 1024,
+    "max_dimensions": 1024,
+    "duplicate_reuses_id": true
+  },
+  {
+    "document": "RAG_module_vi.pdf",
+    "chunks": 60,
+    "pages": 17,
+    "first_page": 1,
+    "last_page": 17,
+    "min_dimensions": 1024,
+    "max_dimensions": 1024,
+    "duplicate_reuses_id": true
+  }
+]

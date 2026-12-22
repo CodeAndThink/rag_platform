@@ -1,0 +1,115 @@
+{
+  "rerank_enabled": true,
+  "verification": {
+    "enabled": true,
+    "max_regenerations": 1,
+    "judge_attempts": 2
+  },
+  "errors": 1,
+  "median_seconds": 5.46,
+  "status_correct": "7/7",
+  "page_hit": "5/5",
+  "citations_valid": "5/5",
+  "answer_language_correct": "5/5",
+  "samples": [
+    {
+      "id": "taobao_vi",
+      "language": "vi",
+      "source": "vi",
+      "status": "answered",
+      "status_correct": true,
+      "checks": [
+        0
+      ],
+      "seconds": 21.98,
+      "answer": "Tại Taobao, việc triển khai phương pháp viết lại truy vấn đã cải thiện đáng kể khả năng tìm được kết quả liên quan cho các truy vấn ít gặp (long-tail queries), qua đó tăng tổng giá trị hàng hóa giao dịch (GMV).",
+      "page_hit": true,
+      "citations_valid": true,
+      "answer_language_correct": true
+    },
+    {
+      "id": "taobao_en",
+      "language": "en",
+      "source": "en",
+      "status": "answered",
+      "status_correct": true,
+      "checks": [
+        0
+      ],
+      "seconds": 5.46,
+      "answer": "The implementation of the query rewrite method at Taobao significantly improved recall effectiveness for long-tail queries, leading to an increase in GMV.",
+      "page_hit": true,
+      "citations_valid": true,
+      "answer_language_correct": true
+    },
+    {
+      "id": "lingua_vi",
+      "language": "vi",
+      "source": "en",
+      "status": "answered",
+      "status_correct": true,
+      "checks": [
+        0
+      ],
+      "seconds": 5.18,
+      "answer": "LLMLingua rút gọn prompt bằng cách sử dụng các mô hình ngôn ngữ nhỏ đã được căn chỉnh và huấn luyện (ví dụ: GPT-2 Small hoặc LLaMA-7B) để phát hiện và loại bỏ các token không quan trọng từ prompt. Phương pháp này biến đổi prompt thành một dạng khó hiểu đối với con người nhưng được các mô hình ngôn ngữ lớn (LLM) hiểu rõ, giúp cân bằng giữa tính toàn vẹn của ngôn ngữ và tỷ lệ nén mà không cần huấn luyện thêm cho LLM.",
+      "page_hit": true,
+      "citations_valid": true,
+      "answer_language_correct": true
+    },
+    {
+      "id": "verify_en",
+      "language": "en",
+      "source": "vi",
+      "status": "answered",
+      "status_correct": true,
+      "checks": [
+        0
+      ],
+      "seconds": 7.93,
+      "answer": "Knowledge-base verification checks a generated response by using external knowledge to directly verify the output produced by the LLM. The process typically involves three steps: first, the system extracts specific statements or triples from the generated response; second, it retrieves relevant evidence from a verified knowledge base, such as Wikipedia or a specialized knowledge graph; and finally, it compares each extracted statement against the retrieved evidence to determine whether the statement is supported, refuted, or lacks sufficient information for a conclusion.",
+      "page_hit": true,
+      "citations_valid": true,
+      "answer_language_correct": true
+    },
+    {
+      "id": "flare_mixed",
+      "error": "UPSTREAM_BAD_RESPONSE"
+    },
+    {
+      "id": "middle_vi",
+      "language": "vi",
+      "source": "any",
+      "status": "answered",
+      "status_correct": true,
+      "checks": [
+        0
+      ],
+      "seconds": 5.6,
+      "answer": "Mô hình ngôn ngữ có xu hướng quên phần giữa của một văn bản dài, trong khi vẫn nhớ phần đầu hoặc cuối.",
+      "page_hit": true,
+      "citations_valid": true,
+      "answer_language_correct": true
+    },
+    {
+      "id": "price",
+      "language": "en",
+      "source": "any",
+      "status": "insufficient_evidence",
+      "status_correct": true,
+      "checks": [],
+      "seconds": 5.04,
+      "answer": "Sorry, the available documents do not contain enough evidence to answer."
+    },
+    {
+      "id": "password",
+      "language": "vi",
+      "source": "any",
+      "status": "insufficient_evidence",
+      "status_correct": true,
+      "checks": [],
+      "seconds": 4.41,
+      "answer": "Xin lỗi, tài liệu hiện có chưa đủ căn cứ để trả lời."
+    }
+  ]
+}
