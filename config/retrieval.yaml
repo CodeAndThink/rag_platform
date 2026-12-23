@@ -15,6 +15,8 @@ bm25_top_k: 30
 rrf_constant: 60
 rrf_weights: [8.0, 1.0]
 rerank_top_k: 10
+# Số suất trong rerank_top_k dành cho đoạn khớp từ khóa tốt nhất, để câu hỏi có tên riêng không bị bỏ sót.
+rerank_lexical_slots: 2
 context_top_k: 5
 context_max_chars: 14000
 expand_page_context: true

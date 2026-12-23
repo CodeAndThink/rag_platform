@@ -92,5 +92,16 @@ class SourceIdTests(unittest.TestCase):
         self.assertEqual(without_ids("Nothing here.", {}), "Nothing here.")
 
 
+class KeepLexicalTests(unittest.TestCase):
+    def test_keyword_matches_get_a_place_without_growing_the_list(self):
+        from app.retrieval import keep_lexical
+        config = {"rerank_enabled": True, "rerank_top_k": 3, "rerank_lexical_slots": 2}
+        ids = ["a", "b", "c", "d", "e"]
+        self.assertEqual(keep_lexical(ids, ["e", "a"], config), ["a", "b", "e", "c", "d"])
+        self.assertEqual(keep_lexical(ids, ["d", "e"], config), ["a", "d", "e", "b", "c"])
+        self.assertEqual(keep_lexical(ids, ["e"], {**config, "rerank_enabled": False}), ids)
+        self.assertEqual(keep_lexical([], [], config), [])
+
+
 if __name__ == "__main__":
     unittest.main()

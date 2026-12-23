@@ -3,7 +3,7 @@ import json
 import psycopg
 from psycopg.rows import dict_row
 
-from app.retrieval import bm25, reciprocal_rank_fusion
+from app.retrieval import bm25, keep_lexical, reciprocal_rank_fusion
 
 
 def visible(include_private: bool) -> list[str]:
@@ -90,6 +90,7 @@ class Repository:
                 ids = reciprocal_rank_fusion(
                     [[row["id"] for row in dense], [row["id"] for row in lexical]], config["rrf_constant"],
                     config.get("rrf_weights"))
+                ids = keep_lexical(ids, [row["id"] for row in lexical], config)
                 return [by_id[item] for item in ids]
             corpus = conn.execute(
                 """SELECT c.id, c.document_id, c.page, c.content, c.parent_id, d.name
@@ -102,5 +103,6 @@ class Repository:
         lexical_ids = [row["id"] for score, row in lexical if score > 0][:config["bm25_top_k"]]
         ids = reciprocal_rank_fusion([[row["id"] for row in dense], lexical_ids], config["rrf_constant"],
                                      config.get("rrf_weights"))
+        ids = keep_lexical(ids, lexical_ids, config)
         by_id = {row["id"]: row for row in corpus}
         return [by_id[item] for item in ids if item in by_id]
