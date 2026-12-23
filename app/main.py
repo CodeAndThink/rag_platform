@@ -12,7 +12,7 @@ from fastapi.responses import StreamingResponse
 
 from app import logs
 from app.auth import Principal, current_user, jwt_secret, router as auth_router
-from app.config import Settings, load_config
+from app.config import VERSION, Settings, load_config
 from app.errors import ApiError, ErrorResponse, handle, install, to_api_error
 from app.pipeline import Pipeline
 from app.schemas import QueryRequest, QueryResponse
@@ -32,7 +32,7 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="RAG Platform", version="0.1.0", lifespan=lifespan,
+app = FastAPI(title="RAG Platform", version=VERSION, lifespan=lifespan,
               responses={422: {"model": ErrorResponse}, "default": {"model": ErrorResponse}})
 install(app)
 app.include_router(auth_router)
