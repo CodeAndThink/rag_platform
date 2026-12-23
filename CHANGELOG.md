@@ -4,6 +4,8 @@ Ghi các thay đổi ảnh hưởng tới người dùng API hoặc người v�
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-23
+
 ### Added
 
 - `CORS_ORIGINS` trong `.env` khai báo các địa chỉ web được gọi API từ trình duyệt. Để trống thì không cho địa chỉ nào.
