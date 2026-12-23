@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     # Load the local models before accepting requests. Without it, the first question waits for them.
     preload_models: bool = False
+    # Web addresses allowed to call the API from a browser, separated by commas. Empty allows none.
+    cors_origins: str = ""
     database_url: str = "postgresql://rag:rag@localhost:5432/rag"
 
 
