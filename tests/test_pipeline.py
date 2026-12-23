@@ -37,6 +37,20 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
             self.assertIs(self.pipeline.repo.retrieve.call_args.kwargs["include_private"], expected)
             self.assertIs(self.pipeline.repo.page_chunks.call_args.kwargs["include_private"], expected)
 
+    async def test_best_passages_are_kept_before_the_rest_of_their_pages(self):
+        def passage(name, page):
+            return {"id": name, "document_id": "d", "page": page, "parent_id": None, "content": name.ljust(10, ".")}
+
+        found = [passage("first", 1), passage("second", 2)]
+        self.pipeline.config.update(expand_page_context=True, context_top_k=2, context_max_chars=30)
+        self.pipeline.repo.page_chunks = Mock(side_effect=lambda row, *_, **__: [
+            passage(f"p{row['page']}a", row["page"]), row, passage(f"p{row['page']}b", row["page"])])
+
+        chosen = await self.pipeline.select_context(found)
+
+        # Two passages and one neighbour fit. Each passage stays next to its own page.
+        self.assertEqual([row["id"] for row in chosen], ["first", "p1a", "second"])
+
     async def test_no_sources(self):
         self.pipeline.llm.complete = AsyncMock()
         self.pipeline.repo.retrieve = Mock(return_value=[])
@@ -67,6 +81,26 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
         self.pipeline.llm.complete = AsyncMock(side_effect=ModelUnavailable("unavailable"))
         with self.assertRaises(ModelUnavailable):
             await self.pipeline.query("Question", "trace")
+
+
+class SourceIdTests(unittest.TestCase):
+    def test_copied_source_ids_are_removed(self):
+        from app.pipeline import without_ids
+        ids = ["a1-b2", "c3-d4"]
+        self.assertEqual(without_ids("One [a1-b2, c3-d4]. Two (source_id: c3-d4), [1] and [see] stay.", ids),
+                         "One. Two, [1] and [see] stay.")
+        self.assertEqual(without_ids("Nothing here.", {}), "Nothing here.")
+
+
+class KeepLexicalTests(unittest.TestCase):
+    def test_keyword_matches_get_a_place_without_growing_the_list(self):
+        from app.retrieval import keep_lexical
+        config = {"rerank_enabled": True, "rerank_top_k": 3, "rerank_lexical_slots": 2}
+        ids = ["a", "b", "c", "d", "e"]
+        self.assertEqual(keep_lexical(ids, ["e", "a"], config), ["a", "b", "e", "c", "d"])
+        self.assertEqual(keep_lexical(ids, ["d", "e"], config), ["a", "d", "e", "b", "c"])
+        self.assertEqual(keep_lexical(ids, ["e"], {**config, "rerank_enabled": False}), ids)
+        self.assertEqual(keep_lexical([], [], config), [])
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 import asyncio
 import json
 import logging
+import re
 
 from app.config import ROOT, Settings, load_config
 from app.groq import GroqClient, ModelUnavailable
@@ -16,6 +17,15 @@ def insufficient_message(language: str | None, structured: bool = False) -> str:
     if language in (None, "vi"):
         return f"Xin lỗi, {'dữ liệu' if structured else 'tài liệu'} hiện có chưa đủ căn cứ để trả lời."
     return f"Sorry, the available {'data does' if structured else 'documents do'} not contain enough evidence to answer."
+
+
+def without_ids(answer: str, ids) -> str:
+    """Remove source IDs that the model copied into the text. Readers get the sources as citations."""
+    if not ids:
+        return answer
+    known = "(?:" + "|".join(map(re.escape, ids)) + ")"
+    listed = rf"(?:source_ids?\s*[:=]?\s*)?{known}(?:\s*[,;]\s*{known})*"
+    return re.sub(rf"[ \t]*(?:\[{listed}\]|\({listed}\)|{listed})", "", answer)
 
 
 class Pipeline:
@@ -113,16 +123,18 @@ class Pipeline:
                 if candidate["id"] not in seen_ids:
                     candidates.append(candidate)
                     seen_ids.add(candidate["id"])
-        selected = []
+        # The best rows get room first. Otherwise a long page around the first one can push the others out.
+        best = {row["id"] for row in seeds}
+        kept = set()
         remaining = self.config["context_max_chars"]
-        for row in candidates:
+        for row in sorted(candidates, key=lambda row: row["id"] not in best):
             if len(row["content"]) <= remaining:
-                selected.append(row)
+                kept.add(row["id"])
                 remaining -= len(row["content"])
-        return selected
+        return [row for row in candidates if row["id"] in kept]
 
     @staticmethod
-    def parse_answer(output: str, by_id: dict) -> tuple[str, list[str]] | None:
+    def parse_answer(output: str, by_id: dict, clean: bool = True) -> tuple[str, list[str]] | None:
         """Return the answer and its source IDs, or None when it is unusable or has no known source."""
         try:
             result = json.loads(output)
@@ -133,7 +145,9 @@ class Pipeline:
                 or not isinstance(ids, list) or not ids
                 or not all(isinstance(source, str) and source in by_id for source in ids)):
             return None
-        return answer, list(dict.fromkeys(ids))
+        if clean:
+            answer = without_ids(answer, by_id)
+        return (answer, list(dict.fromkeys(ids))) if answer.strip() else None
 
     async def verified(self, question: str, result: tuple[str, list[str]], messages: list[dict],
                        by_id: dict) -> tuple[str, list[str]] | None:
@@ -169,7 +183,7 @@ class Pipeline:
             delta = decoder.feed(fragment)
             if delta:
                 await on_delta(delta)
-        result = self.parse_answer(decoder.buffer, dict.fromkeys(known))
+        result = self.parse_answer(decoder.buffer, dict.fromkeys(known), clean=False)
         if decoder.emitted and (not result or not result[0].startswith(decoder.emitted)):
             raise ModelUnavailable("Câu trả lời trong luồng không hoàn chỉnh", "UPSTREAM_BAD_RESPONSE")
         return result

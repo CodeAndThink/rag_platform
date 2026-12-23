@@ -2,6 +2,7 @@ from pathlib import Path
 import os
 
 import yaml
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,9 +16,21 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     # Load the local models before accepting requests. Without it, the first question waits for them.
     preload_models: bool = False
+    # Web addresses allowed to call the API from a browser, separated by commas. Empty allows none.
+    cors_origins: str = ""
+    # Overrides rerank_enabled in config/retrieval.yaml for this machine. Empty keeps the value of the file.
+    rerank_enabled: bool | None = None
     database_url: str = "postgresql://rag:rag@localhost:5432/rag"
+
+    @field_validator("rerank_enabled", mode="before")
+    @classmethod
+    def empty_is_unset(cls, value):
+        return None if value == "" else value
 
 
 def load_config(name: str) -> dict:
     with (ROOT / "config" / name).open(encoding="utf-8") as file:
-        return yaml.safe_load(file)
+        config = yaml.safe_load(file)
+    if name == "retrieval.yaml" and (override := Settings().rerank_enabled) is not None:
+        config["rerank_enabled"] = override
+    return config

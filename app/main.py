@@ -7,12 +7,13 @@ from uuid import UUID, uuid4
 
 import psycopg
 from fastapi import Depends, FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 
 from app import logs
 from app.auth import Principal, current_user, jwt_secret, router as auth_router
 from app.config import Settings, load_config
-from app.errors import ApiError, ErrorResponse, install, to_api_error
+from app.errors import ApiError, ErrorResponse, handle, install, to_api_error
 from app.pipeline import Pipeline
 from app.schemas import QueryRequest, QueryResponse
 from app.document_api import router as document_router
@@ -50,12 +51,29 @@ async def request_duration(request, call_next):
     except ValueError:
         request.state.trace_id = str(uuid4())
     logs.trace_id.set(request.state.trace_id)
-    response = await call_next(request)
+    try:
+        response = await call_next(request)
+    except Exception as exc:
+        # Answer here: a response made outside the CORS middleware is unreadable for the browser.
+        response = await handle(request, exc)
     response.headers["X-Request-ID"] = request.state.trace_id
     logging.getLogger(__name__).info("http method=%s path=%s status=%s seconds=%.3f",
                                     request.method, request.url.path, response.status_code,
                                     time.perf_counter() - started)
     return response
+
+
+def cors_options(origins: str) -> dict:
+    allowed = [item.strip().rstrip("/") for item in origins.split(",") if item.strip()]
+    if any("*" in item for item in allowed):
+        raise ValueError("CORS_ORIGINS needs exact addresses, not *")
+    return {"allow_origins": allowed, "allow_methods": ["GET", "POST", "PATCH"],
+            "allow_headers": ["Authorization", "Content-Type", "X-Request-ID"],
+            "expose_headers": ["X-Request-ID", "X-Total-Count", "Retry-After", "Content-Disposition"]}
+
+
+# Added last so that it wraps every other middleware.
+app.add_middleware(CORSMiddleware, **cors_options(Settings().cors_origins))
 
 
 @app.get("/health/live")

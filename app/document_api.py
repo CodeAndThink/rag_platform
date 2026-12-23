@@ -5,7 +5,7 @@ from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
-from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, Query, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, Query, Response, UploadFile
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -14,7 +14,7 @@ from app.auth import Principal, current_user, require_admin
 from app.config import ROOT
 from app.errors import ApiError, invalid
 from app.documents import Documents, SUPPORTED, VisibilityConflict
-from app.storage import visible
+from app.storage import total_count, visible
 
 router = APIRouter(prefix="/v1/documents", tags=["documents"])
 documents = Documents()
@@ -113,10 +113,12 @@ async def upload(background: BackgroundTasks, file: UploadFile = File(...),
 
 
 @router.get("", response_model=list[DocumentView])
-def list_documents(limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
+def list_documents(response: Response, limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
                    visibility: Literal["public", "private"] | None = None, user: Principal = Depends(current_user)):
     allowed = [item for item in visible(user.is_admin) if visibility in (None, item)]
-    return [view(row) for row in documents.list(limit, offset, allowed)]
+    rows = documents.list(limit, offset, allowed)
+    response.headers["X-Total-Count"] = str(total_count(rows, offset, lambda: documents.list(1, 0, allowed)))
+    return [view(row) for row in rows]
 
 
 @router.get("/{document_id}", response_model=DocumentView)

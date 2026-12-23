@@ -1,6 +1,6 @@
 # RAG Platform API — Endpoint Specification
 
-**Trạng thái:** thiết kế mục tiêu. Phần đã chạy nằm ở cuối tài liệu.  
+**Trạng thái:** thiết kế mục tiêu. Phần đã chạy nằm ở cuối tài liệu, gồm các điểm khác với thiết kế.  
 **Base path:** `/v1` · **Content-Type:** `application/json` (upload dùng `multipart/form-data`).  
 **Auth:** Bearer token; role lấy từ identity đã xác thực, không nhận role từ request body.  
 **Hội thoại:** stateless; không nhận hoặc lưu chat history.
@@ -277,13 +277,14 @@ Các hợp đồng trong tài liệu mô tả thiết kế mục tiêu. Bản ch
 |---|---|---|
 | POST | `/v1/auth/login` | Nhận `username`, `password`; trả `access_token`, `token_type`, `expires_in`, `role` |
 | POST | `/v1/auth/change-password` | Nhận `current_password`, `new_password`; token cũ mất hiệu lực, trả token mới |
-| GET | `/v1/users` | Admin. Danh sách tài khoản, có `limit`, `offset` |
+| GET | `/v1/auth/me` | Trả `id`, `username`, `role` hiện tại của người đang đăng nhập |
+| GET | `/v1/users` | Admin. Danh sách tài khoản, có `limit`, `offset`; header `X-Total-Count` là tổng số |
 | POST | `/v1/users` | Admin. Nhận `username`, `password`, `role`; trả 201 |
 | PATCH | `/v1/users/{id}` | Admin. Nhận `role` hoặc `active`; không cho bỏ Admin đang hoạt động cuối cùng |
 | POST | `/v1/users/{id}/unlock` | Admin. Mở khóa sau nhiều lần nhập sai |
 | POST | `/v1/users/{id}/reset-password` | Admin. Nhận `password`; mở khóa và thu hồi token cũ |
 | POST | `/v1/documents` | Admin. Nhận form `file`, `visibility` (bắt buộc), `ocr`, `language`, `engine`, `metadata`, `caption_images`; trả 202 và thông tin tài liệu |
-| GET | `/v1/documents` | Danh sách theo quyền, có `limit`, `offset`, `visibility` |
+| GET | `/v1/documents` | Danh sách theo quyền, có `limit`, `offset`, `visibility`; header `X-Total-Count` là tổng số trong phạm vi được đọc |
 | GET | `/v1/documents/{id}` | Thông tin và trạng thái xử lý |
 | GET | `/v1/documents/{id}/pages` | Markdown theo trang, hỗ trợ `limit` và `offset` |
 | GET | `/v1/documents/{id}/original` | Bản gốc đã lưu |
@@ -298,3 +299,14 @@ Các hợp đồng trong tài liệu mô tả thiết kế mục tiêu. Bản ch
 
 Trạng thái gồm `queued`, `processing`, `ready`, `failed`. Định dạng hỗ trợ là PDF, DOCX, MD và TXT. `engine` nhận `rapid` hoặc `easy`. Form `metadata` nhận JSON object tùy chọn. Xem [IMPLEMENTATION_STATUS.md](../planning/IMPLEMENTATION_STATUS.md) để biết các phần còn mở.
 
+## Gọi từ trình duyệt
+
+`CORS_ORIGINS` liệt kê các địa chỉ web được gọi API, phân cách bằng dấu phẩy, khớp chính xác và không nhận `*`. Để trống thì không mở cho địa chỉ nào. Trình duyệt đọc được các header `X-Request-ID`, `X-Total-Count`, `Retry-After` và `Content-Disposition`.
+
+## Điểm khác giữa thiết kế và bản hiện tại
+
+- `GET /health/ready` chỉ trả `{"status":"ready"}`, không có `dependencies`.
+- `GET /v1/documents` dùng `limit`, `offset`, `visibility`; chưa có `page`, `page_size`, `document_type`.
+- `filters` của query chỉ có `document_ids` và `metadata`. Trường khác, gồm `document_types`, bị bỏ qua.
+- Upload trả thông tin tài liệu với khóa `id`, không nhận `document_name`.
+- `trace_id` của yêu cầu và xác nhận xóa chỉ có ở header `X-Request-ID`. Xác nhận xóa trả `{"status":"deleted","id":"..."}`.

@@ -9,6 +9,7 @@ Cài đặt lần đầu xem [README.md](../README.md). Mã lỗi API xem [API_S
 - [ ] Đổi mật khẩu PostgreSQL mặc định `rag` trong Compose và `DATABASE_URL`.
 - [ ] Tạo ít nhất hai Admin, phòng khi một tài khoản bị khóa.
 - [ ] Đặt reverse proxy có HTTPS và giới hạn tần suất theo IP. Tắt buffering cho `/v1/query/stream`.
+- [ ] Đặt `CORS_ORIGINS` là địa chỉ chính xác của web, nếu dùng web.
 - [ ] Nâng gói Groq. Gói hiện tại chỉ đủ khoảng 100 câu hỏi tài liệu mỗi ngày với hai model chính.
 - [ ] Đồng ý với chủ dữ liệu về việc gửi nội dung tài liệu và kết quả truy vấn tới Groq.
 
@@ -35,7 +36,7 @@ Chạy một tiến trình. Mỗi tiến trình nạp riêng khoảng 4,6 GB mod
 | 4 | 7,7 s / 10,5 s | 2,5 s / 2,6 s |
 | 8 | 16,3 s / 18,0 s | 2,6 s / 2,7 s |
 
-Reranking chạy lần lượt trên GPU nên là điểm nghẽn. Nó đưa đúng trang vào kết quả đầu tiên nhiều hơn (35/36 so với 30/36 câu). Tắt bằng `rerank_enabled: false` khi cần phục vụ nhiều người trên máy này, hoặc dùng máy có GPU mạnh hơn.
+Reranking chạy lần lượt trên GPU nên là điểm nghẽn. Nó đưa đúng trang vào kết quả đầu tiên nhiều hơn (35/36 so với 30/36 câu). Tắt bằng `RERANK_ENABLED=false` trong `.env` rồi khởi động lại API khi cần phục vụ nhiều người trên máy này, hoặc dùng máy có GPU mạnh hơn.
 
 BM25 trong ứng dụng đọc toàn bộ đoạn văn ở mỗi câu hỏi: 0,08 giây với 1.200 đoạn, 0,4 giây với 6.000 đoạn, 1,6 giây với 24.000 đoạn, chưa tính thời gian đọc từ database. Nên chuyển sang `lexical_backend: pg_search` khi có trên khoảng 5.000 đoạn.
 

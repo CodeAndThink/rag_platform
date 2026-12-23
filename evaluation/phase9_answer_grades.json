@@ -1,0 +1,191 @@
+{
+  "graded_run": "phase9_answer_results_run1.json",
+  "graded_by": "Claude, đọc đối chiếu với đoạn nguồn. Chưa có người duyệt.",
+  "summary": {
+    "correct_refusal": 8,
+    "correct": 34,
+    "wrong_refusal": 1,
+    "no_answer": 1
+  },
+  "grades": [
+    {
+      "id": "price",
+      "grade": "correct_refusal"
+    },
+    {
+      "id": "password",
+      "grade": "correct_refusal"
+    },
+    {
+      "id": "gpu",
+      "grade": "correct_refusal"
+    },
+    {
+      "id": "database",
+      "grade": "correct_refusal"
+    },
+    {
+      "id": "nobel",
+      "grade": "correct_refusal"
+    },
+    {
+      "id": "bleu_vi",
+      "grade": "correct_refusal"
+    },
+    {
+      "id": "hotpot_en",
+      "grade": "correct_refusal"
+    },
+    {
+      "id": "taobao_cost",
+      "grade": "correct_refusal"
+    },
+    {
+      "id": "levels_en",
+      "grade": "correct"
+    },
+    {
+      "id": "levels_vi",
+      "grade": "correct"
+    },
+    {
+      "id": "training_en",
+      "grade": "wrong_refusal",
+      "note": "Từ chối nhầm: đoạn chứa đáp án đứng thứ 16, ngoài 10 đoạn được rerank. Đã sửa ở khâu tìm kiếm, chưa hỏi lại."
+    },
+    {
+      "id": "training_vi",
+      "grade": "correct"
+    },
+    {
+      "id": "indexing_en",
+      "grade": "correct"
+    },
+    {
+      "id": "indexing_vi",
+      "grade": "correct"
+    },
+    {
+      "id": "small_to_big_en",
+      "grade": "correct"
+    },
+    {
+      "id": "small_to_big_vi",
+      "grade": "correct"
+    },
+    {
+      "id": "kg_index_en",
+      "grade": "correct"
+    },
+    {
+      "id": "kg_index_vi",
+      "grade": "correct"
+    },
+    {
+      "id": "hyde_en",
+      "grade": "correct"
+    },
+    {
+      "id": "hyde_vi",
+      "grade": "correct"
+    },
+    {
+      "id": "taobao_en",
+      "grade": "correct"
+    },
+    {
+      "id": "taobao_vi",
+      "grade": "correct"
+    },
+    {
+      "id": "sparse_en",
+      "grade": "correct",
+      "note": "Đúng ý chính. Nói 'often miss', mạnh hơn nguồn ('may be less effective')."
+    },
+    {
+      "id": "sparse_vi",
+      "grade": "correct"
+    },
+    {
+      "id": "middle_en",
+      "grade": "correct"
+    },
+    {
+      "id": "middle_vi",
+      "grade": "correct"
+    },
+    {
+      "id": "lingua_en",
+      "grade": "correct"
+    },
+    {
+      "id": "lingua_vi",
+      "grade": "correct"
+    },
+    {
+      "id": "verify_en",
+      "grade": "correct"
+    },
+    {
+      "id": "verify_vi",
+      "grade": "correct"
+    },
+    {
+      "id": "rrf_en",
+      "grade": "correct"
+    },
+    {
+      "id": "rrf_vi",
+      "grade": "correct"
+    },
+    {
+      "id": "rrr_en",
+      "grade": "correct"
+    },
+    {
+      "id": "rrr_vi",
+      "grade": "correct"
+    },
+    {
+      "id": "branch_en",
+      "grade": "correct"
+    },
+    {
+      "id": "branch_vi",
+      "grade": "no_answer",
+      "note": "Hết lượt Groq, chưa có câu trả lời."
+    },
+    {
+      "id": "judge_en",
+      "grade": "correct"
+    },
+    {
+      "id": "judge_vi",
+      "grade": "correct"
+    },
+    {
+      "id": "flare_en",
+      "grade": "correct"
+    },
+    {
+      "id": "flare_vi",
+      "grade": "correct"
+    },
+    {
+      "id": "hyde_mixed",
+      "grade": "correct"
+    },
+    {
+      "id": "flare_mixed",
+      "grade": "correct"
+    },
+    {
+      "id": "judge_mixed",
+      "grade": "correct"
+    },
+    {
+      "id": "lingua_mixed",
+      "grade": "correct"
+    }
+  ]
+}
