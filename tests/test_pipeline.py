@@ -83,5 +83,14 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
             await self.pipeline.query("Question", "trace")
 
 
+class SourceIdTests(unittest.TestCase):
+    def test_copied_source_ids_are_removed(self):
+        from app.pipeline import without_ids
+        ids = ["a1-b2", "c3-d4"]
+        self.assertEqual(without_ids("One [a1-b2, c3-d4]. Two (source_id: c3-d4), [1] and [see] stay.", ids),
+                         "One. Two, [1] and [see] stay.")
+        self.assertEqual(without_ids("Nothing here.", {}), "Nothing here.")
+
+
 if __name__ == "__main__":
     unittest.main()
