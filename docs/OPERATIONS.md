@@ -36,7 +36,7 @@ Chạy một tiến trình. Mỗi tiến trình nạp riêng khoảng 4,6 GB mod
 | 4 | 7,7 s / 10,5 s | 2,5 s / 2,6 s |
 | 8 | 16,3 s / 18,0 s | 2,6 s / 2,7 s |
 
-Reranking chạy lần lượt trên GPU nên là điểm nghẽn. Nó đưa đúng trang vào kết quả đầu tiên nhiều hơn (35/36 so với 30/36 câu). Tắt bằng `rerank_enabled: false` khi cần phục vụ nhiều người trên máy này, hoặc dùng máy có GPU mạnh hơn.
+Reranking chạy lần lượt trên GPU nên là điểm nghẽn. Nó đưa đúng trang vào kết quả đầu tiên nhiều hơn (35/36 so với 30/36 câu). Tắt bằng `RERANK_ENABLED=false` trong `.env` rồi khởi động lại API khi cần phục vụ nhiều người trên máy này, hoặc dùng máy có GPU mạnh hơn.
 
 BM25 trong ứng dụng đọc toàn bộ đoạn văn ở mỗi câu hỏi: 0,08 giây với 1.200 đoạn, 0,4 giây với 6.000 đoạn, 1,6 giây với 24.000 đoạn, chưa tính thời gian đọc từ database. Nên chuyển sang `lexical_backend: pg_search` khi có trên khoảng 5.000 đoạn.
 
