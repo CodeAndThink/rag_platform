@@ -113,13 +113,15 @@ class Pipeline:
                 if candidate["id"] not in seen_ids:
                     candidates.append(candidate)
                     seen_ids.add(candidate["id"])
-        selected = []
+        # The best rows get room first. Otherwise a long page around the first one can push the others out.
+        best = {row["id"] for row in seeds}
+        kept = set()
         remaining = self.config["context_max_chars"]
-        for row in candidates:
+        for row in sorted(candidates, key=lambda row: row["id"] not in best):
             if len(row["content"]) <= remaining:
-                selected.append(row)
+                kept.add(row["id"])
                 remaining -= len(row["content"])
-        return selected
+        return [row for row in candidates if row["id"] in kept]
 
     @staticmethod
     def parse_answer(output: str, by_id: dict) -> tuple[str, list[str]] | None:

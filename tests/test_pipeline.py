@@ -37,6 +37,20 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
             self.assertIs(self.pipeline.repo.retrieve.call_args.kwargs["include_private"], expected)
             self.assertIs(self.pipeline.repo.page_chunks.call_args.kwargs["include_private"], expected)
 
+    async def test_best_passages_are_kept_before_the_rest_of_their_pages(self):
+        def passage(name, page):
+            return {"id": name, "document_id": "d", "page": page, "parent_id": None, "content": name.ljust(10, ".")}
+
+        found = [passage("first", 1), passage("second", 2)]
+        self.pipeline.config.update(expand_page_context=True, context_top_k=2, context_max_chars=30)
+        self.pipeline.repo.page_chunks = Mock(side_effect=lambda row, *_, **__: [
+            passage(f"p{row['page']}a", row["page"]), row, passage(f"p{row['page']}b", row["page"])])
+
+        chosen = await self.pipeline.select_context(found)
+
+        # Two passages and one neighbour fit. Each passage stays next to its own page.
+        self.assertEqual([row["id"] for row in chosen], ["first", "p1a", "second"])
+
     async def test_no_sources(self):
         self.pipeline.llm.complete = AsyncMock()
         self.pipeline.repo.retrieve = Mock(return_value=[])
