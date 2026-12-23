@@ -1,5 +1,6 @@
 from pathlib import Path
 import os
+import tomllib
 
 import yaml
 from pydantic import field_validator
@@ -7,6 +8,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parent.parent
 os.environ.setdefault("HF_HOME", str(ROOT / ".cache" / "huggingface"))
+
+# Read from the file: the metadata of an editable install keeps the old number until pip runs again.
+VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
 
 
 class Settings(BaseSettings):
