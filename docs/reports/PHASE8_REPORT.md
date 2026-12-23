@@ -22,13 +22,23 @@ Lỗi kết nối database được thử lại tối đa 5 lần. Truy vấn qu
 | API, role và giới hạn trên PostgreSQL thật, cổng 5432 và 5433 | Đạt toàn bộ |
 | Phát hiện truy vấn cố ý sai, gpt-oss-120b | 11/11 |
 | Phát hiện truy vấn cố ý sai, qwen3.8-27b | 11/11 |
-| 18 câu hỏi, gpt-oss-120b, tới bước kiểm tra truy vấn | Xem bên dưới |
+| 18 câu hỏi trọn luồng, hai model chính, 2026-12-23 | 17/18 đúng nội dung, không câu nào trả số sai |
 | 8 câu hỏi trọn luồng, qwen3.8-27b | 7/8, câu còn lại hỏi thêm khi không cần |
 
 Lượt đo đầu tiên đạt 11/13 và lộ hai câu có số liệu sai: lợi nhuận gộp được trả bằng doanh thu, và phần trăm chỉ tiêu bị tách theo tháng. Bước 4 được thêm vào vì lý do này. Sau đó:
 
 - 17 câu được đo lại với gpt-oss-120b tới bước 4. Mọi truy vấn được chạy đều cho số khớp đáp án chuẩn, trừ một câu không ra dòng nào vì phân biệt chữ hoa và chữ thường. Đã sửa ở máy chủ, kiểm chứng trên PostgreSQL.
 - Các câu không có dữ liệu hoặc ngoài phạm vi đều bị từ chối hoặc hỏi lại.
+
+### Lượt đo ngày 2026-12-23
+
+18 câu trọn luồng, `gpt-oss-120b` và `gpt-oss-20b`, không dùng dự phòng:
+
+- 12 câu có đáp án: 11 câu đúng số. Câu doanh thu theo quý bị từ chối nhầm vì mô hình ghép nhãn "Q1" bằng `CONCAT`, chưa có trong danh sách cho phép.
+- 6 câu phải từ chối: 6/6.
+- Script chấm 16/18 vì không nhận ra tiếng Việt trong một câu trả lời chỉ gồm tên vùng và số.
+
+Đã sửa: cho phép ghép chuỗi `||` và `CONCAT`, tối đa 4 cột trong một truy vấn để không thể nhân đôi văn bản tới hết bộ nhớ. Câu trả lời tiếng Việt thống nhất dùng dấu chấm cho hàng nghìn và dấu phẩy cho phần thập phân. Đo lại 4 câu liên quan: 4/4. Chưa đo lại cả 18 câu sau khi sửa.
 
 ## Số lần gọi và model dự phòng
 
@@ -49,7 +59,6 @@ Gói Groq hiện tại cho mỗi model 100 request mỗi ngày và 8.000 token m
 
 ## Giới hạn
 
-- Chưa đo trọn luồng 18 câu với hai model chính sau khi thêm bước 4, vì gpt-oss-20b hết lượt trong ngày.
 - Câu hỏi và đáp án chuẩn do người triển khai soạn. Khi dùng dữ liệu thật, chủ dữ liệu cần duyệt view, mô tả cột và bộ câu hỏi.
 - Bước 4 là mô hình ngôn ngữ nên vẫn có thể bỏ sót. Người đọc nên đối chiếu `conditions` trong nguồn trả về.
 - `/v1/query` chưa tự chuyển sang dữ liệu dạng bảng. Client gọi `/v1/structured-query`.

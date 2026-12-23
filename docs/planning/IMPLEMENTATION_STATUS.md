@@ -16,7 +16,7 @@ Theo thứ tự trong [lịch triển khai](IMPLEMENTATION_SCHEDULE.md). Các tr
 
 ## Bằng chứng chạy
 
-- 127 kiểm thử tự động đạt bằng `.venv/bin/python -m unittest discover -s tests -q`.
+- 131 kiểm thử tự động đạt bằng `.venv/bin/python -m unittest discover -s tests -q`.
 - [Phân quyền](../../evaluation/phase6_access_results.json) đạt 53/53 kiểm tra trên PostgreSQL thật, gồm việc User không nhận nội dung private.
 - [Vòng đời tài liệu](../../evaluation/document_lifecycle_results.json) ghi nhận PDF, MD và DOCX chuyển sang `ready`, bản gốc và metadata khớp, có Markdown, dùng lại ID khi trùng. Một lượt lỗi mô phỏng chuyển sang `failed` và xử lý lại thành công. Các tài liệu thử đã được dọn sau phép thử.
 - Hai PDF public hiện có bản gốc và 17 trang Markdown mỗi bản trong cơ sở dữ liệu. Đã bổ sung dữ liệu từ các bản lưu trước đó mà không tạo lại embedding.
