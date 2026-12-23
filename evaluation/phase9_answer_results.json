@@ -1,0 +1,1174 @@
+[
+  {
+    "id": "training_vi",
+    "language": "vi",
+    "question": "Ding và cộng sự thảo luận bốn phương pháp huấn luyện RALM nào?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 5.16,
+    "answer": "Ding và cộng sự thảo luận bốn phương pháp huấn luyện RALM bao gồm: phương pháp không cần huấn luyện (training-free methods), phương pháp huấn luyện độc lập (independent training methods), phương pháp huấn luyện tuần tự (sequence training methods) và phương pháp huấn luyện đồng thời (joint training methods).",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "3823",
+        "output": "161"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "1280",
+        "output": "121"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 4,
+        "excerpt": " Cụ thể, họ thảo luận bốn cách huấn luyện RALM gồm phương pháp không cần huấn luyện, huấn luyện độc lập, huấn luyện tuần tự và huấn luyện đồng thời, rồi so sánh ưu nhược điểm của từng cách. Zhao và cộng sự [32] phân tích ứng dụng RAG trong nhiều lĩnh vực như sinh văn bản, mã nguồn, hình ảnh và video từ góc độ trí tuệ tăng cường có khả năng tạo sinh.\n\nCác công trình hệ thống hóa RAG hiện nay chủ yế"
+      },
+      {
+        "document": "RAG_module.pdf",
+        "page": 4,
+        "excerpt": " They specifically discuss four training methods of RALMs: training-free methods, independent training methods, sequence training methods, and joint training methods, and compare their advantages and disadvantages. Zhao et al., [32]analyze the applications of RAG technology in various fields such as text generation, code generation, image generation, and video generation from the perspective of au"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "indexing_vi",
+    "language": "vi",
+    "question": "Việc chia tài liệu thành các đoạn để lập chỉ mục gặp những thách thức chính nào?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 5.75,
+    "answer": "Việc chia tài liệu thành các đoạn để lập chỉ mục gặp ba thách thức chính:\n1. Biểu diễn nội dung chưa đầy đủ: Cách chia đoạn ảnh hưởng đến thông tin ngữ nghĩa trong từng đoạn, khiến thông tin quan trọng có thể bị mất hoặc bị chìm trong ngữ cảnh dài.\n2. Tìm kiếm đoạn tương tự thiếu chính xác: Khi lượng dữ liệu tăng, nhiễu trong kết quả truy xuất cũng tăng, dẫn đến việc hệ thống thường xuyên khớp nhầm dữ liệu, gây lỗi và thiếu tin cậy.\n3. Khó truy nguyên nguồn tham chiếu: Các đoạn có thể đến từ bất kỳ tài liệu nào mà không kèm dấu vết trích dẫn, khiến kết quả có thể bao gồm các đoạn thuộc nhiều tài liệu khác nhau, tuy tương tự về ngữ nghĩa nhưng lại đề cập đến những chủ đề hoàn toàn khác nhau.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "4461",
+        "output": "235"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "1091",
+        "output": "192"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 5,
+        "excerpt": " nhiễu trong kết quả truy xuất cũng tăng. Hệ thống thường xuyên khớp nhầm dữ liệu nên dễ gặp lỗi và thiếu tin cậy. 3) Khó truy nguyên nguồn tham chiếu. Các đoạn có thể đến từ bất kỳ tài liệu nào mà không kèm dấu vết trích dẫn. Vì vậy, kết quả có thể gồm các đoạn thuộc nhiều tài liệu, tương tự về ngữ nghĩa nhưng đề cập đến những chủ đề hoàn toàn khác nhau.\n\n1) Tối ưu đoạn dữ liệu (Chunk Optimizatio"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "small_to_big_en",
+    "language": "en",
+    "question": "Why use small chunks for retrieval but larger ones for synthesis?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 5.5,
+    "answer": "Small chunks are used for retrieval because they enhance retrieval accuracy and contain less noise, whereas larger chunks are used for synthesis because they provide more context. This approach, known as 'Small-to-Big', separates the chunks used for retrieval from those used for synthesis to balance precision in finding relevant information with the comprehensive context needed for generating a coherent answer.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "3453",
+        "output": "135"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "732",
+        "output": "201"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module.pdf",
+        "page": 5,
+        "excerpt": "Small-to-Big [33] separate the chunks used for retrieval from those used for synthesis. Smaller chunks enhance retrieval accuracy, while larger chunks provide more context. One approach is to retrieve smaller summarized chunks and reference their parent larger chunks. Alternatively, individual sentences could be retrieved along with their surrounding text.\n\n2) Structure Organization: One effective"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "small_to_big_vi",
+    "language": "vi",
+    "question": "Vì sao dùng đoạn nhỏ để truy xuất nhưng dùng đoạn lớn hơn để tổng hợp?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 5.95,
+    "answer": "Việc sử dụng đoạn nhỏ để truy xuất và đoạn lớn hơn để tổng hợp nhằm cân bằng giữa độ chính xác và ngữ cảnh. Cụ thể, đoạn nhỏ giúp quá trình truy xuất chính xác hơn do ít nhiễu hơn, trong khi đoạn lớn cung cấp nhiều ngữ cảnh hơn cần thiết cho việc tổng hợp câu trả lời. Phương pháp này (như Small-to-Big) tách biệt các đoạn dùng cho hai mục đích khác nhau để tối ưu hiệu quả hệ thống.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "4604",
+        "output": "157"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "985",
+        "output": "132"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 5,
+        "excerpt": "Small­to­Big [33] tách các đoạn dùng để truy xuất khỏi các đoạn dùng để tổng hợp câu trả lời. Đoạn nhỏ giúp truy xuất chính xác hơn, còn đoạn lớn cung cấp nhiều ngữ cảnh hơn. Một cách là truy xuất các đoạn tóm tắt ngắn rồi tham chiếu đến đoạn cha lớn hơn. Cũng có thể truy xuất từng câu cùng phần văn bản xung quanh.\n\n2) Tổ chức cấu trúc (Structure Organization). Xây dựng cấu trúc phân cấp cho tài l"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "kg_index_en",
+    "language": "en",
+    "question": "How does organising documents with a knowledge graph reduce mismatch errors?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 7.22,
+    "answer": "Organizing documents with a knowledge graph (KG) reduces mismatch errors by clarifying the connections between concepts and entities, which helps maintain consistency within the document structure. Additionally, KGs transform information retrieval into instructions that are intelligible to language models, thereby improving retrieval accuracy and enabling contextually coherent responses.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "3879",
+        "output": "165"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "1309",
+        "output": "199"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module.pdf",
+        "page": 5,
+        "excerpt": " Using Knowledge Graphs (KGs) to structure documents helps maintain consistency by clarifying connections between concepts and entities, reducing the risk of mismatch errors. KGs also transform information retrieval into instructions intelligible to language models, improving retrieval accuracy and enabling contextually coherent responses. This enhances the overall efficiency of the RAG system. Fo"
+      },
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 5,
+        "excerpt": " Dùng đồ thị tri thức (Knowledge Graph, KG) để tổ chức tài liệu giúp làm rõ liên hệ giữa các khái niệm và thực thể, duy trì tính nhất quán và giảm nguy cơ khớp sai. KG cũng chuyển việc truy xuất thông tin thành các chỉ dẫn mà mô hình ngôn ngữ hiểu được, giúp truy xuất chính xác hơn và tạo phản hồi mạch lạc theo ngữ cảnh. Nhờ đó, hiệu suất chung của hệ thống RAG tăng lên. Chẳng hạn, có thể tổ chức "
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "kg_index_vi",
+    "language": "vi",
+    "question": "Tổ chức tài liệu bằng đồ thị tri thức giúp giảm lỗi không khớp như thế nào?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 5.12,
+    "answer": "Tổ chức tài liệu bằng đồ thị tri thức (KG Index) giúp giảm lỗi không khớp (khớp sai) thông qua các cơ chế sau:\n1. Làm rõ liên hệ giữa các khái niệm và thực thể, từ đó duy trì tính nhất quán của dữ liệu.\n2. Chuyển việc truy xuất thông tin thành các chỉ dẫn mà mô hình ngôn ngữ có thể hiểu được, giúp quá trình truy xuất chính xác hơn.\n3. Tạo ra phản hồi mạch lạc theo ngữ cảnh, qua đó tăng hiệu suất chung của hệ thống RAG.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "4407",
+        "output": "178"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "1019",
+        "output": "180"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 5,
+        "excerpt": " Dùng đồ thị tri thức (Knowledge Graph, KG) để tổ chức tài liệu giúp làm rõ liên hệ giữa các khái niệm và thực thể, duy trì tính nhất quán và giảm nguy cơ khớp sai. KG cũng chuyển việc truy xuất thông tin thành các chỉ dẫn mà mô hình ngôn ngữ hiểu được, giúp truy xuất chính xác hơn và tạo phản hồi mạch lạc theo ngữ cảnh. Nhờ đó, hiệu suất chung của hệ thống RAG tăng lên. Chẳng hạn, có thể tổ chức "
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "hyde_en",
+    "language": "en",
+    "question": "Which technique searches with a hypothetical answer instead of the question itself?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 5.58,
+    "answer": "The technique is HyDE (Hypothetical Document Embeddings). It constructs hypothetical documents (assumed answers) when responding to queries instead of directly searching the query, focusing on embedding similarity from answer to answer rather than seeking embedding similarity for the problem or query. Additionally, it includes reverse HyDE, which generates hypothetical queries for each chunk and focuses on retrieval from query to query.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "3862",
+        "output": "248"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "2137",
+        "output": "95"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module.pdf",
+        "page": 6,
+        "excerpt": "yDE [37]. In order to bridge the semantic gap between questions and answers, it constructs hypothetical documents (assumed answers) when responding to queries instead of directly searching the query. It focuses on embedding similarity from answer to answer rather than seeking embedding similarity for the problem or query. In addition, it also includes reverse HyDE, which generate hypothetical quer"
+      },
+      {
+        "document": "RAG_module.pdf",
+        "page": 6,
+        "excerpt": "It focuses on embedding similarity from answer to answer rather than seeking embedding similarity for the problem or query. In addition, it also includes reverse HyDE, which generate hypothetical query for each chunks and focuses on retrieval from query to query.\n\nStep-back Prompting [38]. The original query is abstracted into a high-level concept question (step-back question). In the RAG system, "
+      },
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 6,
+        "excerpt": "Multi­Query. Phương pháp này dùng kỹ thuật thiết kế prompt (prompt engineering) để LLM mở rộng truy vấn, cho phép thực thi song song. Các truy vấn mở rộng được thiết kế kỹ để bảo đảm tính đa dạng và độ bao phủ. Tuy nhiên, chúng có thể làm lu mờ ý định ban đầu của người dùng. Có thể giảm tác động này bằng cách yêu cầu mô hình gán trọng số lớn hơn cho truy vấn gốc.\n\nTruy vấn con (Sub­Query). Bằng cá"
+      },
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 6,
+        "excerpt": " Phiên bản đảo chiều (reverse HyDE) sinh truy vấn giả định cho từng đoạn và tập trung truy xuất bằng cách so khớp truy vấn với truy vấn.\n\nStep­back Prompting [38]. Truy vấn gốc được khái quát hóa thành một câu hỏi ở cấp độ khái niệm cao hơn (step­back question). Hệ thống RAG dùng cả câu hỏi khái quát lẫn truy vấn gốc để truy xuất, sau đó kết hợp các kết quả để mô hình ngôn ngữ sinh câu trả lời.\n\n3"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "hyde_vi",
+    "language": "vi",
+    "question": "Kỹ thuật nào tìm kiếm bằng một câu trả lời giả định thay vì chính câu hỏi?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 5.6,
+    "answer": "Kỹ thuật HyDE (Hypothetical Document Embeddings) tìm kiếm bằng cách tạo ra một tài liệu giả định (câu trả lời giả định) cho truy vấn trước khi thực hiện tìm kiếm, thay vì sử dụng trực tiếp câu hỏi gốc. Kỹ thuật này tập trung vào việc so sánh độ tương đồng giữa các vector nhúng (embedding) của các câu trả lời với nhau để thu hẹp khoảng cách ngữ nghĩa giữa câu hỏi và câu trả lời.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "3673",
+        "output": "196"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "1291",
+        "output": "118"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 6,
+        "excerpt": "qua đó tăng tổng giá trị hàng hóa giao dịch (GMV) [10].\n\nHyDE [37]. Để thu hẹp khoảng cách ngữ nghĩa giữa câu hỏi và câu trả lời, HyDE tạo tài liệu giả định (câu trả lời giả định) cho truy vấn trước khi tìm kiếm. Trọng tâm là so sánh độ tương đồng giữa các vector nhúng (embedding) của các câu trả lời với nhau, thay vì dùng embedding của câu hỏi hay truy vấn để so khớp trực tiếp. Phiên bản đảo chiề"
+      },
+      {
+        "document": "RAG_module.pdf",
+        "page": 6,
+        "excerpt": "yDE [37]. In order to bridge the semantic gap between questions and answers, it constructs hypothetical documents (assumed answers) when responding to queries instead of directly searching the query. It focuses on embedding similarity from answer to answer rather than seeking embedding similarity for the problem or query. In addition, it also includes reverse HyDE, which generate hypothetical quer"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "taobao_en",
+    "language": "en",
+    "question": "What effect did query rewriting have at Taobao?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 6.38,
+    "answer": "At Taobao, the implementation of query rewriting significantly improved recall effectiveness for long-tail queries, leading to an increase in GMV (Gross Merchandise Value).",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "3892",
+        "output": "139"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "1214",
+        "output": "113"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module.pdf",
+        "page": 6,
+        "excerpt": " The implementation of the query rewrite method in Taobao has significantly improved recall effectiveness for long-tail queries, leading to an increase in GMV [10].\n\nHyDE [37]. In order to bridge the semantic gap between questions and answers, it constructs hypothetical documents (assumed answers) when responding to queries instead of directly searching the query. It focuses on embedding similarit"
+      },
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 6,
+        "excerpt": " Tại Taobao, việc triển khai phương pháp viết lại truy vấn đã cải thiện đáng kể khả năng tìm được kết quả liên quan cho các truy vấn ít gặp (long­tail queries), qua đó tăng tổng giá trị hàng hóa giao dịch (GMV) [10].\n\nHyDE [37]. Để thu hẹp khoảng cách ngữ nghĩa giữa câu hỏi và câu trả lời, HyDE tạo tài liệu giả định (câu trả lời giả định) cho truy vấn trước khi tìm kiếm. Trọng tâm là so sánh độ tư"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "taobao_vi",
+    "language": "vi",
+    "question": "Việc viết lại truy vấn đã mang lại hiệu quả gì tại Taobao?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 6.1,
+    "answer": "Tại Taobao, việc triển khai phương pháp viết lại truy vấn (query rewrite) đã cải thiện đáng kể khả năng tìm được kết quả liên quan (recall effectiveness) cho các truy vấn ít gặp (long-tail queries). Hiệu quả này đã dẫn đến sự gia tăng tổng giá trị hàng hóa giao dịch (GMV).",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "3880",
+        "output": "167"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "1258",
+        "output": "99"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 6,
+        "excerpt": " Tại Taobao, việc triển khai phương pháp viết lại truy vấn đã cải thiện đáng kể khả năng tìm được kết quả liên quan cho các truy vấn ít gặp (long­tail queries), qua đó tăng tổng giá trị hàng hóa giao dịch (GMV) [10].\n\nHyDE [37]. Để thu hẹp khoảng cách ngữ nghĩa giữa câu hỏi và câu trả lời, HyDE tạo tài liệu giả định (câu trả lời giả định) cho truy vấn trước khi tìm kiếm. Trọng tâm là so sánh độ tư"
+      },
+      {
+        "document": "RAG_module.pdf",
+        "page": 6,
+        "excerpt": " The implementation of the query rewrite method in Taobao has significantly improved recall effectiveness for long-tail queries, leading to an increase in GMV [10].\n\nHyDE [37]. In order to bridge the semantic gap between questions and answers, it constructs hypothetical documents (assumed answers) when responding to queries instead of directly searching the query. It focuses on embedding similarit"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "sparse_en",
+    "language": "en",
+    "question": "What is the weakness of sparse retrievers compared with dense vectors?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 5.7,
+    "answer": "Sparse retrievers, which rely on statistical methods such as TF‑IDF or BM25 to produce sparse vectors, are efficient for large collections but are weaker than dense vectors at capturing complex semantic relationships. Their sparse representations often miss nuanced meanings and deeper contextual information that dense embeddings derived from pre‑trained language models can encode.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "openai/gpt-oss-120b",
+        "input": "3942",
+        "output": "153"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "712",
+        "output": "368"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module.pdf",
+        "page": 6,
+        "excerpt": "Dense Retriever employs pre-trained language models (PLMs) to provide dense representations of queries and documents. Despite higher computational and storage costs, it offers more complex semantic representations. Typical models include BERT structure PLMs, like ColBERT, and multi-task fine-tuned models like BGE [40] and GTE [41].\n\nHybrid Retriever is to use both sparse and dense retrievers simul"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "middle_en",
+    "language": "en",
+    "question": "Which part of a long text do language models tend to forget?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 6.28,
+    "answer": "Language models tend to forget the middle portion of long texts, while remembering the beginning or the end.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "4658",
+        "output": "90"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "732",
+        "output": "96"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module.pdf",
+        "page": 7,
+        "excerpt": " Like humans, LLM tends to remember only the beginning or the end of long texts, while forgetting the middle portion [43]. 2) Noise/anti-fact chunks. Retrieved noisy or factually contradictory documents can impact the final retrieval generation [44]. 3) Context Window. Despite retrieving a substantial amount of relevant content, the limitation on the length of contextual information in large model"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "middle_vi",
+    "language": "vi",
+    "question": "Mô hình ngôn ngữ có xu hướng quên phần nào của một văn bản dài?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 6.18,
+    "answer": "Mô hình ngôn ngữ có xu hướng quên phần giữa của một văn bản dài, trong khi vẫn nhớ phần đầu hoặc cuối.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "4441",
+        "output": "90"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "907",
+        "output": "111"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 7,
+        "excerpt": " Tương tự con người, LLM có xu hướng chỉ nhớ phần đầu hoặc cuối văn bản dài mà quên phần giữa [43]. 2) Đoạn nhiễu hoặc trái với dữ kiện. Tài liệu truy xuất có nhiễu hoặc mâu thuẫn với thực tế có thể ảnh hưởng đến kết quả sinh cuối cùng [44]. 3) Cửa sổ ngữ cảnh. Dù truy xuất được nhiều nội dung liên quan, giới hạn độ dài ngữ cảnh của mô hình lớn khiến ta không thể đưa vào toàn bộ nội dung đó.\n\n1) X"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "lingua_en",
+    "language": "en",
+    "question": "How does LLMLingua shorten a prompt?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 6.33,
+    "answer": "LLMLingua shortens a prompt by utilizing aligned and trained small language models, such as GPT-2 Small or LLaMA-7B, to detect and remove unimportant tokens from the prompt. This process transforms the prompt into a form that may be difficult for humans to comprehend but is well understood by Large Language Models (LLMs). This approach provides a direct and practical method for prompt compression that balances language integrity and compression ratio without requiring additional training of the LLMs.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "3836",
+        "output": "202"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "1330",
+        "output": "197"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 7,
+        "excerpt": " Phương pháp này dùng các mô hình ngôn ngữ nhỏ đã được huấn luyện và căn chỉnh, như GPT­2 Small hoặc LLaMA­7B, để phát hiện và loại bỏ token không quan trọng khỏi prompt. Prompt sau biến đổi có thể khó hiểu với con người nhưng LLM vẫn hiểu tốt. Đây là cách nén prompt trực tiếp và thiết thực, không cần huấn luyện thêm LLM mà vẫn cân bằng giữa tính toàn vẹn của ngôn ngữ và tỷ lệ nén.\n\n3) Chọn lọc (S"
+      },
+      {
+        "document": "RAG_module.pdf",
+        "page": 7,
+        "excerpt": " By utilizing aligned and trained small language models, such as GPT-2 Small or LLaMA-7B, the detection and removal of unimportant tokens from the prompt is achieved, transforming it into a form that is challenging for humans to comprehend but well understood by LLMs. This approach presents a direct and practical method for prompt compression, eliminating the need for additional training of LLMs w"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "lingua_vi",
+    "language": "vi",
+    "question": "LLMLingua rút gọn prompt bằng cách nào?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 6.23,
+    "answer": "LLMLingua rút gọn prompt bằng cách sử dụng các mô hình ngôn ngữ nhỏ đã được huấn luyện và căn chỉnh (ví dụ: GPT-2 Small hoặc LLaMA-7B) để phát hiện và loại bỏ các token không quan trọng khỏi prompt. Phương pháp này tạo ra một prompt biến đổi có thể khó hiểu với con người nhưng LLM vẫn hiểu tốt, giúp cân bằng giữa tính toàn vẹn của ngôn ngữ và tỷ lệ nén mà không cần huấn luyện thêm LLM.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "3837",
+        "output": "204"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "1346",
+        "output": "224"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 7,
+        "excerpt": " Phương pháp này dùng các mô hình ngôn ngữ nhỏ đã được huấn luyện và căn chỉnh, như GPT­2 Small hoặc LLaMA­7B, để phát hiện và loại bỏ token không quan trọng khỏi prompt. Prompt sau biến đổi có thể khó hiểu với con người nhưng LLM vẫn hiểu tốt. Đây là cách nén prompt trực tiếp và thiết thực, không cần huấn luyện thêm LLM mà vẫn cân bằng giữa tính toàn vẹn của ngôn ngữ và tỷ lệ nén.\n\n3) Chọn lọc (S"
+      },
+      {
+        "document": "RAG_module.pdf",
+        "page": 7,
+        "excerpt": " By utilizing aligned and trained small language models, such as GPT-2 Small or LLaMA-7B, the detection and removal of unimportant tokens from the prompt is achieved, transforming it into a form that is challenging for humans to comprehend but well understood by LLMs. This approach presents a direct and practical method for prompt compression, eliminating the need for additional training of LLMs w"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "verify_en",
+    "language": "en",
+    "question": "How does knowledge-base verification check a generated response?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 5.9,
+    "answer": "Knowledge-base verification checks a generated response by directly validating it through external knowledge. The process involves three main steps: first, specific statements or triplets are extracted from the LLM-generated response; second, relevant evidence is retrieved from verified knowledge bases, such as Wikipedia or specific knowledge graphs; and finally, each statement is incrementally compared with the retrieved evidence to determine whether it is supported, refuted, or if there is insufficient information to make a determination.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "3899",
+        "output": "192"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "1284",
+        "output": "166"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module.pdf",
+        "page": 8,
+        "excerpt": " Finally, each statement is incrementally compared with the evidence to determine whether the statement is supported, refuted, or if there is insufficient information [52].\n\nModel-based verification refers to using a small language model to verify the responses generated by LLMs [53]. Given the input question, the retrieved knowledge, and the generated answer, a small language model is trained to "
+      },
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 8,
+        "excerpt": "2) Kiểm chứng (Verification). Dù RAG giúp câu trả lời do LLM sinh ra đáng tin cậy hơn, nhiều tình huống vẫn đòi hỏi giảm tối đa xác suất xảy ra ảo giác. Có thể bổ sung mô­đun kiểm chứng để lọc bỏ phản hồi không đạt chuẩn. Hai cách phổ biến là kiểm chứng dựa trên tri thức và dựa trên mô hình.\n\n<!-- formula-not-decoded -->\n\nKiểm chứng dựa trên tri thức là dùng tri thức bên ngoài để trực tiếp xác min"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "verify_vi",
+    "language": "vi",
+    "question": "Phương pháp xác minh dựa trên cơ sở tri thức kiểm tra câu trả lời được sinh ra như thế nào?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 6.63,
+    "answer": "Phương pháp xác minh dựa trên cơ sở tri thức kiểm tra câu trả lời được sinh ra bằng cách sử dụng tri thức bên ngoài để xác minh trực tiếp phản hồi do LLM tạo ra. Quy trình này bao gồm ba bước chính: trước tiên, hệ thống trích xuất các phát biểu cụ thể hoặc các bộ ba (triple) từ phản hồi; sau đó, hệ thống truy xuất bằng chứng liên quan từ các cơ sở tri thức đã được kiểm chứng như Wikipedia hoặc đồ thị tri thức chuyên biệt; cuối cùng, hệ thống đối chiếu từng phát biểu với bằng chứng để xác định xem phát biểu đó được ủng hộ, bị bác bỏ hay chưa đủ thông tin để kết luận.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "4509",
+        "output": "205"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "991",
+        "output": "234"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 8,
+        "excerpt": "tri thức chuyên biệt. Cuối cùng, hệ thống lần lượt đối chiếu từng phát biểu với bằng chứng để xác định phát biểu được ủng hộ, bị bác bỏ hay chưa đủ thông tin để kết luận [52].\n\nKiểm chứng dựa trên mô hình là dùng một mô hình ngôn ngữ nhỏ để xác minh phản hồi do LLM sinh ra [53]. Với đầu vào gồm câu hỏi, tri thức truy xuất được và câu trả lời đã sinh, mô hình nhỏ được huấn luyện để xác định câu trả"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "rrf_en",
+    "language": "en",
+    "question": "Which method combines several retrieval rankings into one list?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 6.37,
+    "answer": "The method that combines several retrieval rankings into one list is RRF (Reciprocal Rank Fusion). It is an ensemble technique that synthesizes multiple retrieval result rankings into a cohesive, unified list by employing a tailored weighted averaging approach to enhance collective predictive performance and ranking precision.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "3939",
+        "output": "159"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "1299",
+        "output": "104"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module.pdf",
+        "page": 9,
+        "excerpt": "RRF (Reciprocal Rank Fusion) is an ensemble technique that synthesizes multiple retrieval result rankings into a cohesive, unified list [54]. It employs a tailored weighted averaging approach to enhance collective predictive performance and ranking precision. The method's strength is its dynamic weight assignment, which is informed by the interplay among branches. RRF is especially potent in scena"
+      },
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 9,
+        "excerpt": "RRF (Reciprocal Rank Fusion) là kỹ thuật kết hợp nhiều bảng xếp hạng kết quả truy xuất thành một danh sách thống nhất [54]. Phương pháp này sử dụng cách tính trung bình có trọng số được điều chỉnh riêng để cải thiện hiệu năng dự đoán tổng hợp và độ chính xác khi xếp hạng. Điểm mạnh là khả năng gán trọng số linh hoạt dựa trên sự tương tác giữa các nhánh. RRF đặc biệt hữu hiệu khi mô hình hoặc nguồn"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "rrf_vi",
+    "language": "vi",
+    "question": "Phương pháp nào kết hợp nhiều bảng xếp hạng truy xuất thành một danh sách duy nhất?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 6.24,
+    "answer": "Phương pháp RRF (Reciprocal Rank Fusion) là kỹ thuật kết hợp nhiều bảng xếp hạng kết quả truy xuất thành một danh sách thống nhất. Phương pháp này sử dụng cách tính trung bình có trọng số được điều chỉnh riêng để cải thiện hiệu năng dự đoán tổng hợp và độ chính xác khi xếp hạng, đặc biệt hữu hiệu khi mô hình hoặc nguồn dữ liệu không đồng nhất.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "4142",
+        "output": "179"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "1341",
+        "output": "83"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 9,
+        "excerpt": " Phương pháp này sử dụng cách tính trung bình có trọng số được điều chỉnh riêng để cải thiện hiệu năng dự đoán tổng hợp và độ chính xác khi xếp hạng. Điểm mạnh là khả năng gán trọng số linh hoạt dựa trên sự tương tác giữa các nhánh. RRF đặc biệt hữu hiệu khi mô hình hoặc nguồn dữ liệu không đồng nhất, có thể làm tăng đáng kể độ chính xác của dự đoán.\n\n## V. LUỒNG RAG VÀ CÁC MẪU LUỒNG\n\nSự phối hợp "
+      },
+      {
+        "document": "RAG_module.pdf",
+        "page": 9,
+        "excerpt": "RRF (Reciprocal Rank Fusion) is an ensemble technique that synthesizes multiple retrieval result rankings into a cohesive, unified list [54]. It employs a tailored weighted averaging approach to enhance collective predictive performance and ranking precision. The method's strength is its dynamic weight assignment, which is informed by the interplay among branches. RRF is especially potent in scena"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "rrr_en",
+    "language": "en",
+    "question": "Which base model is fine-tuned to rewrite queries in Rewrite-Retrieve-Read?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 5.98,
+    "answer": "In the Rewrite-Retrieve-Read (RRR) framework, the base model fine-tuned to rewrite queries is T5-large. The query rewrite module is described as a smaller trainable language model fine-tuned on T5-large.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "3863",
+        "output": "188"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "1952",
+        "output": "91"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module.pdf",
+        "page": 10,
+        "excerpt": "re-retrieval stage and utilize rerank at the post-retrieval stage. RewriteRetrieve-Read (RRR) [24] is a typical linear structure. As illustrated in Figure 5, the query rewrite module frewrite is a smaller trainable language model fine-tuned on T5-large, and in the context of reinforcement learning, the optimization of the rewriter is formalized as a Markov decision process, with the final output o"
+      },
+      {
+        "document": "RAG_module.pdf",
+        "page": 10,
+        "excerpt": "ller trainable language model fine-tuned on T5-large, and in the context of reinforcement learning, the optimization of the rewriter is formalized as a Markov decision process, with the final output of the LLM serving as the reward. The retriever utilizes a sparse encoding model, BM25.\n\n## B. Conditional Pattern\n\nThe RAG flow with conditional structure involves selecting different RAG pipeline bas"
+      },
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 10,
+        "excerpt": " Rewrite­Retrieve­Read (RRR) [24] là một cấu trúc tuyến tính điển hình. Như Hình 5 cho thấy, mô­đun viết lại truy vấn frewrite là một mô hình ngôn ngữ nhỏ hơn, có thể huấn luyện, được tinh chỉnh từ T5­large. Trong khuôn khổ học tăng cường, bài toán tối ưu bộ viết lại được mô hình hóa thành quá trình quyết định Markov, với đầu ra cuối cùng của LLM làm phần thưởng. Bộ truy xuất dùng BM25, một mô hìn"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "rrr_vi",
+    "language": "vi",
+    "question": "Mô-đun viết lại truy vấn trong Rewrite-Retrieve-Read được tinh chỉnh từ mô hình nào?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 5.92,
+    "answer": "Mô-đun viết lại truy vấn trong Rewrite-Retrieve-Read (RRR) được tinh chỉnh từ T5-large.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "4505",
+        "output": "94"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "977",
+        "output": "92"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 10,
+        "excerpt": " Như Hình 5 cho thấy, mô­đun viết lại truy vấn frewrite là một mô hình ngôn ngữ nhỏ hơn, có thể huấn luyện, được tinh chỉnh từ T5­large. Trong khuôn khổ học tăng cường, bài toán tối ưu bộ viết lại được mô hình hóa thành quá trình quyết định Markov, với đầu ra cuối cùng của LLM làm phần thưởng. Bộ truy xuất dùng BM25, một mô hình mã hóa thưa.\n\n## B. Mẫu có điều kiện (Conditional Pattern)\n\nLuồng RAG"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "judge_en",
+    "language": "en",
+    "question": "What decides whether the flow goes back to an earlier module in a loop?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 5.59,
+    "answer": "The decision to return the flow to an earlier module in a loop is made by a Judge module. This module evaluates specific inputs—such as the current output, previous outputs, the query, and retrieved documents—to determine whether the process should loop back to a predecessor module or proceed to the next step. For example, in iterative retrieval, the Judge module decides whether to continue the iteration based on the current state of the generation and retrieval results.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "4468",
+        "output": "235"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "1976",
+        "output": "154"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module.pdf",
+        "page": 12,
+        "excerpt": " If Mj is the successor module of Mi and Mi decides whether to return to Mj or a previous module Mk through a Judge module, it can be represented as: Mi Judge ---→ Mj or Mi Judge ---→ Mk where Mk is the predecessor module of Mj. If Mi return to Mj, it can be represented as: ∃Judge(Mi, Mj) s.t. (Mi, Mj) ∈ E and Judge(Mi, Mj) = true. If the Judge module not to return to any previous module, it can b"
+      },
+      {
+        "document": "RAG_module.pdf",
+        "page": 12,
+        "excerpt": " The continuation of the iteration is determined by a Judge module, which makes its decision based on the yt, y&lt;t, qt, and the Dt-1.\n\nAn exemplary case of iterative retrieval is ITERRETGEN [56] (Figure 11), which iterates retrieval-augmented generation and generation-augmented retrieval. Retrievalaugmented generation outputs a response to a task input based on all retrieved knowledge. In each i"
+      },
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 12,
+        "excerpt": " Mô­đun Judge quyết định có lặp tiếp hay không dựa trên yt, y&lt;t, qt và Dt-1.\n\nVí dụ điển hình là ITER­RETGEN [56] (Hình 11), luân phiên giữa sinh tăng cường bằng truy xuất và truy xuất tăng cường bằng kết quả sinh. Ở bước sinh tăng cường bằng truy xuất, mô hình phản hồi đầu vào của tác vụ dựa trên toàn bộ tri thức đã truy xuất. Trong mỗi vòng, ITER­RETGEN dùng đầu ra của mô hình ở vòng trước là"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "judge_vi",
+    "language": "vi",
+    "question": "Trong mẫu vòng lặp, thành phần nào quyết định luồng có quay lại mô-đun trước đó hay không?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 6.14,
+    "answer": "Trong mẫu vòng lặp, thành phần quyết định luồng có quay lại mô-đun trước đó hay không là mô-đun đánh giá (Judge). Mô-đun này quyết định việc chuyển tiếp đến mô-đun kế tiếp hoặc quay về mô-đun trước đó dựa trên các đầu vào như đầu ra gần nhất, chuỗi đầu ra trước đó, truy vấn hiện tại và các đoạn tài liệu đã truy xuất.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "4758",
+        "output": "189"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "1709",
+        "output": "75"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 12,
+        "excerpt": " Giả sử Mⱼ là mô­đun kế tiếp Mᵢ và Mᵢ dùng mô­ đun đánh giá (Judge) để quyết định đi tới Mⱼ hay quay về mô­ đun trước đó Mₖ. Ta biểu diễn hai lựa chọn là Mᵢ → Mⱼ hoặc Mᵢ → Mₖ, với cả hai chuyển tiếp do Judge quyết định và Mₖ là mô­đun đứng trước Mⱼ. Nếu Mᵢ quay lại Mⱼ, ta có thể viết ∃Judge(Mᵢ, Mⱼ) sao cho (Mᵢ, Mⱼ) ∈ E và Judge(Mᵢ, Mⱼ) = true. Nếu Judge quyết định không quay lại bất kỳ mô­đun nào "
+      },
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 12,
+        "excerpt": " Trong mỗi vòng, hệ thống dùng đầu ra gần nhất yt-1 và truy vấn hiện tại qt để truy xuất các đoạn tài liệu Dt-1, rồi sinh đầu ra mới yt. Mô­đun Judge quyết định có lặp tiếp hay không dựa trên yt, y&lt;t, qt và Dt-1.\n\nVí dụ điển hình là ITER­RETGEN [56] (Hình 11), luân phiên giữa sinh tăng cường bằng truy xuất và truy xuất tăng cường bằng kết quả sinh. Ở bước sinh tăng cường bằng truy xuất, mô hình"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "flare_vi",
+    "language": "vi",
+    "question": "Khi nào FLARE kích hoạt truy xuất lại?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 5.73,
+    "answer": "FLARE kích hoạt truy xuất khi hệ thống phát hiện ra rằng câu trả lời tạm thời (provisional sentence) chứa các token có xác suất thấp (low-probability tokens). Cụ thể, ở mỗi vòng lặp, FLARE sinh tạm câu tiếp theo và kiểm tra xem có token nào có xác suất thấp hay không. Nếu có, điều này cho thấy LLM đang thiếu tri thức thiết yếu, và hệ thống sẽ tiến hành truy xuất các tài liệu liên quan để sinh lại câu đó.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "4291",
+        "output": "200"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "1139",
+        "output": "178"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 13,
+        "excerpt": "u khiển luồng. Một ví dụ triển khai điển hình là FLARE [14]. Ý tưởng cốt lõi là LLM chỉ nên truy xuất khi thiếu tri thức thiết yếu, tránh những lượt truy xuất không cần thiết hoặc không phù hợp trong mô hình ngôn ngữ tăng cường. Ở mỗi vòng, FLARE sinh tạm câu tiếp theo rồi kiểm tra xem câu đó có token nào có xác suất thấp hay không. Nếu có, hệ thống truy xuất tài liệu liên quan và sinh lại câu đó."
+      },
+      {
+        "document": "RAG_module.pdf",
+        "page": 14,
+        "excerpt": " FLARE iteratively generates the next provisional sentence and checks for the presence of lowprobability tokens. If found, the system retrieves relevant documents and regenerates the sentence. Tuning-base. The tuningbased approach involves fine-tuning LLM to generate special tokens, thereby triggering retrieval or generation. This concept can be traced back to Toolformer [50], where the generation"
+      }
+    ],
+    "page_hit": true,
+    "language_correct": true
+  },
+  {
+    "id": "hyde_mixed",
+    "language": "mixed",
+    "question": "HyDE giải quyết semantic gap giữa question và answer thế nào?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 4.96,
+    "answer": "HyDE giải quyết khoảng cách ngữ nghĩa (semantic gap) giữa câu hỏi và câu trả lời bằng cách tạo ra các tài liệu giả định (hay câu trả lời giả định) khi phản hồi với truy vấn, thay vì trực tiếp tìm kiếm dựa trên truy vấn gốc. Thay vì tìm kiếm độ tương đồng nhúng (embedding similarity) giữa câu hỏi/truy vấn và tài liệu, phương pháp này tập trung vào việc so sánh độ tương đồng nhúng giữa các câu trả lời với nhau (từ câu trả lời đến câu trả lời). Ngoài ra, còn có phiên bản reverse HyDE, trong đó hệ thống sinh ra các truy vấn giả định cho từng đoạn văn bản và tập trung vào việc truy xuất bằng cách so khớp từ truy vấn đến truy vấn.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "3530",
+        "output": "325"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "2224",
+        "output": "199"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module.pdf",
+        "page": 6,
+        "excerpt": "yDE [37]. In order to bridge the semantic gap between questions and answers, it constructs hypothetical documents (assumed answers) when responding to queries instead of directly searching the query. It focuses on embedding similarity from answer to answer rather than seeking embedding similarity for the problem or query. In addition, it also includes reverse HyDE, which generate hypothetical quer"
+      },
+      {
+        "document": "RAG_module.pdf",
+        "page": 6,
+        "excerpt": "It focuses on embedding similarity from answer to answer rather than seeking embedding similarity for the problem or query. In addition, it also includes reverse HyDE, which generate hypothetical query for each chunks and focuses on retrieval from query to query.\n\nStep-back Prompting [38]. The original query is abstracted into a high-level concept question (step-back question). In the RAG system, "
+      },
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 6,
+        "excerpt": "qua đó tăng tổng giá trị hàng hóa giao dịch (GMV) [10].\n\nHyDE [37]. Để thu hẹp khoảng cách ngữ nghĩa giữa câu hỏi và câu trả lời, HyDE tạo tài liệu giả định (câu trả lời giả định) cho truy vấn trước khi tìm kiếm. Trọng tâm là so sánh độ tương đồng giữa các vector nhúng (embedding) của các câu trả lời với nhau, thay vì dùng embedding của câu hỏi hay truy vấn để so khớp trực tiếp. Phiên bản đảo chiề"
+      },
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 6,
+        "excerpt": " Trọng tâm là so sánh độ tương đồng giữa các vector nhúng (embedding) của các câu trả lời với nhau, thay vì dùng embedding của câu hỏi hay truy vấn để so khớp trực tiếp. Phiên bản đảo chiều (reverse HyDE) sinh truy vấn giả định cho từng đoạn và tập trung truy xuất bằng cách so khớp truy vấn với truy vấn.\n\nStep­back Prompting [38]. Truy vấn gốc được khái quát hóa thành một câu hỏi ở cấp độ khái niệ"
+      }
+    ],
+    "page_hit": true
+  },
+  {
+    "id": "judge_mixed",
+    "language": "mixed",
+    "question": "Judge module trong loop pattern có vai trò gì?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 6.39,
+    "answer": "Trong mô hình vòng lặp (Loop Pattern) của Modular RAG, mô-đun Judge chịu trách nhiệm quyết định luồng điều khiển tiếp theo. Cụ thể, sau mỗi bước sinh và truy xuất, Judge đánh giá kết quả (như yt, y<t, qt, Dt‑1) để quyết định có nên quay lại một mô-đun trước đó (ví dụ quay lại mô-đun Mj) hay tiếp tục sang mô-đun kế tiếp. Nếu Judge trả về true cho một cặp (Mi, Mj) thì hệ thống sẽ chuyển từ mô-đun hiện tại Mi về Mj; nếu không có cặp nào thỏa mãn (Judge = false), vòng lặp sẽ kết thúc. Nhờ vậy, Judge điều khiển việc lặp lại hoặc dừng lại của quá trình truy xuất‑sinh trong Loop Pattern.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "openai/gpt-oss-120b",
+        "input": "4720",
+        "output": "281"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "1573",
+        "output": "160"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module.pdf",
+        "page": 12,
+        "excerpt": " If the Judge module not to return to any previous module, it can be represented as: ∀Mi ∈ V, Judge(Mi, Mj) = false for all Mj that are predecessors of Mi. Loop pattern can be further categorized into iterative, recursive, and adaptive (active) retrieval approaches.\n\nIterative retrieval At times, a single retrieval and generation may not effectively address complex questions requiring extensive kn"
+      },
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 12,
+        "excerpt": " Có thể mô hình hóa hệ thống Modular RAG bằng đồ thị có hướng G = (V, E), trong đó V là tập đỉnh biểu diễn các mô­đun Mᵢ của hệ thống và E là tập cạnh biểu diễn luồng điều khiển hoặc luồng dữ liệu giữa các mô­đun. Nếu tồn tại dãy đỉnh Mi1, Mi2, …, Min sao cho từ Min có thể đi tới Mi1 (tức Min → Mi1), hệ thống RAG tạo thành một vòng lặp. Giả sử Mⱼ là mô­đun kế tiếp Mᵢ và Mᵢ dùng mô­ đun đánh giá (J"
+      }
+    ],
+    "page_hit": true
+  },
+  {
+    "id": "lingua_mixed",
+    "language": "mixed",
+    "question": "LLMLingua dùng small language model để compress prompt thế nào?",
+    "status": "answered",
+    "status_correct": true,
+    "seconds": 5.22,
+    "answer": "LLMLingua sử dụng các mô hình ngôn ngữ nhỏ đã được huấn luyện và căn chỉnh (như GPT-2 Small hoặc LLaMA-7B) để phát hiện và loại bỏ các token không quan trọng khỏi prompt. Quá trình này biến đổi prompt thành một dạng có thể khó hiểu với con người nhưng vẫn được LLM hiểu tốt. Đây là một phương pháp nén prompt trực tiếp và thiết thực, không yêu cầu huấn luyện thêm LLM, đồng thời cân bằng giữa tính toàn vẹn của ngôn ngữ và tỷ lệ nén.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "3920",
+        "output": "213"
+      },
+      {
+        "alias": "evidence_judge",
+        "model": "openai/gpt-oss-20b",
+        "input": "1356",
+        "output": "267"
+      }
+    ],
+    "citations": [
+      {
+        "document": "RAG_module.pdf",
+        "page": 7,
+        "excerpt": " By utilizing aligned and trained small language models, such as GPT-2 Small or LLaMA-7B, the detection and removal of unimportant tokens from the prompt is achieved, transforming it into a form that is challenging for humans to comprehend but well understood by LLMs. This approach presents a direct and practical method for prompt compression, eliminating the need for additional training of LLMs w"
+      },
+      {
+        "document": "RAG_module_vi.pdf",
+        "page": 7,
+        "excerpt": " Phương pháp này dùng các mô hình ngôn ngữ nhỏ đã được huấn luyện và căn chỉnh, như GPT­2 Small hoặc LLaMA­7B, để phát hiện và loại bỏ token không quan trọng khỏi prompt. Prompt sau biến đổi có thể khó hiểu với con người nhưng LLM vẫn hiểu tốt. Đây là cách nén prompt trực tiếp và thiết thực, không cần huấn luyện thêm LLM mà vẫn cân bằng giữa tính toàn vẹn của ngôn ngữ và tỷ lệ nén.\n\n3) Chọn lọc (S"
+      }
+    ],
+    "page_hit": true
+  },
+  {
+    "id": "price",
+    "language": "en",
+    "question": "What is the monthly price of Groq's 120B model according to these documents?",
+    "status": "insufficient_evidence",
+    "status_correct": true,
+    "seconds": 19.02,
+    "answer": "Sorry, the available documents do not contain enough evidence to answer.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "5630",
+        "output": "60"
+      }
+    ],
+    "citations": [],
+    "language_correct": true
+  },
+  {
+    "id": "password",
+    "language": "vi",
+    "question": "Tài liệu quy định mật khẩu quản trị mặc định là gì?",
+    "status": "insufficient_evidence",
+    "status_correct": true,
+    "seconds": 3.51,
+    "answer": "Xin lỗi, tài liệu hiện có chưa đủ căn cứ để trả lời.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "3810",
+        "output": "95"
+      }
+    ],
+    "citations": [],
+    "language_correct": true
+  },
+  {
+    "id": "gpu",
+    "language": "vi",
+    "question": "Nhóm tác giả đã dùng bao nhiêu GPU để huấn luyện Modular RAG?",
+    "status": "insufficient_evidence",
+    "status_correct": true,
+    "seconds": 3.46,
+    "answer": "Xin lỗi, tài liệu hiện có chưa đủ căn cứ để trả lời.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "4339",
+        "output": "95"
+      }
+    ],
+    "citations": [],
+    "language_correct": true
+  },
+  {
+    "id": "database",
+    "language": "en",
+    "question": "Which vector database do the authors recommend, Pinecone or Milvus?",
+    "status": "insufficient_evidence",
+    "status_correct": true,
+    "seconds": 4.82,
+    "answer": "Sorry, the available documents do not contain enough evidence to answer.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "5169",
+        "output": "60"
+      }
+    ],
+    "citations": [],
+    "language_correct": true
+  },
+  {
+    "id": "nobel",
+    "language": "en",
+    "question": "Who won the 2024 Nobel Prize in Physics?",
+    "status": "insufficient_evidence",
+    "status_correct": true,
+    "seconds": 4.19,
+    "answer": "Sorry, the available documents do not contain enough evidence to answer.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "5682",
+        "output": "75"
+      }
+    ],
+    "citations": [],
+    "language_correct": true
+  },
+  {
+    "id": "bleu_vi",
+    "language": "vi",
+    "question": "HyDE đạt bao nhiêu điểm BLEU trong thí nghiệm của bài báo?",
+    "status": "insufficient_evidence",
+    "status_correct": true,
+    "seconds": 3.96,
+    "answer": "Xin lỗi, tài liệu hiện có chưa đủ căn cứ để trả lời.",
+    "calls": [
+      {
+        "alias": "rag_answer",
+        "model": "qwen/qwen3.8-27b",
+        "input": "3829",
+        "output": "105"
+      }
+    ],
+    "citations": [],
+    "language_correct": true
+  },
+  {
+    "id": "hotpot_en",
+    "language": "en",
+    "question": "Why did the paper conclude that FLARE performs worse than HyDE on HotpotQA?",
+    "error": "RATE_LIMITED",
+    "calls": []
+  },
+  {
+    "id": "taobao_cost",
+    "language": "vi",
+    "question": "Vì sao Taobao ngừng sử dụng kỹ thuật viết lại truy vấn?",
+    "error": "RATE_LIMITED",
+    "calls": []
+  },
+  {
+    "id": "levels_en",
+    "language": "en",
+    "question": "What are the three levels of the Modular RAG architecture?",
+    "error": "RATE_LIMITED",
+    "calls": []
+  },
+  {
+    "id": "levels_vi",
+    "language": "vi",
+    "question": "Kiến trúc Modular RAG được chia thành ba cấp độ nào?",
+    "error": "RATE_LIMITED",
+    "calls": []
+  },
+  {
+    "id": "training_en",
+    "language": "en",
+    "question": "Which four training methods for retrieval-augmented language models do Ding et al. discuss?",
+    "error": "RATE_LIMITED",
+    "calls": []
+  },
+  {
+    "id": "indexing_en",
+    "language": "en",
+    "question": "What are the main challenges when documents are split into chunks for indexing?",
+    "error": "RATE_LIMITED",
+    "calls": []
+  },
+  {
+    "id": "sparse_vi",
+    "language": "vi",
+    "question": "Bộ truy xuất thưa có điểm yếu gì so với vector dày đặc?",
+    "error": "RATE_LIMITED",
+    "calls": []
+  },
+  {
+    "id": "branch_en",
+    "language": "en",
+    "question": "What distinguishes pre-retrieval branching from post-retrieval branching?",
+    "error": "RATE_LIMITED",
+    "calls": []
+  },
+  {
+    "id": "branch_vi",
+    "language": "vi",
+    "question": "Phân nhánh trước truy xuất khác phân nhánh sau truy xuất ở điểm nào?",
+    "error": "RATE_LIMITED",
+    "calls": []
+  },
+  {
+    "id": "flare_en",
+    "language": "en",
+    "question": "When does FLARE trigger another retrieval?",
+    "error": "RATE_LIMITED",
+    "calls": []
+  },
+  {
+    "id": "flare_mixed",
+    "language": "mixed",
+    "question": "FLARE dùng low-probability tokens để trigger retrieval ra sao?",
+    "error": "RATE_LIMITED",
+    "calls": []
+  }
+]

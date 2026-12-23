@@ -58,6 +58,20 @@ def reciprocal_rank_fusion(lists: list[list[str]], constant: int = 60,
     return sorted(scores, key=lambda item: (-scores[item], item))
 
 
+def keep_lexical(ids: list[str], lexical: list[str], config: dict) -> list[str]:
+    """Give the best keyword matches a place among the passages the reranker reads.
+
+    The fusion trusts meaning far more than keywords, which can push the only passage with a rare name out of reach.
+    """
+    slots = config.get("rerank_lexical_slots", 0) if config.get("rerank_enabled") else 0
+    size = config.get("rerank_top_k", 0)
+    missing = [item for item in lexical[:slots] if item not in ids[:size]]
+    if not missing:
+        return ids
+    head = ids[:size - len(missing)]
+    return head + missing + [item for item in ids[len(head):] if item not in missing]
+
+
 class LocalModels:
     """Embedding and reranking on this machine.
 

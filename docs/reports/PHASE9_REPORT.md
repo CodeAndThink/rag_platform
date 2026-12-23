@@ -28,6 +28,36 @@ Máy chủ HTTP, PostgreSQL, embedding và reranking thật. Groq được thay 
 
 Mỗi mức chỉ có 8–16 yêu cầu nên p95 là giá trị gần đúng. Lựa chọn cấu hình và chi phí nằm trong [OPERATIONS.md](../OPERATIONS.md).
 
+## Độ chính xác câu trả lời, 2026-12-23
+
+44 câu hỏi về hai PDF mẫu, gồm 36 câu có đáp án và 8 câu không có đáp án hoặc gài tiền đề sai. Chạy đúng cấu hình triển khai. `gpt-oss-120b` hết lượt sớm nên phần lớn câu trả lời do `qwen3.8-27b` viết.
+
+| Phép đo | Kết quả |
+|---|---|
+| Câu có đáp án, trả lời đúng nội dung | 34/36 |
+| Câu có đáp án, từ chối nhầm | 1/36 |
+| Câu có đáp án, không có phản hồi vì hết lượt Groq | 1/36 |
+| Câu phải từ chối, từ chối đúng | 8/8 |
+| Trích đúng trang | 34/34 |
+| Đúng ngôn ngữ | 39/39 |
+
+Nội dung do Claude chấm bằng cách đối chiếu với đoạn nguồn, [điểm từng câu](../../evaluation/phase9_answer_grades.json). Chưa có người duyệt. Câu hỏi soạn từ chính hai tài liệu này nên kết quả trên tài liệu thật có thể thấp hơn.
+
+Đã sửa sau lượt đo:
+
+| Vấn đề | Cách sửa | Kiểm chứng |
+|---|---|---|
+| Từ chối nhầm câu về "Ding et al.": đoạn đúng đứng thứ 16, reranking chỉ đọc 10 | Dành 2 trong 10 suất cho đoạn khớp từ khóa tốt nhất (`rerank_lexical_slots`) | Đúng trang vào ngữ cảnh 35/36 thành 36/36, không câu nào kém đi, không thêm thời gian. Đo trên cùng bộ câu hỏi đã phát hiện lỗi |
+| 7 câu trả lời chứa mã nội bộ của đoạn | Máy chủ xóa mã, prompt không yêu cầu ghi mã | Kiểm thử đơn vị. Chưa hỏi lại với Groq |
+
+Sau khi sửa, 6 trong 8 câu phải từ chối được hỏi lại và đều đạt. 11 câu còn lại dừng vì hết lượt Groq.
+
+Chạy tiếp các câu còn thiếu khi có lượt:
+
+```bash
+.venv/bin/python -m evaluation.check_phase9_answers
+```
+
 ## Đối chiếu tiêu chí nghiệm thu của SPEC
 
 | Tiêu chí | Trạng thái | Bằng chứng |
@@ -38,7 +68,7 @@ Mỗi mức chỉ có 8–16 yêu cầu nên p95 là giá trị gần đúng. L�
 | User không truy xuất được private | Đạt | 53 kiểm tra trên PostgreSQL thật |
 | Xóa cần xác nhận hợp lệ, còn hạn, dùng một lần | Đạt | `check_phase6_documents` |
 | Không trả nội dung thiếu căn cứ như sự thật | Đạt trên mẫu | Bộ kiểm tra 16/16, viết lại 2/2. Vẫn có thể sai vì là mô hình ngôn ngữ |
-| Citation khớp nguồn được cấp quyền | Đạt trên mẫu | 6/6 câu trong lượt đo trọn luồng |
+| Citation khớp nguồn được cấp quyền | Đạt trên mẫu | 34/34 câu trong lượt đo ngày 2026-12-23 |
 | Stream và không stream cùng quy tắc | Đạt | `check_phase6_access` chạy cả hai đường |
 | Lọc quyền trước khi kết hợp và reranking | Đạt | Điều kiện quyền nằm trong SQL của từng nhánh |
 | Text-to-SQL chỉ đọc, allowlist, giới hạn, phân quyền | Đạt trên dữ liệu mẫu | `check_phase8_access`, [báo cáo giai đoạn 8](PHASE8_REPORT.md) |
@@ -56,7 +86,7 @@ Cần người phụ trách:
 
 Chưa đo hoặc chưa làm:
 
-- Trọn luồng 18 câu hỏi dữ liệu với hai model chính, chờ hạn mức Groq.
+- 11 câu hỏi tài liệu cần hỏi lại sau khi sửa, và cả bộ 44 câu với `gpt-oss-120b`, chờ hạn mức Groq.
 - Tài liệu scan, bảng phức tạp và ngôn ngữ ngoài Việt, Anh.
 - Tải kéo dài nhiều giờ và nạp tài liệu lớn trong khi có người hỏi.
 - Khôi phục bản sao lưu trên máy chủ PostgreSQL mới.

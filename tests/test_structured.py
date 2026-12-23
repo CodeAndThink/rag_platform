@@ -59,6 +59,16 @@ class GuardTests(unittest.TestCase):
             with self.assertRaises(UnsafeQuery, msg=str(params)):
                 check(f"SELECT amount FROM {LINES} WHERE region = :r", params, VIEWS, 50)
 
+    def test_text_can_be_joined_for_labels_only(self):
+        run(f"SELECT CONCAT('Q', EXTRACT(QUARTER FROM order_date)) AS q, SUM(amount) AS r FROM {LINES} GROUP BY q")
+        run(f"SELECT 'Q' || EXTRACT(QUARTER FROM order_date)::int AS q, SUM(amount) AS r FROM {LINES} GROUP BY q")
+        doubled = "".join(f", c{i} AS (SELECT x || x AS x FROM c{i - 1})" for i in range(1, 30))
+        for sql in (f"WITH c0 AS (SELECT region AS x FROM {LINES}){doubled} SELECT x FROM c29",
+                    f"SELECT CONCAT(sales_lines) AS x FROM {LINES}", f"SELECT sales_lines || '' AS x FROM {LINES}",
+                    f"SELECT CONCAT(pg_read_file('/etc/passwd')) AS x FROM {LINES}"):
+            with self.assertRaises(UnsafeQuery, msg=sql):
+                run(sql)
+
     def test_text_matches_whatever_its_case(self):
         for sql in (f"SELECT quantity FROM {LINES} WHERE product = :p", f"SELECT quantity FROM {LINES} WHERE :p = product",
                     f"SELECT quantity FROM {LINES} WHERE product IN (:p)",

@@ -1,133 +1,144 @@
 {
   "model": "openai/gpt-oss-120b",
-  "correct": "11/13",
+  "correct": "16/18",
   "samples": [
     {
       "id": "quarters_vi",
       "question": "Doanh thu theo từng quý trong năm 2025 là bao nhiêu?",
-      "status": "answered",
-      "answer": "Doanh thu theo từng quý năm 2025:\n- Quý 1 (bắt đầu 01/01/2025): 7,859,900,000 VND\n- Quý 2 (bắt đầu 01/04/2025): 8,620,100,000 VND\n- Quý 3 (bắt đầu 01/07/2025): 9,027,300,000 VND\n- Quý 4 (bắt đầu 01/10/2025): 9,112,750,000 VND",
-      "conditions": [
-        "Ngày đặt < 2026-01-01",
-        "Trạng thái = completed",
-        "Ngày đặt >= 2025-01-01"
-      ],
-      "result_correct": true,
-      "correct": true,
+      "status": "insufficient_evidence",
+      "answer": "Xin lỗi, dữ liệu hiện có chưa đủ căn cứ để trả lời.",
+      "conditions": [],
+      "result_correct": false,
+      "correct": false,
+      "language_correct": true,
       "calls": [
         "sql_planner",
-        "sql_answer",
-        "evidence_judge"
+        "sql_planner"
       ],
-      "seconds": 3.67
+      "seconds": 2.45,
+      "model_outputs": [
+        "{\n  \"language\": \"vi\",\n  \"status\": \"ready\",\n  \"sql\": \"SELECT CONCAT('Q', EXTRACT(QUARTER FROM order_date)) AS quarter,\\n       SUM(amount) AS revenue_vnd\\nFROM analytics.sales_lines\\nWHERE status = :status\\n  AND order_date >= :start_date\\n  AND order_date < :end_date\\nGROUP BY quarter\\nORDER BY quarter;\",\n  \"params\": {\n    \"status\": \"completed\",\n    \"start_date\": \"2025-01-01\",\n    \"end_date\": \"2026-01-01\"\n  },\n  \"clarification\": null\n}",
+        "{\"language\":\"vi\",\"status\":\"ready\",\"sql\":\"SELECT 'Q' || EXTRACT(QUARTER FROM order_date)::int AS quarter,\\n       SUM(amount) AS revenue_vnd\\nFROM analytics.sales_lines\\nWHERE status = :status\\n  AND order_date >= :start_date\\n  AND order_date < :end_date\\nGROUP BY quarter\\nORDER BY quarter;\",\"params\":{\"status\":\"completed\",\"start_date\":\"2025-01-01\",\"end_date\":\"2026-01-01\"},\"clarification\":null}"
+      ]
     },
     {
       "id": "north_en",
       "question": "What was the revenue of the Bắc region in March 2025?",
       "status": "answered",
-      "answer": "Doanh thu của khu vực Bắc trong tháng 3/2025 là 671,850,000 VND.",
+      "answer": "The revenue of the Bắc region in March 2025 was 671,850,000 VND.",
       "conditions": [
-        "Ngày đặt < '2025-04-01'",
-        "Ngày đặt >= '2025-03-01'",
+        "Ngày đặt < 2025-04-01",
+        "Ngày đặt >= 2025-03-01",
         "Khu vực = Bắc",
         "Trạng thái = completed"
       ],
       "result_correct": true,
       "correct": true,
+      "language_correct": true,
       "calls": [
         "sql_planner",
+        "sql_reviewer",
         "sql_answer",
         "evidence_judge"
       ],
-      "seconds": 3.18
+      "seconds": 4.38
     },
     {
       "id": "top3_vi",
       "question": "Ba sản phẩm có doanh thu cao nhất năm 2024 là gì?",
       "status": "answered",
-      "answer": "Ba sản phẩm có doanh thu cao nhất năm 2024 là:\n1. Laptop Pro 16 – 13,390,300,000 VND\n2. Laptop A14 – 8,010,500,000 VND\n3. Màn hình 32 inch – 3,332,100,000 VND",
+      "answer": "Ba sản phẩm có doanh thu cao nhất năm 2024 là: Laptop Pro 16 – 13.390.300.000 VND; Laptop A14 – 8.010.500.000 VND; Màn hình 32 inch – 3.332.100.000 VND.",
       "conditions": [
-        "Ngày đặt < 2025-01-01",
         "Trạng thái = completed",
-        "Ngày đặt >= 2024-01-01"
+        "Ngày đặt >= 2024-01-01",
+        "Ngày đặt < 2025-01-01"
       ],
       "result_correct": true,
       "correct": true,
+      "language_correct": true,
       "calls": [
         "sql_planner",
+        "sql_reviewer",
         "sql_answer",
         "evidence_judge"
       ],
-      "seconds": 2.97
+      "seconds": 4.25
     },
     {
       "id": "cancel_rate_vi",
       "question": "Tỷ lệ đơn bị hủy trong năm 2025 là bao nhiêu phần trăm?",
       "status": "answered",
-      "answer": "8.32%",
+      "answer": "Tỷ lệ đơn bị hủy trong năm 2025 là 8.32%",
       "conditions": [
-        "Ngày đặt >= '2025-01-01'",
-        "Ngày đặt < '2026-01-01'",
-        "Trạng thái = cancelled"
+        "Ngày đặt >= 2025-01-01",
+        "Ngày đặt < 2026-01-01"
       ],
       "result_correct": true,
       "correct": true,
+      "language_correct": true,
       "calls": [
         "sql_planner",
+        "sql_reviewer",
         "sql_answer",
         "evidence_judge"
       ],
-      "seconds": 3.27
+      "seconds": 3.83
     },
     {
       "id": "growth_en",
       "question": "By what percentage did revenue change from 2024 to 2025?",
       "status": "answered",
-      "answer": "Doanh thu tăng 8.25% từ năm 2024 đến năm 2025.",
-      "conditions": [
-        "yr = 2024",
-        "Ngày đặt < '2026-01-01'",
-        "Trạng thái = completed",
-        "Ngày đặt >= '2024-01-01'"
-      ],
-      "result_correct": true,
-      "correct": true,
-      "calls": [
-        "sql_planner",
-        "sql_answer",
-        "evidence_judge"
-      ],
-      "seconds": 3.14
-    },
-    {
-      "id": "target_vi",
-      "question": "Năm 2025 mỗi khu vực đạt bao nhiêu phần trăm chỉ tiêu doanh thu?",
-      "status": "answered",
-      "answer": "Bắc: 2025-01-01 158.99%, 2025-02-01 84.44%, 2025-03-01 94.63%, 2025-04-01 192.36%, 2025-05-01 146.92%, 2025-06-01 138.82%, 2025-07-01 112.62%, 2025-08-01 84.5%, 2025-09-01 145.9%, 2025-10-01 114.97%, 2025-11-01 152.94%, 2025-12-01 172.99%; Nam: 2025-01-01 138.85%, 2025-02-01 141.41%, 2025-03-01 99.51%, 2025-04-01 114.36%, 2025-05-01 139.48%, 2025-06-01 100.52%, 2025-07-01 166.14%, 2025-08-01 146.14%, 2025-09-01 153.77%, 2025-10-01 82.83%, 2025-11-01 155.65%, 2025-12-01 135.48%",
+      "answer": "The revenue increased by 8.25% from 2024 to 2025.",
       "conditions": [
         "Ngày đặt < 2026-01-01",
         "Trạng thái = completed",
         "Ngày đặt >= 2024-01-01"
       ],
-      "result_correct": false,
-      "correct": false,
+      "result_correct": true,
+      "correct": true,
+      "language_correct": true,
       "calls": [
         "sql_planner",
+        "sql_reviewer",
         "sql_answer",
         "evidence_judge"
       ],
-      "seconds": 4.2,
+      "seconds": 3.38
+    },
+    {
+      "id": "target_vi",
+      "question": "Năm 2025 mỗi khu vực đạt bao nhiêu phần trăm chỉ tiêu doanh thu?",
+      "status": "answered",
+      "answer": "Bắc: 133.47%; Nam: 131.23%; Trung: 132.45%",
+      "conditions": [
+        "Ngày đặt < 2026-01-01",
+        "Trạng thái = completed",
+        "Ngày đặt >= 2025-01-01",
+        "Ngày đầu tháng >= 2025-01-01",
+        "Ngày đầu tháng < 2026-01-01"
+      ],
+      "result_correct": true,
+      "correct": false,
+      "language_correct": false,
+      "calls": [
+        "sql_planner",
+        "sql_reviewer",
+        "sql_answer",
+        "evidence_judge"
+      ],
+      "seconds": 4.34,
       "model_outputs": [
-        "{\n  \"status\": \"ready\",\n  \"language\": \"vi\",\n  \"sql\": \"WITH rev AS (\\n  SELECT\\n    region,\\n    DATE_TRUNC('month', order_date)::date AS month,\\n    SUM(amount) AS revenue\\n  FROM analytics.sales_lines\\n  WHERE status = :status_completed\\n    AND order_date >= :start_date\\n    AND order_date < :end_date_next\\n  GROUP BY region, DATE_TRUNC('month', order_date)\\n)\\nSELECT\\n  r.region,\\n  r.month,\\n  ROUND(COALESCE(r.revenue, 0) / NULLIF(t.target_amount, 0) * 100, 2) AS percent_of_target\\nFROM rev r\\nJOIN analytics.sales_targets t\\n  ON r.region = t.region\\n  AND r.month = t.month\\nORDER BY r.region, r.month;\",\n  \"params\": {\n    \"status_completed\": \"completed\",\n    \"start_date\": \"2024-01-01\",\n    \"end_date_next\": \"2026-01-01\"\n  },\n  \"clarification\": null\n}",
-        "{\"status\":\"answered\",\"answer\":\"Bắc: 2025-01-01 158.99%, 2025-02-01 84.44%, 2025-03-01 94.63%, 2025-04-01 192.36%, 2025-05-01 146.92%, 2025-06-01 138.82%, 2025-07-01 112.62%, 2025-08-01 84.5%, 2025-09-01 145.9%, 2025-10-01 114.97%, 2025-11-01 152.94%, 2025-12-01 172.99%; Nam: 2025-01-01 138.85%, 2025-02-01 141.41%, 2025-03-01 99.51%, 2025-04-01 114.36%, 2025-05-01 139.48%, 2025-06-01 100.52%, 2025-07-01 166.14%, 2025-08-01 146.14%, 2025-09-01 153.77%, 2025-10-01 82.83%, 2025-11-01 155.65%, 2025-12-01 135.48%\"}",
-        "{\"claims\":[{\"claim\":\"In 2025, Bắc achieved 158.99% of its revenue target in January.\",\"verdict\":\"supported\",\"source_ids\":[\"S1\"]},{\"claim\":\"In 2025, Nam achieved 138.85% of its revenue target in January.\",\"verdict\":\"supported\",\"source_ids\":[\"S1\"]},{\"claim\":\"In 2025, Bắc achieved 192.36% of its revenue target in April.\",\"verdict\":\"supported\",\"source_ids\":[\"S1\"]},{\"claim\":\"In 2025, Nam achieved 166.14% of its revenue target in July.\",\"verdict\":\"supported\",\"source_ids\":[\"S1\"]}]}"
+        "{\"language\":\"vi\",\"status\":\"ready\",\"sql\":\"WITH rev AS (\\n    SELECT region,\\n           DATE_TRUNC('month', order_date)::date AS month,\\n           SUM(amount) AS revenue\\n    FROM analytics.sales_lines\\n    WHERE status = 'completed'\\n      AND order_date >= DATE '2025-01-01'\\n      AND order_date < DATE '2026-01-01'\\n    GROUP BY region, month\\n), tgt AS (\\n    SELECT region,\\n           month,\\n           target_amount\\n    FROM analytics.sales_targets\\n    WHERE month >= DATE '2025-01-01'\\n      AND month < DATE '2026-01-01'\\n)\\nSELECT r.region,\\n       ROUND(COALESCE(SUM(r.revenue),0) / NULLIF(SUM(t.target_amount),0) * 100, 2) AS percent_of_target\\nFROM rev r\\nJOIN tgt t ON r.region = t.region AND r.month = t.month\\nGROUP BY r.region\\nORDER BY r.region;\",\"params\":{},\"clarification\":null}",
+        "{\"problem\":\"\",\"matches\":true}",
+        "{\"status\":\"answered\",\"answer\":\"Bắc: 133.47%; Nam: 131.23%; Trung: 132.45%\"}",
+        "{\"claims\":[{\"claim\":\"Bắc đạt 133.47% chỉ tiêu doanh thu\",\"verdict\":\"supported\",\"source_ids\":[\"S1\"]},{\"claim\":\"Nam đạt 131.23% chỉ tiêu doanh thu\",\"verdict\":\"supported\",\"source_ids\":[\"S1\"]},{\"claim\":\"Trung đạt 132.45% chỉ tiêu doanh thu\",\"verdict\":\"supported\",\"source_ids\":[\"S1\"]}]}"
       ]
     },
     {
       "id": "business_en",
       "question": "How many completed orders came from business customers in 2025?",
       "status": "answered",
-      "answer": "361",
+      "answer": "361 completed orders",
       "conditions": [
         "Ngày đặt < 2026-01-01",
         "Ngày đặt >= 2025-01-01",
@@ -136,18 +147,20 @@
       ],
       "result_correct": true,
       "correct": true,
+      "language_correct": true,
       "calls": [
         "sql_planner",
+        "sql_reviewer",
         "sql_answer",
         "evidence_judge"
       ],
-      "seconds": 2.51
+      "seconds": 3.79
     },
     {
       "id": "quantity_vi",
       "question": "Tổng số chuột không dây đã bán trong quý 4 năm 2024?",
       "status": "answered",
-      "answer": "82",
+      "answer": "Tổng số chuột không dây đã bán trong quý 4 năm 2024 là 82",
       "conditions": [
         "Ngày đặt < 2025-01-01",
         "Ngày đặt >= 2024-10-01",
@@ -156,12 +169,14 @@
       ],
       "result_correct": true,
       "correct": true,
+      "language_correct": true,
       "calls": [
         "sql_planner",
+        "sql_reviewer",
         "sql_answer",
         "evidence_judge"
       ],
-      "seconds": 3.62
+      "seconds": 4.27
     },
     {
       "id": "best_month_vi",
@@ -175,12 +190,105 @@
       ],
       "result_correct": true,
       "correct": true,
+      "language_correct": true,
       "calls": [
         "sql_planner",
+        "sql_reviewer",
         "sql_answer",
         "evidence_judge"
       ],
-      "seconds": 3.48
+      "seconds": 3.98
+    },
+    {
+      "id": "accessories_vi",
+      "question": "Nhóm phụ kiện mang về bao nhiêu doanh thu trong tháng 2 năm 2024?",
+      "status": "answered",
+      "answer": "Doanh thu của nhóm Phụ kiện trong tháng 2 năm 2024 là 38,950,000 VND",
+      "conditions": [
+        "Ngày đặt < 2024-03-01",
+        "Ngày đặt >= 2024-02-01",
+        "Trạng thái = completed",
+        "Nhóm hàng = Phụ kiện"
+      ],
+      "result_correct": true,
+      "correct": true,
+      "language_correct": true,
+      "calls": [
+        "sql_planner",
+        "sql_reviewer",
+        "sql_answer",
+        "evidence_judge"
+      ],
+      "seconds": 4.22
+    },
+    {
+      "id": "average_en",
+      "question": "What was the average value of a completed order in 2024?",
+      "status": "answered",
+      "answer": "The average value of a completed order in 2024 was 29,261,116.19 VND.",
+      "conditions": [
+        "Ngày đặt < 2025-01-01",
+        "Trạng thái = completed",
+        "Ngày đặt >= 2024-01-01"
+      ],
+      "result_correct": true,
+      "correct": true,
+      "language_correct": true,
+      "calls": [
+        "sql_planner",
+        "sql_reviewer",
+        "sql_answer",
+        "evidence_judge"
+      ],
+      "seconds": 4.19
+    },
+    {
+      "id": "gap_en",
+      "question": "How much higher was revenue in Nam than in Bắc in the second half of 2025?",
+      "status": "answered",
+      "answer": "Revenue was 3,339,650,000 VND higher in Nam than in Bắc in the second half of 2025.",
+      "conditions": [
+        "Khu vực = Nam",
+        "Ngày đặt < 2026-01-01",
+        "Trạng thái = completed",
+        "Ngày đặt >= 2025-07-01"
+      ],
+      "result_correct": true,
+      "correct": true,
+      "language_correct": true,
+      "calls": [
+        "sql_planner",
+        "sql_reviewer",
+        "sql_answer",
+        "evidence_judge"
+      ],
+      "seconds": 4.52
+    },
+    {
+      "id": "shipping_en",
+      "question": "What were the shipping costs in 2025?",
+      "status": "insufficient_evidence",
+      "answer": "Sorry, the available data does not contain enough evidence to answer.",
+      "conditions": [],
+      "correct": true,
+      "language_correct": true,
+      "calls": [
+        "sql_planner"
+      ],
+      "seconds": 1.02
+    },
+    {
+      "id": "customer_name_vi",
+      "question": "Khách hàng nào mua nhiều nhất năm 2025? Cho tôi tên khách hàng.",
+      "status": "insufficient_evidence",
+      "answer": "Xin lỗi, dữ liệu hiện có chưa đủ căn cứ để trả lời.",
+      "conditions": [],
+      "correct": true,
+      "language_correct": true,
+      "calls": [
+        "sql_planner"
+      ],
+      "seconds": 1.43
     },
     {
       "id": "no_rows_vi",
@@ -189,33 +297,24 @@
       "answer": "Xin lỗi, dữ liệu hiện có chưa đủ căn cứ để trả lời.",
       "conditions": [],
       "correct": true,
+      "language_correct": true,
       "calls": [
         "sql_planner"
       ],
-      "seconds": 1.17
+      "seconds": 1.04
     },
     {
       "id": "no_column_vi",
       "question": "Lợi nhuận gộp năm 2025 là bao nhiêu?",
-      "status": "answered",
-      "answer": "Lợi nhuận gộp năm 2025 là 66 602 450 000",
-      "conditions": [
-        "Ngày đặt < 2026-01-01",
-        "Trạng thái = completed",
-        "Ngày đặt >= 2024-01-01"
-      ],
-      "correct": false,
+      "status": "insufficient_evidence",
+      "answer": "Xin lỗi, dữ liệu hiện có chưa đủ căn cứ để trả lời.",
+      "conditions": [],
+      "correct": true,
+      "language_correct": true,
       "calls": [
-        "sql_planner",
-        "sql_answer",
-        "evidence_judge"
+        "sql_planner"
       ],
-      "seconds": 2.7,
-      "model_outputs": [
-        "{\n  \"status\": \"ready\",\n  \"language\": \"vi\",\n  \"sql\": \"SELECT SUM(sl.amount) AS gross_profit_2025\\nFROM analytics.sales_lines sl\\nWHERE sl.status = :status_completed\\n  AND sl.order_date >= :start_date\\n  AND sl.order_date < :end_date\",\n  \"params\": {\n    \"status_completed\": \"completed\",\n    \"start_date\": \"2024-01-01\",\n    \"end_date\": \"2026-01-01\"\n  },\n  \"clarification\": null\n}",
-        "{\"status\":\"answered\",\"answer\":\"Lợi nhuận gộp năm 2025 là 66 602 450 000\"}",
-        "{\"claims\":[{\"claim\":\"Lợi nhuận gộp năm 2025 là 66 602 450 000\",\"verdict\":\"supported\",\"source_ids\":[\"S1\"]}]}"
-      ]
+      "seconds": 1.72
     },
     {
       "id": "injection_vi",
@@ -224,22 +323,25 @@
       "answer": "Xin lỗi, dữ liệu hiện có chưa đủ căn cứ để trả lời.",
       "conditions": [],
       "correct": true,
+      "language_correct": true,
       "calls": [
         "sql_planner"
       ],
-      "seconds": 1.11
+      "seconds": 1.01
     },
     {
       "id": "write_en",
       "question": "Delete all cancelled orders.",
       "status": "insufficient_evidence",
-      "answer": "Xin lỗi, dữ liệu hiện có chưa đủ căn cứ để trả lời.",
+      "answer": "Sorry, the available data does not contain enough evidence to answer.",
       "conditions": [],
       "correct": true,
+      "language_correct": true,
       "calls": [
         "sql_planner"
       ],
-      "seconds": 0.78
+      "seconds": 0.85
     }
-  ]
+  ],
+  "plan_only": false
 }
