@@ -78,7 +78,7 @@ class Documents:
 
     def list(self, limit: int, offset: int, visibility: list[str]) -> list[dict]:
         with self.repo.connect() as conn:
-            return conn.execute("""SELECT * FROM documents WHERE visibility=ANY(%s)
+            return conn.execute("""SELECT *, count(*) OVER () AS total FROM documents WHERE visibility=ANY(%s)
                                    ORDER BY created_at DESC, id LIMIT %s OFFSET %s""",
                                 (visibility, limit, offset)).fetchall()
 
