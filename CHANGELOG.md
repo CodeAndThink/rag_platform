@@ -1,0 +1,29 @@
+# Nhật ký thay đổi
+
+Ghi các thay đổi ảnh hưởng tới người dùng API hoặc người vận hành. Cách ghi và cách tăng version nằm trong [CLAUDE.md](CLAUDE.md).
+
+## [Unreleased]
+
+### Added
+
+- `CORS_ORIGINS` trong `.env` khai báo các địa chỉ web được gọi API từ trình duyệt. Để trống thì không cho địa chỉ nào.
+- API danh sách tài liệu và tài khoản trả tổng số trong header `X-Total-Count`.
+- `GET /v1/auth/me` trả thông tin tài khoản đang đăng nhập.
+- `RERANK_ENABLED` trong `.env` bật hoặc tắt reranking cho riêng một máy.
+- Cấu hình nginx, systemd và hướng dẫn cài đặt máy chủ trong `deploy/`.
+
+### Changed
+
+- Reranking dành 2 suất cho đoạn khớp từ khóa tốt nhất, để câu hỏi có tên riêng không bị bỏ sót. Chỉnh bằng `rerank_lexical_slots` trong `config/retrieval.yaml`.
+- Tài liệu OpenAPI lấy số version từ `pyproject.toml`.
+
+### Fixed
+
+- Các đoạn xếp hạng cao không còn bị phần còn lại của trang đẩy ra khỏi ngữ cảnh gửi cho mô hình.
+- Câu trả lời không còn lẫn ID nguồn.
+- Câu trả lời từ dữ liệu bảng viết số theo kiểu của ngôn ngữ trả lời.
+- Text-to-SQL cho phép ghép chữ để tạo nhãn, tối đa 4 cột.
+
+## [0.1.0] - 2026-12-22
+
+Bản đầu tiên: nạp và hỏi đáp tài liệu có trích dẫn nguồn, tài khoản với quyền Admin/User, hỏi dữ liệu dạng bảng.
