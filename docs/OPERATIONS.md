@@ -9,6 +9,7 @@ Cài đặt lần đầu xem [README.md](../README.md). Mã lỗi API xem [API_S
 - [ ] Đổi mật khẩu PostgreSQL mặc định `rag` trong Compose và `DATABASE_URL`.
 - [ ] Tạo ít nhất hai Admin, phòng khi một tài khoản bị khóa.
 - [ ] Đặt reverse proxy có HTTPS và giới hạn tần suất theo IP. Tắt buffering cho `/v1/query/stream`.
+- [ ] Đặt `CORS_ORIGINS` là địa chỉ chính xác của web, nếu dùng web.
 - [ ] Nâng gói Groq. Gói hiện tại chỉ đủ khoảng 100 câu hỏi tài liệu mỗi ngày với hai model chính.
 - [ ] Đồng ý với chủ dữ liệu về việc gửi nội dung tài liệu và kết quả truy vấn tới Groq.
 
