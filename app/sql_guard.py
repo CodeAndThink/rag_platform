@@ -17,13 +17,14 @@ ALLOWED = {
     exp.Cast, exp.DataType, exp.DataTypeParam, exp.Coalesce, exp.Nullif, exp.Round, exp.Abs, exp.Lower, exp.Upper,
     exp.Sum, exp.Avg, exp.Count, exp.Min, exp.Max, exp.Filter, exp.Window, exp.WindowSpec,
     exp.RowNumber, exp.Rank, exp.DenseRank, exp.Lag, exp.Lead,
-    exp.Extract, exp.TimestampTrunc, exp.DateTrunc, exp.TimeToStr, exp.ToChar,
+    exp.Concat, exp.DPipe, exp.Extract, exp.TimestampTrunc, exp.DateTrunc, exp.TimeToStr, exp.ToChar,
 }
 CAST_TYPES = {exp.DataType.Type[name] for name in (
     "DATE", "TIMESTAMP", "INT", "BIGINT", "DECIMAL", "DOUBLE", "FLOAT", "TEXT", "VARCHAR", "BOOLEAN")}
 COMPARISONS = (exp.EQ, exp.NEQ, exp.GT, exp.GTE, exp.LT, exp.LTE, exp.Between, exp.In, exp.Like, exp.ILike)
 NAME = re.compile(r"[^\W\d]\w{0,62}")
 MAX_SQL_CHARS = 4000
+MAX_JOINED_COLUMNS = 4  # In text joined with || or CONCAT. Doubling a text again and again would fill the memory.
 
 
 class UnsafeQuery(ValueError):
@@ -67,6 +68,9 @@ def check(sql: str, params: dict, views: dict[str, dict], max_rows: int) -> tupl
 
 
 def check_nodes(tree: exp.Expression) -> None:
+    if sum(column.find_ancestor(exp.Concat, exp.DPipe) is not None
+           for column in tree.find_all(exp.Column)) > MAX_JOINED_COLUMNS:
+        raise UnsafeQuery("too many columns are joined into text")
     for node in tree.walk():
         if type(node) not in ALLOWED:
             name = node.name if isinstance(node, exp.Anonymous) else type(node).__name__
