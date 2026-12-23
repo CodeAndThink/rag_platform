@@ -1,0 +1,6 @@
+# Used together with docker-compose.yml on the server. POSTGRES_PASSWORD comes from .env.
+services:
+  postgres:
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
