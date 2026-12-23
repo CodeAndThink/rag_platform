@@ -112,7 +112,7 @@ Kết quả đúng là `200` và `{"status":"ready"}`. Sau đó đặt `VITE_API
 ## 7. Điều chỉnh
 
 - **Giới hạn mỗi địa chỉ IP:** 10 lượt đăng nhập và 30 câu hỏi mỗi phút, chung là 10 yêu cầu mỗi giây. Cả văn phòng dùng chung một IP thì tính chung; khi đông người cần tăng `rate` trong `nginx.conf`.
-- **Không có GPU:** nếu trả lời quá chậm, đặt `rerank_enabled: false` trong `config/retrieval.yaml`. Nhanh hơn nhưng tìm đúng trang ít hơn một chút; số đo ở [OPERATIONS.md](../docs/OPERATIONS.md).
+- **Không có GPU:** nếu trả lời quá chậm, đặt `RERANK_ENABLED=false` trong `.env` rồi chạy `sudo systemctl restart rag-platform`. Nhanh hơn nhưng tìm đúng trang ít hơn một chút; số đo ở [OPERATIONS.md](../docs/OPERATIONS.md).
 
 ## 8. Cập nhật
 

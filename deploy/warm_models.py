@@ -33,7 +33,8 @@ def main() -> None:
     print("Question length", flush=True)
     Pipeline.token_count("")
     print("Embedding and reranking", flush=True)
-    LocalModels(load_config("retrieval.yaml")).preload()
+    # Also when reranking is off here, so that it can be turned on later without a download.
+    LocalModels(load_config("retrieval.yaml") | {"rerank_enabled": True}).preload()
     print("Image descriptions", flush=True)
     prepare_vision.main()
     print("EasyOCR", flush=True)
