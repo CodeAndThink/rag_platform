@@ -128,7 +128,7 @@ class Users:
 
     def list(self, limit: int, offset: int) -> list[dict]:
         with self.repo.connect() as conn:
-            return conn.execute("SELECT * FROM users ORDER BY username LIMIT %s OFFSET %s",
+            return conn.execute("SELECT *, count(*) OVER () AS total FROM users ORDER BY username LIMIT %s OFFSET %s",
                                 (limit, offset)).fetchall()
 
     def id_of(self, username: str) -> str | None:

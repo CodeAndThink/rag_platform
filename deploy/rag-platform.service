@@ -1,0 +1,30 @@
+# Copy to /etc/systemd/system/. Expects the project in /opt/rag_platform, owned by the user "rag".
+[Unit]
+Description=RAG Platform API
+After=network-online.target docker.service
+Wants=network-online.target
+# Keep trying while PostgreSQL starts.
+StartLimitIntervalSec=0
+
+[Service]
+User=rag
+WorkingDirectory=/opt/rag_platform
+Environment=HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+Environment=HF_HOME=/opt/rag_platform/.cache/huggingface
+Environment=TIKTOKEN_CACHE_DIR=/opt/rag_platform/.cache/tiktoken
+# Documents that were being processed when the service stopped become "failed", so an Admin can retry them.
+ExecStartPre=/opt/rag_platform/.venv/bin/python -m app.documents mark-interrupted
+# One process only: each one loads its own 4.6 GB of models.
+ExecStart=/opt/rag_platform/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/rag_platform/data /opt/rag_platform/.cache
+
+[Install]
+WantedBy=multi-user.target

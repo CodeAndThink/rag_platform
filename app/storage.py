@@ -10,6 +10,13 @@ def visible(include_private: bool) -> list[str]:
     return ["public", "private"] if include_private else ["public"]
 
 
+def total_count(rows: list[dict], offset: int, first_page) -> int:
+    """Total from rows that carry it. Past the last page there are no rows, so ask for the first one."""
+    if not rows and offset:
+        rows = first_page()
+    return rows[0]["total"] if rows else 0
+
+
 class Repository:
     def __init__(self, url: str):
         self.url = url

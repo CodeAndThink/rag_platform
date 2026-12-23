@@ -1,13 +1,14 @@
-"""Account management. Every route except password change is for Admin only."""
+"""Account management. Routes under /v1/users are for Admin only."""
 from datetime import datetime
 from typing import Literal
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Response
 from pydantic import BaseModel, ConfigDict, Field
 
 from app import auth
 from app.auth import LoginResponse, Principal, current_user, jwt_secret, login_response, require_admin
 from app.errors import ApiError, invalid
+from app.storage import total_count
 
 router = APIRouter(tags=["users"])
 Role = Literal["Admin", "User"]
@@ -20,6 +21,12 @@ class UserView(BaseModel):
     active: bool
     locked: bool
     created_at: datetime
+
+
+class Me(BaseModel):
+    id: str
+    username: str
+    role: Role
 
 
 class UserCreate(BaseModel):
@@ -50,9 +57,11 @@ def view(row: dict | None) -> UserView:
 
 
 @router.get("/v1/users", response_model=list[UserView])
-def list_users(limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
+def list_users(response: Response, limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
                admin: Principal = Depends(require_admin)):
-    return [view(row) for row in auth.users.list(limit, offset)]
+    rows = auth.users.list(limit, offset)
+    response.headers["X-Total-Count"] = str(total_count(rows, offset, lambda: auth.users.list(1, 0)))
+    return [view(row) for row in rows]
 
 
 @router.post("/v1/users", response_model=UserView, status_code=201)
@@ -75,6 +84,11 @@ def unlock_user(user_id: str, admin: Principal = Depends(require_admin)):
 @router.post("/v1/users/{user_id}/reset-password", response_model=UserView)
 def reset_password(user_id: str, body: PasswordReset, admin: Principal = Depends(require_admin)):
     return view(auth.users.set_password(user_id, body.password, admin))
+
+
+@router.get("/v1/auth/me", response_model=Me)
+def me(user: Principal = Depends(current_user)):
+    return Me(id=user.id, username=user.username, role=user.role)
 
 
 @router.post("/v1/auth/change-password", response_model=LoginResponse)
