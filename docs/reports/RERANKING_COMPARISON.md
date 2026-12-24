@@ -1,5 +1,7 @@
 # So sánh bật và tắt reranking
 
+> Các bảng dưới đây đo khi reranking đọc 10 đoạn. Từ ngày 2026-12-24 mặc định là 20; xem mục "Đọc 20 đoạn thay vì 10".
+
 Đo ngày 2026-12-23 trên `develop` 86e46e8. Chỉ đo khâu **tìm đoạn tài liệu**, không gọi Groq, nên chưa đo câu trả lời cuối cùng.
 
 ## Kết luận
@@ -84,7 +86,7 @@ Câu tiếng Anh tương ứng cũng kém đi như vậy. Đây là câu hỏi t
 | Tình huống | Đề xuất |
 |---|---|
 | Ưu tiên trả lời đúng, ít người hỏi cùng lúc | Bật |
-| Khoảng 8 người hỏi cùng lúc trên máy như Apple M1 | Bật thì chờ khoảng 16 giây, tắt khoảng 2,6 giây ([số đo tải](../OPERATIONS.md)). Nên dùng GPU mạnh hơn trước khi nghĩ tới tắt |
+| Khoảng 8 người hỏi cùng lúc trên máy như Apple M1 | Bật thì chờ khoảng 33 giây, tắt khoảng 2,6 giây ([số đo tải](../OPERATIONS.md)). Nên dùng GPU mạnh hơn trước khi nghĩ tới tắt |
 | Máy chủ không có GPU | Đo thời gian trên máy đó trước. Nếu quá chậm, đặt `RERANK_ENABLED=false` |
 
 Việc nên làm tiếp: đo lại bằng tài liệu và câu hỏi thật, và đo câu trả lời cuối cùng ở cả hai chế độ khi có đủ hạn mức Groq.
@@ -105,6 +107,22 @@ So hai cách trên cùng một thứ tự kết quả:
 Độ dài nội dung gửi đi gần như không đổi, nên chi phí Groq cũng vậy. Đổi lại, có ít phần xung quanh đoạn đúng hơn: ở 36 câu cũ khi bật, tỷ lệ nội dung thuộc trang đúng giảm từ 0,69 xuống 0,61. Chưa đo ảnh hưởng tới câu trả lời.
 
 Hai câu tốt lên khi bật chính là hai câu đã giúp phát hiện vấn đề, nên con số 47 không còn là bằng chứng độc lập.
+
+## Đọc 20 đoạn thay vì 10
+
+Đo ngày 2026-12-24. 48 câu mới, chỉ tìm trong PDF tiếng Anh, để biết khi tài liệu không có bản tiếng Việt thì sao. Bảng đếm số câu có đáp án trong nội dung gửi cho Groq:
+
+| `rerank_top_k` | Tiếng Anh, 24 câu | Tiếng Việt, 24 câu | Thời gian reranking, trung vị |
+|---|---|---|---|
+| 10 | 24 | 17 | 2,3 giây |
+| **20 (mặc định)** | 24 | **21** | 4,7 giây |
+| 30 | 24 | 20 | 7,4 giây |
+
+Từ 10 lên 20, có 5 câu tốt lên và 1 câu kém đi. Câu hỏi tiếng Việt thường không khớp từ khóa nào với tài liệu tiếng Anh, nên đoạn đúng hay nằm ngoài 10 đoạn đầu.
+
+Khi tìm trong cả hai PDF, mức 10 và 20 cho kết quả như nhau: 47/48 câu mới và 36/36 câu cũ có đáp án trong nội dung gửi đi. Đổi lại, thời gian chờ khi nhiều người hỏi cùng lúc tăng gấp đôi ([số đo tải](../OPERATIONS.md)).
+
+48 câu này đã được dùng để chọn mức 20, nên không còn là bằng chứng độc lập cho cấu hình mới. Chưa đo câu trả lời cuối cùng.
 
 ## Giới hạn
 
