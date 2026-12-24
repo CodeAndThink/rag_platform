@@ -14,7 +14,8 @@ lexical_backend: python_bm25
 bm25_top_k: 30
 rrf_constant: 60
 rrf_weights: [8.0, 1.0]
-rerank_top_k: 10
+# Số đoạn reranking đọc. Câu hỏi khác ngôn ngữ với tài liệu thường xếp đoạn đúng ngoài 10 đoạn đầu. Thời gian tăng theo số này.
+rerank_top_k: 20
 # Số suất trong rerank_top_k dành cho đoạn khớp từ khóa tốt nhất, để câu hỏi có tên riêng không bị bỏ sót.
 rerank_lexical_slots: 2
 context_top_k: 5
