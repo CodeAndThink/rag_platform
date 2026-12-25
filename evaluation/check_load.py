@@ -19,8 +19,8 @@ import httpx
 from app.config import ROOT
 from evaluation.phase7_questions import questions
 
-# Median seconds of real calls in the phase 7 runs.
-CALL_SECONDS = {"rag_answer": 1.3, "evidence_judge": 1.0}
+# Median seconds of real calls in the phase 7 runs. The translation was measured on 24 questions on 2026-12-25.
+CALL_SECONDS = {"rag_answer": 1.3, "evidence_judge": 1.0, "query_translation": 0.6}
 
 
 def serve(port: int):
@@ -28,8 +28,14 @@ def serve(port: int):
     from app.auth import Principal, current_user
     from app.main import app, pipeline
 
+    asked = questions()
+    english = {item["key"]: item["question"] for item in asked if item["language"] == "en"}
+    translations = {item["question"]: english[item["key"]] for item in asked}
+
     async def complete(alias, messages, **options):
         await asyncio.sleep(CALL_SECONDS[alias])
+        if alias == "query_translation":
+            return translations[messages[1]["content"]]
         if alias == "evidence_judge":
             return '{"claims":[{"claim":"x","verdict":"supported","source_ids":["S1"]}]}'
         source = json.loads(messages[1]["content"])["context"][0]

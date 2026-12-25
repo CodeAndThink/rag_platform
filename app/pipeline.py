@@ -59,12 +59,7 @@ class Pipeline:
         if self.config["allowed_domains"] and not await self.in_scope(question):
             return insufficient()
 
-        vector = (await asyncio.to_thread(self.local.embed, [question]))[0]
-        rows = await asyncio.to_thread(self.repo.retrieve, question, vector, self.config, filters,
-                                       include_private=include_private)
-        if self.config["rerank_enabled"] and rows:
-            rows = await asyncio.to_thread(
-                self.local.rerank, question, rows[:self.config["rerank_top_k"]])
+        rows = await self.search(question, language, filters, include_private)
         selected = await self.select_context(rows, include_private)
         if not selected:
             return insufficient()
@@ -93,6 +88,38 @@ class Pipeline:
             for source in ids
         ]
         return QueryResponse(status="answered", answer=answer, citations=citations, trace_id=trace_id)
+
+    async def search(self, question: str, language: str | None, filters: dict | None,
+                     include_private: bool) -> list[dict]:
+        """Return passages, best first. A question that is not in English is also searched for in English."""
+        config, questions = self.config, [question]
+        if config["rerank_enabled"] and config.get("translate_question") and language != "en":
+            english = await self.in_english(question)
+            if english:
+                questions.append(english)
+                # Separate places, because one language would otherwise push out the passages of the other.
+                config = {**config, "rerank_top_k": config["translation_top_k"]}
+        vectors = await asyncio.to_thread(self.local.embed, questions)
+        found = [await asyncio.to_thread(self.repo.retrieve, text, vector, config, filters,
+                                         include_private=include_private)
+                 for text, vector in zip(questions, vectors, strict=True)]
+        if not config["rerank_enabled"] or not any(found):
+            return found[0]
+        return await asyncio.to_thread(self.local.rerank_searches, [
+            (text, rows[:config["rerank_top_k"]]) for text, rows in zip(questions, found)])
+
+    async def in_english(self, question: str) -> str | None:
+        """Translate for the search only. A failure must not stop the answer, so it returns None."""
+        try:
+            output = await asyncio.wait_for(self.llm.complete("query_translation", [
+                {"role": "system", "content": self.prompt("query_translation")},
+                {"role": "user", "content": question}], json_mode=False), self.config["translation_timeout_seconds"])
+        except (ModelUnavailable, TimeoutError) as exc:
+            logging.getLogger(__name__).warning("question not translated code=%s",
+                                                getattr(exc, "code", "TRANSLATION_TIMEOUT"))
+            return None
+        english = " ".join((output or "").split())
+        return english if english and english != question else None
 
     async def in_scope(self, question: str) -> bool:
         """Ask the classifier. Only needed when the system is limited to some domains."""

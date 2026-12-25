@@ -1,6 +1,7 @@
+import asyncio
 import json
 import unittest
-from unittest.mock import AsyncMock, Mock
+from unittest.mock import AsyncMock, Mock, patch
 
 from app.groq import ModelUnavailable
 from app.pipeline import Pipeline
@@ -81,6 +82,99 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
         self.pipeline.llm.complete = AsyncMock(side_effect=ModelUnavailable("unavailable"))
         with self.assertRaises(ModelUnavailable):
             await self.pipeline.query("Question", "trace")
+
+
+class TwoLanguageSearchTests(unittest.IsolatedAsyncioTestCase):
+    """A question that is not in English is also searched for in English."""
+    VIETNAMESE = "Thời hạn bảo hành là bao nhiêu?"
+
+    def setUp(self):
+        self.pipeline = Pipeline()
+        self.pipeline.config.update(expand_page_context=False, rerank_enabled=True, rerank_top_k=20, allowed_domains=[],
+                                    translate_question=True, translation_top_k=2, translation_timeout_seconds=1)
+        self.pipeline.verification = {"enabled": False, "max_regenerations": 1, "judge_attempts": 2}
+        self.pipeline.local.embed = Mock(side_effect=lambda texts: [[float(len(text))] for text in texts])
+        self.pipeline.local.reranker = Mock(side_effect=AssertionError("tests must not load a model"))
+        self.pipeline.local.scores = Mock(side_effect=lambda pairs: [0.5] * len(pairs))
+        self.found = {self.VIETNAMESE: ["vi-1", "both", "vi-3"], "What is the warranty period?": ["both", "en-2", "en-3"]}
+        self.pipeline.repo.retrieve = Mock(side_effect=lambda question, *_, **__: [
+            {"id": name, "document_id": "d", "name": "a.pdf", "page": 1, "content": name}
+            for name in self.found.get(question, ["other"])])
+        self.translation = AsyncMock(return_value=" What is the warranty period?\n")
+        self.prompts = []
+
+        async def complete(alias, messages, **options):
+            if alias == "query_translation":
+                return await self.translation(messages, **options)
+            self.prompts.append(json.loads(messages[1]["content"]))
+            return "{}"
+
+        self.pipeline.llm.complete = complete
+
+    def searched(self):
+        return [call.args[0] for call in self.pipeline.repo.retrieve.call_args_list]
+
+    async def test_each_language_gets_its_own_places(self):
+        await self.pipeline.query(self.VIETNAMESE, "trace")
+
+        self.assertEqual(self.searched(), [self.VIETNAMESE, "What is the warranty period?"])
+        # Each passage is judged with the question that found it.
+        self.assertEqual(self.pipeline.local.scores.call_args.args[0], [
+            (self.VIETNAMESE, "vi-1"), (self.VIETNAMESE, "both"),
+            ("What is the warranty period?", "both"), ("What is the warranty period?", "en-2")])
+        self.assertEqual([call.args[2]["rerank_top_k"] for call in self.pipeline.repo.retrieve.call_args_list], [2, 2])
+        self.assertEqual([call.args[1] for call in self.pipeline.repo.retrieve.call_args_list],
+                         [[float(len(text))] for text in self.searched()])
+
+    async def test_the_answer_uses_the_original_question(self):
+        await self.pipeline.query(self.VIETNAMESE, "trace")
+        self.assertEqual(self.prompts[0]["question"], self.VIETNAMESE)
+        self.assertEqual(self.prompts[0]["question_language"], "vi")
+
+    async def test_both_searches_keep_the_filters_and_the_private_access(self):
+        filters = {"document_ids": ["d"]}
+        for allowed in (False, True):
+            self.pipeline.repo.retrieve.reset_mock()
+            await self.pipeline.query(self.VIETNAMESE, "trace", filters, include_private=allowed)
+            calls = self.pipeline.repo.retrieve.call_args_list
+            self.assertEqual([call.args[3] for call in calls], [filters, filters])
+            self.assertEqual([call.kwargs["include_private"] for call in calls], [allowed, allowed])
+
+    async def test_no_translation_when_it_cannot_help(self):
+        for question, changes in (("What is the warranty period?", {}), (self.VIETNAMESE, {"translate_question": False}),
+                                  (self.VIETNAMESE, {"rerank_enabled": False})):
+            with self.subTest(question=question, changes=changes):
+                self.pipeline.repo.retrieve.reset_mock()
+                with patch.dict(self.pipeline.config, changes):
+                    await self.pipeline.query(question, "trace")
+                self.translation.assert_not_awaited()
+                self.assertEqual(self.searched(), [question])
+                self.assertEqual(self.pipeline.repo.retrieve.call_args.args[2]["rerank_top_k"], 20)
+
+    async def test_a_question_in_an_unclear_language_is_translated(self):
+        await self.pipeline.query("FLARE retrieval?", "trace")
+        self.assertEqual(self.searched(), ["FLARE retrieval?", "What is the warranty period?"])
+
+    async def test_a_failed_translation_falls_back_to_the_usual_search(self):
+        async def slow(*_, **__):
+            await asyncio.sleep(5)
+
+        self.pipeline.config["translation_timeout_seconds"] = 0.01
+        for outcome in ({"side_effect": ModelUnavailable("out", "RATE_LIMITED")}, {"side_effect": slow},
+                        {"return_value": "  "}, {"return_value": None}, {"return_value": self.VIETNAMESE}):
+            with self.subTest(outcome=outcome):
+                self.pipeline.repo.retrieve.reset_mock()
+                self.translation = AsyncMock(**outcome)
+                await self.pipeline.query(self.VIETNAMESE, "trace")
+                self.assertEqual(self.searched(), [self.VIETNAMESE])
+                self.assertEqual(self.pipeline.repo.retrieve.call_args.args[2]["rerank_top_k"], 20)
+
+    async def test_the_log_of_a_failure_has_the_reason_and_not_the_question(self):
+        self.translation = AsyncMock(side_effect=ModelUnavailable("out", "RATE_LIMITED"))
+        with self.assertLogs("app.pipeline", "WARNING") as logs:
+            await self.pipeline.query(self.VIETNAMESE, "trace")
+        self.assertIn("RATE_LIMITED", logs.output[0])
+        self.assertNotIn("bảo hành", "".join(logs.output))
 
 
 class SourceIdTests(unittest.TestCase):
