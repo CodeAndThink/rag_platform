@@ -117,6 +117,10 @@ class ServiceTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result.sources[0].result_excerpt, "revenue: 1234567.5")
         self.assertNotIn("SELECT", result.model_dump_json())
 
+    async def test_line_breaks_escaped_twice_become_line_breaks(self):
+        result = await self.ask(self.plan, {"status": "answered", "answer": r"Doanh thu:\n\n- 1.234.567,5 VND"})
+        self.assertEqual(result.answer, "Doanh thu:\n\n- 1.234.567,5 VND")
+
     async def test_access_is_per_dataset(self):
         for role, dataset in (("User", "sales_demo"), ("Admin", "nothing")):
             with self.assertRaises(ApiError) as caught:

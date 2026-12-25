@@ -4,6 +4,12 @@ Ghi các thay đổi ảnh hưởng tới người dùng API hoặc người v�
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-25
+
+### Fixed
+
+- Câu trả lời không còn hiện ký tự `\n` ở chỗ xuống dòng khi mô hình ghi sai ký tự này.
+
 ## [0.4.0] - 2026-12-25
 
 ### Added

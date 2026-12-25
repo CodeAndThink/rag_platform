@@ -186,6 +186,20 @@ class SourceIdTests(unittest.TestCase):
         self.assertEqual(without_ids("Nothing here.", {}), "Nothing here.")
 
 
+class LineBreakTests(unittest.TestCase):
+    def test_line_breaks_escaped_twice_become_line_breaks(self):
+        # Seen in production: the model wrote \\n in its JSON, so readers saw the characters.
+        output = r'{"status":"answered","source_ids":["a"],"answer":"One.\\n\\nTwo:\\n- item\\n\\nđuôi\\nĐầu"}'
+        self.assertEqual(Pipeline.parse_answer(output, {"a": {}})[0], "One.\n\nTwo:\n- item\n\nđuôi\nĐầu")
+
+    def test_other_backslashes_stay(self):
+        from app.pipeline import real_line_breaks
+        for text in (r"Use $\nabla f$ and $a \neq b$.", r"Open C:\new.", r"The character `\n` ends a line.",
+                     r'print("\n")', "```\nprint('One.\\nTwo.')\n```"):
+            with self.subTest(text=text):
+                self.assertEqual(real_line_breaks(text), text)
+
+
 class KeepLexicalTests(unittest.TestCase):
     def test_keyword_matches_get_a_place_without_growing_the_list(self):
         from app.retrieval import keep_lexical
