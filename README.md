@@ -111,7 +111,7 @@ Mọi API trả lỗi dạng `{"error":{"code","message","trace_id"}}`. Client d
 ## Cấu hình
 
 - `config/models.yaml` và `config/prompts/` quản lý model Groq, model dự phòng, prompt và retry.
-- `config/retrieval.yaml` quản lý embedding, chunking, RRF và reranking. Reranking bật mặc định với 10 ứng viên, cần model BGE Reranker (khoảng 2,3 GB). Đặt `rerank_enabled: false` nếu cần giảm bộ nhớ hoặc độ trễ. `RERANK_ENABLED` trong `.env` thay giá trị này cho riêng một máy. Xem [báo cáo giai đoạn 7](docs/reports/PHASE7_REPORT.md).
+- `config/retrieval.yaml` quản lý embedding, chunking, RRF và reranking. Reranking bật mặc định với 20 ứng viên, cần model BGE Reranker (khoảng 2,3 GB). Đặt `rerank_enabled: false` nếu cần giảm bộ nhớ hoặc độ trễ. `RERANK_ENABLED` trong `.env` thay giá trị này cho riêng một máy. Xem [báo cáo giai đoạn 7](docs/reports/PHASE7_REPORT.md).
 - `config/verification.yaml` quản lý bước đối chiếu câu trả lời với nguồn. `enabled: false` tắt bước này và cho SSE phát chữ ngay khi mô hình sinh ra.
 - `chunk_strategy` chọn `page` hoặc `heading`. Mặc định `page` và trọng số RRF 8:1 được chọn từ phép thử hai PDF mẫu. Xem [báo cáo giai đoạn 4–5](docs/reports/PHASE45_REPORT.md).
 - Đổi embedding cần tạo lại vector tương ứng và cập nhật chiều vector trong migration nếu chiều thay đổi.

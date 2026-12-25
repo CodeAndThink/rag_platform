@@ -7,34 +7,34 @@
     "users": 3,
     "requests": 3,
     "failures": [],
-    "median_seconds": 24.61,
-    "p95_seconds": 27.06,
-    "requests_per_minute": 6.7
+    "median_seconds": 10.91,
+    "p95_seconds": 15.89,
+    "requests_per_minute": 11.3
   },
   "levels": [
     {
       "users": 1,
       "requests": 8,
       "failures": [],
-      "median_seconds": 4.47,
-      "p95_seconds": 4.94,
-      "requests_per_minute": 13.3
+      "median_seconds": 6.36,
+      "p95_seconds": 7.53,
+      "requests_per_minute": 9.3
     },
     {
       "users": 4,
       "requests": 8,
       "failures": [],
-      "median_seconds": 7.68,
-      "p95_seconds": 10.5,
-      "requests_per_minute": 26.5
+      "median_seconds": 15.92,
+      "p95_seconds": 19.11,
+      "requests_per_minute": 13.5
     },
     {
       "users": 8,
       "requests": 16,
       "failures": [],
-      "median_seconds": 16.31,
-      "p95_seconds": 18.03,
-      "requests_per_minute": 26.9
+      "median_seconds": 33.47,
+      "p95_seconds": 39.03,
+      "requests_per_minute": 12.8
     }
   ],
   "server_exit": null

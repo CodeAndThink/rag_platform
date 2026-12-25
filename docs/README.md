@@ -5,6 +5,7 @@ Cài đặt và cách dùng nằm ở [README chính](../README.md).
 | Tài liệu | Nội dung |
 |---|---|
 | [OPERATIONS.md](OPERATIONS.md) | Vận hành: khởi động, công suất, chi phí, theo dõi, sao lưu |
+| [Máy chủ Ubuntu](../deploy/README.md), [máy Mac](../deploy/MAC.md) | Triển khai API |
 | **Đặc tả** | |
 | [SPEC.md](specs/SPEC.md) | Yêu cầu và tiêu chí nghiệm thu của hệ thống |
 | [API_SPEC.md](specs/API_SPEC.md) | API, mã lỗi và SSE |

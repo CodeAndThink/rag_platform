@@ -1,6 +1,6 @@
 # Cài trên máy chủ riêng
 
-Ubuntu 24.04. PostgreSQL chạy bằng Docker Compose, API chạy bằng systemd, nginx lo HTTPS và giới hạn tần suất.
+Ubuntu 24.04. PostgreSQL chạy bằng Docker Compose, API chạy bằng systemd, nginx lo HTTPS và giới hạn tần suất. Chạy trên máy Mac xem [MAC.md](MAC.md).
 
 ```text
 Trình duyệt ── HTTPS ── nginx :443 ── 127.0.0.1:8000 API ── 127.0.0.1:5432 PostgreSQL
