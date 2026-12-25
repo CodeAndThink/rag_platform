@@ -4,6 +4,8 @@ Ghi các thay đổi ảnh hưởng tới người dùng API hoặc người v�
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-25
+
 ### Changed
 
 - Reranking đọc 20 đoạn thay vì 10, để câu hỏi tiếng Việt trên tài liệu tiếng Anh ít bị bỏ sót hơn. Trên Apple M1, mỗi câu chậm thêm khoảng 2 giây, và khi 8 người hỏi cùng lúc thì chờ khoảng 33 giây thay vì 16 giây. Chỉnh bằng `rerank_top_k` trong `config/retrieval.yaml`.
