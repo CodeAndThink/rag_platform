@@ -28,6 +28,20 @@ def without_ids(answer: str, ids) -> str:
     return re.sub(rf"[ \t]*(?:\[{listed}\]|\({listed}\)|{listed})", "", answer)
 
 
+def real_line_breaks(answer: str) -> str:
+    """Repair an answer whose line breaks the model escaped twice, so that readers do not see \\n as text."""
+    if "\n" in answer:
+        return answer
+
+    def repair(match):
+        following = answer[match.end():match.end() + 1]
+        # A single one before a small letter, a quote or a backtick can be LaTeX, a path or code.
+        single = match[0] == "\\n"
+        return match[0] if single and (following.islower() or following in tuple("`'\"")) else match[0].replace("\\n", "\n")
+
+    return re.sub(r"(?:\\n)+", repair, answer)
+
+
 class Pipeline:
     def __init__(self):
         settings = Settings()
@@ -173,7 +187,7 @@ class Pipeline:
                 or not all(isinstance(source, str) and source in by_id for source in ids)):
             return None
         if clean:
-            answer = without_ids(answer, by_id)
+            answer = without_ids(real_line_breaks(answer), by_id)
         return (answer, list(dict.fromkeys(ids))) if answer.strip() else None
 
     async def verified(self, question: str, result: tuple[str, list[str]], messages: list[dict],

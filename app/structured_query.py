@@ -14,7 +14,7 @@ from psycopg.rows import dict_row
 from app.config import ROOT, Settings, load_config
 from app.errors import ApiError
 from app.language import detect
-from app.pipeline import insufficient_message
+from app.pipeline import insufficient_message, real_line_breaks
 from app.schemas import DataSource, StructuredResponse
 from app.sql_guard import SCHEMA, UnsafeQuery, check
 
@@ -187,6 +187,7 @@ class StructuredQuery:
             answer = written.get("answer")
             if written.get("status") != "answered" or not isinstance(answer, str) or not answer.strip():
                 return None
+            answer = real_line_breaks(answer)
             unsupported = unknown_numbers(answer, f"{question}\n{evidence}", rows) \
                 or await self.verifier.unsupported(question, answer, [evidence])
             if not unsupported:
