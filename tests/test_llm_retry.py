@@ -74,6 +74,15 @@ class LlmRetryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.models, ["sample", "sample", "second"])
         self.assertEqual(self.client.blocked, {})
 
+    async def test_an_urgent_call_moves_at_once_without_blocking_the_model(self):
+        ok = self.with_fallback()
+        self.client.config["models"]["sample"]["switch_at_once"] = True
+        for failure in (response(429, headers={"Retry-After": "7"}), response(503)):
+            with self.subTest(status=failure.status_code):
+                await self.call_with([failure, ok])
+                self.assertEqual((self.models, self.waited), (["sample", "second"], [0]))
+                self.assertEqual(self.client.blocked, {})
+
     async def test_retry_budget_is_shared(self):
         self.with_fallback()
         self.assertEqual((await self.call_with([response(503)] * 4))[1], 4)
