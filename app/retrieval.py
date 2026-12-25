@@ -117,7 +117,20 @@ class LocalModels:
             raise ValueError("Chiều vector không khớp cấu hình")
         return vectors
 
-    def rerank(self, question: str, rows: list[dict]) -> list[dict]:
+    def scores(self, pairs: list[tuple[str, str]]) -> list[float]:
+        """Return how well each passage answers its question."""
         with self.lock:
-            scores = self.reranker().predict([(question, row["content"]) for row in rows], show_progress_bar=False)
-        return [row for _, row in sorted(zip(scores, rows), key=lambda pair: -float(pair[0]))]
+            return [float(score) for score in self.reranker().predict(pairs, show_progress_bar=False)]
+
+    def rerank(self, question: str, rows: list[dict]) -> list[dict]:
+        scores = self.scores([(question, row["content"]) for row in rows])
+        return [row for _, row in sorted(zip(scores, rows), key=lambda pair: -pair[0])]
+
+    def rerank_searches(self, searches: list[tuple[str, list[dict]]]) -> list[dict]:
+        """Rank the passages of several questions together, each by the question that found it."""
+        found = [(question, row) for question, rows in searches for row in rows]
+        best = {}
+        for score, (_, row) in zip(self.scores([(question, row["content"]) for question, row in found]), found):
+            if row["id"] not in best or score > best[row["id"]][0]:
+                best[row["id"]] = (score, row)
+        return [row for _, row in sorted(best.values(), key=lambda pair: -pair[0])]

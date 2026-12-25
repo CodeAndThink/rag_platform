@@ -28,15 +28,15 @@ Chạy một tiến trình. Mỗi tiến trình nạp riêng khoảng 4,6 GB mod
 
 ## Công suất
 
-Đo trên Apple M1 16 GB, hai PDF, thời gian gọi Groq được mô phỏng theo số đo thật (tổng 2,3 giây mỗi câu). Reranking đọc 20 đoạn.
+Đo trên Apple M1 16 GB, hai PDF, thời gian gọi Groq được mô phỏng theo số đo thật (tổng 2,3 giây mỗi câu, thêm 0,6 giây khi cần dịch câu hỏi). Khoảng một nửa số câu là tiếng Việt và được dịch. Reranking chấm tối đa 20 lượt mỗi câu.
 
 | Người dùng đồng thời | Có reranking: trung vị / p95 | Không reranking: trung vị / p95 |
 |---|---|---|
-| 1 | 6,4 s / 7,5 s | 2,5 s / 2,5 s |
-| 4 | 15,9 s / 19,1 s | 2,5 s / 2,6 s |
-| 8 | 33,5 s / 39,0 s | 2,6 s / 2,7 s |
+| 1 | 7,0 s / 7,9 s | 2,5 s / 2,5 s |
+| 4 | 15,9 s / 20,5 s | 2,5 s / 2,6 s |
+| 8 | 35,4 s / 38,8 s | 2,6 s / 2,7 s |
 
-Reranking chạy lần lượt trên GPU nên là điểm nghẽn: tối đa khoảng 13 câu mỗi phút. Với `rerank_top_k: 10`, trung vị lần lượt là 4,5, 7,7 và 16,3 giây. Nó đưa đúng trang vào kết quả đầu tiên nhiều hơn (35/36 so với 30/36 câu). Tắt bằng `RERANK_ENABLED=false` trong `.env` rồi khởi động lại API khi cần phục vụ nhiều người trên máy này, hoặc dùng máy có GPU mạnh hơn.
+Reranking chạy lần lượt trên GPU nên là điểm nghẽn: tối đa khoảng 13 câu mỗi phút. Với `rerank_top_k: 10` và không dịch, trung vị lần lượt là 4,5, 7,7 và 16,3 giây. Nó đưa đúng trang vào kết quả đầu tiên nhiều hơn (35/36 so với 30/36 câu). Tắt bằng `RERANK_ENABLED=false` trong `.env` rồi khởi động lại API khi cần phục vụ nhiều người trên máy này, hoặc dùng máy có GPU mạnh hơn.
 
 BM25 trong ứng dụng đọc toàn bộ đoạn văn ở mỗi câu hỏi: 0,08 giây với 1.200 đoạn, 0,4 giây với 6.000 đoạn, 1,6 giây với 24.000 đoạn, chưa tính thời gian đọc từ database. Nên chuyển sang `lexical_backend: pg_search` khi có trên khoảng 5.000 đoạn.
 
@@ -49,7 +49,7 @@ BM25 trong ứng dụng đọc toàn bộ đoạn văn ở mỗi câu hỏi: 0,0
 | Tài liệu | khoảng 0,0018 | khoảng 1,8 |
 | Dữ liệu dạng bảng | khoảng 0,0014 | khoảng 1,4 |
 
-Câu phải viết lại tốn gần gấp đôi. `qwen3.8-27b` đắt hơn khoảng 2–6 lần. Embedding và reranking chạy cục bộ. Giá lưu ở `prices` trong `config/models.yaml`.
+Câu hỏi không phải tiếng Anh thêm một lần gọi `gpt-oss-20b`, khoảng 160 token, tính vào hạn mức chung với bước đối chiếu. Khi model này lỗi hoặc hết hạn mức, việc dịch chuyển sang `qwen3.8-27b`. Câu phải viết lại tốn gần gấp đôi. `qwen3.8-27b` đắt hơn khoảng 2–6 lần. Embedding và reranking chạy cục bộ. Giá lưu ở `prices` trong `config/models.yaml`.
 
 Tính từ log thật:
 

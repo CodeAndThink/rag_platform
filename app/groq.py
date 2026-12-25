@@ -52,6 +52,8 @@ class Models:
         now = time.monotonic()
         self.queue = [name for name in names if blocked.get(name, (0, ""))[0] <= now]
         self.failures = 0
+        # For a call with a short time limit, waiting for the same model would use up the limit.
+        self.tries = 1 if model.get("switch_at_once") else 2
         if not self.queue:
             until, code = min(blocked[name] for name in names)
             raise ModelUnavailable("No model is available", code,
@@ -74,7 +76,7 @@ class Models:
             self.block(self.options["missing_model_seconds"], failure.code)
         elif status == 429 and wait > self.options["max_wait_seconds"]:
             self.block(wait, failure.code)
-        elif self.failures < 2 or len(self.queue) == 1:
+        elif self.failures < self.tries or len(self.queue) == 1:
             return max(delay, wait)
         if len(self.queue) == 1:
             return None

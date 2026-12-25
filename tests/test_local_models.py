@@ -49,6 +49,13 @@ class LocalModelTests(unittest.TestCase):
         self.assertEqual(sorted(created), ["e", "r"])
         self.assertEqual(max(overlaps), 1)
 
+    def test_a_passage_found_by_two_questions_keeps_its_best_score(self):
+        scores = {("vi", "a"): 0.2, ("vi", "b"): 0.6, ("en", "a"): 0.9, ("en", "c"): 0.1}
+        models = LocalModels(CONFIG)
+        models.scores = lambda pairs: [scores[pair] for pair in pairs]
+        a, b, c = ({"id": name, "content": name} for name in "abc")
+        self.assertEqual(models.rerank_searches([("vi", [a, b]), ("en", [a, c])]), [a, b, c])
+
 
 if __name__ == "__main__":
     unittest.main()
