@@ -224,7 +224,7 @@ Các thành phần chưa cần đưa vào MVP nếu chưa có yêu cầu: Gemini
 - Giữ nguyên ngôn ngữ gốc khi chuyển sang Markdown. Ghi ngôn ngữ ở cấp tài liệu và chunk khi nhận diện được, kể cả đoạn trộn nhiều ngôn ngữ.
 - OCR dùng các ngôn ngữ phù hợp với tài liệu. Caption ảnh giữ liên kết đến ảnh gốc và vị trí nguồn.
 - Ưu tiên thử embedding đa ngôn ngữ chạy local với BGE-M3 và reranker BGE Reranker v2 M3. Chốt model sau khi đo chất lượng, bộ nhớ và độ trễ trên dữ liệu thực tế.
-- Dense search hỗ trợ tìm xuyên ngôn ngữ trong phạm vi model hỗ trợ. BM25 chủ yếu khớp từ khóa và mã chính xác. Cấu hình dịch câu hỏi để bổ sung nhánh BM25 khi cần, mặc định tắt.
+- Dense search hỗ trợ tìm xuyên ngôn ngữ trong phạm vi model hỗ trợ. BM25 chủ yếu khớp từ khóa và mã chính xác. Câu hỏi không phải tiếng Anh được dịch sang tiếng Anh để tìm thêm ở cả nhánh dense và BM25, mặc định bật và tắt được bằng cấu hình. Mỗi ngôn ngữ có số suất riêng khi vào reranking. Bản dịch chỉ dùng để tìm; dịch lỗi thì tìm bằng câu hỏi gốc.
 - RRF hợp nhất kết quả trước reranking. Trả lời theo ngôn ngữ câu hỏi, mặc định tiếng Việt khi chưa xác định được. Citation giữ nguyên đoạn trích và thông tin trang của nguồn gốc.
 - Không tự dịch toàn bộ tài liệu. Nếu nguồn không đủ căn cứ, trả trạng thái thiếu căn cứ như luồng hỏi đáp thông thường.
 
