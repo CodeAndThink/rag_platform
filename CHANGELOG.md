@@ -4,6 +4,8 @@ Ghi các thay đổi ảnh hưởng tới người dùng API hoặc người v�
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-25
+
 ### Added
 
 - Câu hỏi không phải tiếng Anh được tìm bằng cả câu gốc và bản dịch tiếng Anh, để ít bỏ sót tài liệu tiếng Anh hơn. Mỗi câu như vậy thêm một lần gọi Groq, khoảng 0,6 giây. Có model dịch dự phòng; cả hai model đều lỗi thì tìm như trước. Tắt bằng `translate_question` trong `config/retrieval.yaml`.
