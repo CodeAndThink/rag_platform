@@ -47,6 +47,74 @@ class IngestionTests(unittest.TestCase):
         self.assertEqual(chunks, ["abcde", "defgh", "ghijk"])
         self.assertTrue(all(len(chunk) <= 5 for chunk in chunks))
 
+    def test_split_prefers_the_end_of_a_paragraph(self):
+        text = "First one. Still first.\n\nSecond starts. It goes on for a while."
+        self.assertEqual(split_text(text, 45, 0)[0], "First one. Still first.\n\n")
+
+    def test_split_uses_the_end_of_a_sentence_in_a_long_paragraph(self):
+        text = "Bảo hành là 24 tháng. Phí giao hàng được tính riêng theo khu vực."
+        self.assertEqual(split_text(text, 40, 0)[0], "Bảo hành là 24 tháng. ")
+
+    def test_split_uses_the_end_of_a_line_without_punctuation(self):
+        text = "- alpha beta\n- gamma delta\n- epsilon zeta"
+        self.assertEqual(split_text(text, 30, 0), ["- alpha beta\n- gamma delta\n", "- epsilon zeta"])
+
+    def test_split_keeps_words_whole(self):
+        text = "alpha beta gamma delta epsilon"
+        self.assertEqual(split_text(text, 13, 0), ["alpha beta ", "gamma delta ", "epsilon"])
+
+    def test_split_keeps_table_rows_whole(self):
+        rows = [f"| Item {n}. Note | {n}00 |\n" for n in range(1, 7)]
+        text = "| Name | Price |\n|---|---|\n" + "".join(rows)
+        chunks = split_text(text, 80, 30)
+        self.assertGreater(len(chunks), 1)
+        for chunk in chunks:
+            for line in chunk.splitlines(keepends=True):
+                self.assertIn(line, text.splitlines(keepends=True))
+
+    def test_split_does_not_separate_a_table_header_from_its_first_row(self):
+        text = "Intro text here.\n| A | B |\n|---|---|\n| long cell | value |\n"
+        self.assertEqual(split_text(text, 40, 0)[0], "Intro text here.\n")
+
+    def test_split_does_not_leave_a_heading_at_the_end(self):
+        text = "Some opening words.\n\n## Terms\n\nThe terms are listed here."
+        self.assertEqual(split_text(text, 35, 0)[0], "Some opening words.\n\n")
+
+    def test_split_does_not_separate_a_list_number_from_its_text(self):
+        text = "Opening words here.\n1. First item is long"
+        self.assertEqual(split_text(text, 25, 0)[0], "Opening words here.\n")
+
+    def test_overlap_starts_at_a_sentence(self):
+        text = "One is here now. Two is here. Three is here. Four is here."
+        self.assertEqual(split_text(text, 45, 20)[1], "Three is here. Four is here.")
+
+    def test_overlap_starts_at_a_word_in_a_long_sentence(self):
+        text = "alpha beta gamma delta epsilon"
+        self.assertEqual(split_text(text, 18, 8), ["alpha beta gamma ", "gamma delta ", "delta epsilon"])
+
+    def test_split_without_overlap_loses_nothing(self):
+        text = "# Title\n\nOne. Two!\r\n\r\n| a | b |\n|---|---|\n| 1 | 2 |\n\n" + "x" * 50 + "\nend of it"
+        for size in range(1, 70):
+            chunks = split_text(text, size, 0)
+            self.assertEqual("".join("".join(chunks).split()), "".join(text.split()))
+            self.assertTrue(all(len(chunk) <= size for chunk in chunks))
+
+    def test_split_with_overlap_covers_the_source(self):
+        # Unique letters, so that each passage is found at its own place in the source.
+        letters = iter(chr(code) for code in range(0x4E00, 0x4F00))
+        layout = "x x. x x x.\n\n| x | x |\n|-|-|\n| x | x |\n" + "x" * 40 + " x."
+        text = "".join(next(letters) if char == "x" else char for char in layout)
+        for size in range(8, 60):
+            for overlap in range(size):
+                covered = 0
+                for chunk in split_text(text, size, overlap):
+                    start = text.find(chunk, max(0, covered - overlap))
+                    self.assertGreaterEqual(start, 0)
+                    self.assertEqual(text[covered:start].strip(), "")
+                    self.assertLessEqual(len(chunk), size)
+                    covered = max(covered, start + len(chunk))
+                self.assertEqual(text[covered:].strip(), "")
+
     def test_invalid_overlap(self):
         with self.assertRaises(ValueError):
             split_text("abc", 5, 5)
