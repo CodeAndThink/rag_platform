@@ -18,6 +18,12 @@ rrf_weights: [8.0, 1.0]
 rerank_top_k: 20
 # Số suất trong rerank_top_k dành cho đoạn khớp từ khóa tốt nhất, để câu hỏi có tên riêng không bị bỏ sót.
 rerank_lexical_slots: 2
+# Dịch câu hỏi không phải tiếng Anh sang tiếng Anh rồi tìm bằng cả hai câu. Chỉ dùng khi bật reranking.
+translate_question: true
+# Số đoạn mỗi ngôn ngữ được đưa vào reranking, thay cho rerank_top_k khi có bản dịch.
+translation_top_k: 10
+# Quá thời gian này thì tìm bằng câu hỏi gốc.
+translation_timeout_seconds: 3
 context_top_k: 5
 context_max_chars: 14000
 expand_page_context: true

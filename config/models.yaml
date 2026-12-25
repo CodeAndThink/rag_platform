@@ -23,6 +23,13 @@ models:
     temperature: 0.2
     max_output_tokens: 512
     prompt: config/prompts/query_classifier.md
+  # Không có model dự phòng: khi lỗi thì tìm bằng câu hỏi gốc.
+  query_translation:
+    id: openai/gpt-oss-20b
+    temperature: 0
+    max_output_tokens: 512
+    reasoning_effort: low
+    prompt: config/prompts/query_translation.md
   rag_answer:
     id: openai/gpt-oss-120b
     fallback_models: [qwen/qwen3.8-27b]
