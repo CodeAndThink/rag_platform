@@ -124,6 +124,20 @@ Khi tìm trong cả hai PDF, mức 10 và 20 cho kết quả như nhau: 47/48 c�
 
 48 câu này đã được dùng để chọn mức 20, nên không còn là bằng chứng độc lập cho cấu hình mới. Chưa đo câu trả lời cuối cùng.
 
+## Tìm thêm bằng bản dịch tiếng Anh
+
+Đo ngày 2026-12-25 với 24 câu hỏi tiếng Việt. Mỗi kho gồm một PDF mẫu và một PDF tiếng Việt khác chủ đề (11 đoạn), không dùng database. Bản dịch do `gpt-oss-20b` tạo. Bảng đếm số câu có đoạn đúng trong 5 đoạn đầu, là các đoạn luôn được gửi cho Groq:
+
+| Cách tìm | PDF tiếng Anh | PDF tiếng Việt |
+|---|---|---|
+| Chỉ câu gốc, 10 đoạn | 15 | 24 |
+| Suất riêng 7 + 7 | 21 | 20 |
+| **Suất riêng 10 + 10 (mặc định)** | **24** | **24** |
+
+Trộn chung hai kết quả tìm rồi lấy 10 đoạn, với bản dịch viết tay, làm PDF tiếng Việt giảm còn 20. Với 20 đoạn và chỉ câu gốc, đoạn đúng của PDF tiếng Anh vào được danh sách ứng viên ở 19 câu.
+
+Đoạn được cả hai câu tìm ra bị chấm hai lần, nên thời gian reranking tương đương mức 20 đoạn. 24 câu này đã được dùng để chọn cách làm. Chưa đo câu hỏi tiếng Anh trên tài liệu tiếng Việt, và chưa đo câu trả lời cuối cùng.
+
 ## Giới hạn
 
 - Chỉ có hai PDF 17 trang cùng nội dung, một tiếng Anh và một tiếng Việt. Kho tài liệu lớn và đa dạng hơn có thể cho kết quả khác.
