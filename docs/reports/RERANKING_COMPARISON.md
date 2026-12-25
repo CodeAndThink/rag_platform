@@ -134,6 +134,8 @@ Khi tìm trong cả hai PDF, mức 10 và 20 cho kết quả như nhau: 47/48 c�
 | Suất riêng 7 + 7 | 21 | 20 |
 | **Suất riêng 10 + 10 (mặc định)** | **24** | **24** |
 
+Bản dịch của model dự phòng `qwen3.8-27b` cũng đạt 24 và 24 với suất 10 + 10. Thời gian dịch trung vị là 0,4 giây, so với 0,6 giây của `gpt-oss-20b`.
+
 Trộn chung hai kết quả tìm rồi lấy 10 đoạn, với bản dịch viết tay, làm PDF tiếng Việt giảm còn 20. Với 20 đoạn và chỉ câu gốc, đoạn đúng của PDF tiếng Anh vào được danh sách ứng viên ở 19 câu.
 
 Đoạn được cả hai câu tìm ra bị chấm hai lần, nên thời gian reranking tương đương mức 20 đoạn. 24 câu này đã được dùng để chọn cách làm. Chưa đo câu hỏi tiếng Anh trên tài liệu tiếng Việt, và chưa đo câu trả lời cuối cùng.

@@ -23,9 +23,12 @@ models:
     temperature: 0.2
     max_output_tokens: 512
     prompt: config/prompts/query_classifier.md
-  # Không có model dự phòng: khi lỗi thì tìm bằng câu hỏi gốc.
+  # Khi mọi model đều lỗi thì tìm bằng câu hỏi gốc.
   query_translation:
     id: openai/gpt-oss-20b
+    fallback_models: [qwen/qwen3.8-27b]
+    # Lỗi là chuyển model ngay, không chờ, vì translation_timeout_seconds rất ngắn.
+    switch_at_once: true
     temperature: 0
     max_output_tokens: 512
     reasoning_effort: low

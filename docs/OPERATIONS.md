@@ -49,7 +49,7 @@ BM25 trong ứng dụng đọc toàn bộ đoạn văn ở mỗi câu hỏi: 0,0
 | Tài liệu | khoảng 0,0018 | khoảng 1,8 |
 | Dữ liệu dạng bảng | khoảng 0,0014 | khoảng 1,4 |
 
-Câu hỏi không phải tiếng Anh thêm một lần gọi `gpt-oss-20b`, khoảng 160 token, tính vào hạn mức chung với bước đối chiếu. Câu phải viết lại tốn gần gấp đôi. `qwen3.8-27b` đắt hơn khoảng 2–6 lần. Embedding và reranking chạy cục bộ. Giá lưu ở `prices` trong `config/models.yaml`.
+Câu hỏi không phải tiếng Anh thêm một lần gọi `gpt-oss-20b`, khoảng 160 token, tính vào hạn mức chung với bước đối chiếu. Khi model này lỗi hoặc hết hạn mức, việc dịch chuyển sang `qwen3.8-27b`. Câu phải viết lại tốn gần gấp đôi. `qwen3.8-27b` đắt hơn khoảng 2–6 lần. Embedding và reranking chạy cục bộ. Giá lưu ở `prices` trong `config/models.yaml`.
 
 Tính từ log thật:
 

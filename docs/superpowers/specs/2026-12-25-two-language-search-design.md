@@ -18,7 +18,8 @@ Trạng thái: đã duyệt ngày 2026-12-25.
 - Mỗi câu hỏi tìm riêng và lấy `translation_top_k` đoạn. Cùng bộ lọc, cùng quyền private.
 - Reranking chấm mỗi đoạn bằng câu hỏi đã tìm ra nó. Đoạn cả hai bên cùng tìm ra lấy điểm cao hơn.
 - Model trả lời và bước đối chiếu nhận câu hỏi gốc. Bản dịch chỉ dùng để tìm và không trả về cho người dùng.
-- Dịch lỗi, hết hạn mức, trả về rỗng hoặc quá `translation_timeout_seconds` thì tìm như cũ. Log ghi mã lỗi, không ghi nội dung.
+- Dịch bằng `gpt-oss-20b`; khi model này lỗi hoặc hết hạn mức thì chuyển ngay sang `qwen3.8-27b`.
+- Cả hai model đều lỗi hoặc hết hạn mức, trả về rỗng hoặc quá `translation_timeout_seconds` thì tìm như cũ. Log ghi mã lỗi, không ghi nội dung.
 - Bật mặc định bằng `translate_question`. Khi reranking tắt thì không dịch, vì chưa đo trường hợp này.
 
 **Ngoài phạm vi.** Dịch tài liệu, câu hỏi dữ liệu dạng bảng, câu tiếng Anh hỏi trên tài liệu tiếng Việt, chữ nằm trong hình.
