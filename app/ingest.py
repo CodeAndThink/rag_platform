@@ -1,20 +1,78 @@
 """Import documents from the command line."""
 import argparse
+import re
+from bisect import bisect_left, bisect_right
 from pathlib import Path
 
 from app.config import ROOT
 
+HEADING = re.compile(r"\s{0,3}#{1,6}\s")
+TABLE_RULE = re.compile(r"\s*\|[\s|:-]*$")
+SENTENCE_END = re.compile(r"[.!?…][\"'”’)\]*_]*\s+")
+LIST_NUMBER = re.compile(r"\s*\d+\.\s+")
+
+
+def boundaries(text: str) -> tuple[list[int], list[int], list[int]]:
+    """Positions where a passage may start or end: paragraphs, then sentences and table rows, then other lines."""
+    paragraphs, sentences, lines = [], [], []
+    blank, previous = False, ""
+    for match in re.finditer(r"[^\n]*\n|[^\n]+", text):
+        line, start = match.group(), match.start()
+        if not line.strip():
+            blank = True
+            continue
+        table, heading = line.lstrip().startswith("|"), bool(HEADING.match(line))
+        # A heading stays with the text below it, and a table header with its first row.
+        if previous and not HEADING.match(previous) and not TABLE_RULE.match(line) and not TABLE_RULE.match(previous):
+            if blank or heading:
+                paragraphs.append(start)
+            elif table or previous.lstrip().startswith("|"):
+                sentences.append(start)
+            else:
+                lines.append(start)
+        if not table and not heading:
+            sentences += [start + end.end() for end in SENTENCE_END.finditer(line)
+                          if not LIST_NUMBER.fullmatch(line[:end.end()])]
+        blank, previous = False, line
+    return paragraphs, sorted(set(sentences)), lines
+
 
 def split_text(text: str, size: int, overlap: int) -> list[str]:
+    """Split into verbatim passages of at most size characters, at the most natural boundary that fits."""
     if not 0 <= overlap < size:
         raise ValueError("Overlap phải nhỏ hơn chunk size")
-    chunks = []
-    for start in range(0, len(text), size - overlap):
-        part = text[start:start + size]
-        if part.strip():
-            chunks.append(part)
-        if start + size >= len(text):
+    paragraphs, sentences, lines = boundaries(text)
+    words = [match.end() for match in re.finditer(r"\s+", text)]
+    natural = sorted({*paragraphs, *sentences, *lines})
+
+    def last(positions: list[int], low: int, high: int) -> int | None:
+        index = bisect_right(positions, high) - 1
+        return positions[index] if index >= 0 and positions[index] >= low else None
+
+    def first(positions: list[int], low: int, high: int) -> int | None:
+        index = bisect_left(positions, low)
+        return positions[index] if index < len(positions) and positions[index] < high else None
+
+    chunks, start = [], 0
+    while start < len(text):
+        limit = start + size
+        if limit >= len(text):
+            end = len(text)
+        else:
+            low = start + overlap + 1  # The next passage must start after this one.
+            half = max(low, start + size // 2)  # A better boundary is not worth a very short passage.
+            end = (last(paragraphs, half, limit) or last(sentences, half, limit) or last(lines, half, limit)
+                   or last(natural, low, limit) or last(words, low, limit) or limit)
+        if text[start:end].strip():
+            chunks.append(text[start:end])
+        if end == len(text):
             break
+        start = end
+        if overlap:
+            back = end - overlap
+            row = text[text.rfind("\n", 0, end - 1) + 1:end].lstrip().startswith("|")
+            # Part of a table row means little without the rest, so a long row is not repeated.
+            start = first(natural, back, end) or (end if row else first(words, back, end + 1)) or back
     return chunks
 
 

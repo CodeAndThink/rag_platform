@@ -4,6 +4,12 @@ Ghi các thay đổi ảnh hưởng tới người dùng API hoặc người v�
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-25
+
+### Changed
+
+- Tài liệu được chia ở cuối đoạn văn, câu hoặc hàng của bảng thay vì đúng số ký tự, nên đoạn trích không còn bị cắt giữa từ. `chunk_chars` và `parent_chars` giờ là độ dài tối đa. Chỉ áp dụng cho tài liệu nạp từ bản này; tài liệu cũ giữ cách chia cũ cho đến khi xóa và nạp lại.
+
 ## [0.4.1] - 2026-12-25
 
 ### Fixed
