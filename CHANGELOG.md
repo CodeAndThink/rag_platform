@@ -4,6 +4,10 @@ Ghi các thay đổi ảnh hưởng tới người dùng API hoặc người v�
 
 ## [Unreleased]
 
+### Added
+
+- `GUEST_QUESTIONS=true` trong `.env` cho người chưa đăng nhập hỏi qua `/v1/query` và `/v1/query/stream`. Họ chỉ nhận câu trả lời từ tài liệu public, không có trích dẫn và không chọn được tài liệu. Mặc định tắt.
+
 ## [0.5.0] - 2026-12-25
 
 ### Changed
