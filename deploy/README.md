@@ -112,7 +112,7 @@ Kết quả đúng là `200` và `{"status":"ready"}`. Sau đó đặt `VITE_API
 ## 7. Điều chỉnh
 
 - **Giới hạn mỗi địa chỉ IP:** 10 lượt đăng nhập và 30 câu hỏi mỗi phút, chung là 10 yêu cầu mỗi giây. Cả văn phòng dùng chung một IP thì tính chung; khi đông người cần tăng `rate` trong `nginx.conf`.
-- **Giới hạn tổng của khách:** khi bật `GUEST_QUESTIONS`, mọi người chưa đăng nhập dùng chung 5 câu hỏi mỗi phút, cho phép dồn thêm 5 câu một lúc. Đổi ở zone `rag_guests` trong `nginx.conf`. Người đã đăng nhập không bị tính vào đây. Một khách hỏi liên tục có thể dùng hết phần của các khách khác. nginx không giới hạn được theo ngày: mức này vẫn cho tới khoảng 7.200 câu mỗi ngày, nên phải so với hạn mức Groq trước khi mở.
+- **Giới hạn tổng của khách:** khi bật `GUEST_QUESTIONS`, mọi người chưa đăng nhập dùng chung 5 câu hỏi mỗi phút, cho phép dồn thêm 5 câu một lúc. Đổi ở zone `rag_guests` trong `nginx.conf`. Người đã đăng nhập không bị tính vào đây. Một khách hỏi liên tục có thể dùng hết phần của các khách khác. Tổng mỗi ngày do backend giới hạn bằng `GUEST_DAILY_LIMIT` trong `.env`, mặc định 50; đổi xong phải khởi động lại API.
 - **Không có GPU:** nếu trả lời quá chậm, đặt `RERANK_ENABLED=false` trong `.env` rồi chạy `sudo systemctl restart rag-platform`. Nhanh hơn nhưng tìm đúng trang ít hơn một chút; số đo ở [OPERATIONS.md](../docs/OPERATIONS.md).
 
 ## 8. Cập nhật
