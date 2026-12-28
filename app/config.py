@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     preload_models: bool = False
     # Web addresses allowed to call the API from a browser, separated by commas. Empty allows none.
     cors_origins: str = ""
+    # Lets people without an account ask about public documents. They get answers without sources.
+    guest_questions: bool = False
     # Overrides rerank_enabled in config/retrieval.yaml for this machine. Empty keeps the value of the file.
     rerank_enabled: bool | None = None
     database_url: str = "postgresql://rag:rag@localhost:5432/rag"

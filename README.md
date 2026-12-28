@@ -47,7 +47,7 @@ Các lệnh khác gồm `set-password`, `disable`, `enable` và `unlock`, đều
 
 Admin cũng quản lý tài khoản qua API `/v1/users`: liệt kê, tạo, đổi role, bật hoặc tắt, mở khóa và đặt lại mật khẩu. Hệ thống luôn giữ ít nhất một Admin đang hoạt động. Người dùng tự đổi mật khẩu qua `POST /v1/auth/change-password`.
 
-Đăng nhập bằng `POST /v1/auth/login` với `{"username":"...","password":"..."}`, rồi gửi `Authorization: Bearer <access_token>` ở mọi API `/v1`. 
+Đăng nhập bằng `POST /v1/auth/login` với `{"username":"...","password":"..."}`, rồi gửi `Authorization: Bearer <access_token>` ở mọi API `/v1`. Muốn người chưa đăng nhập hỏi được trên tài liệu public, đặt `GUEST_QUESTIONS=true` trong `.env`; họ nhận câu trả lời không kèm nguồn.
 
 Sai mật khẩu 5 lần liên tiếp vẫn được thử tiếp, lần sai thứ 6 sẽ khóa đăng nhập. Đăng nhập đúng đưa số lần sai về 0. User bị khóa đến khi Admin mở qua API hoặc bằng lệnh `unlock`. Admin tự mở sau 15 phút, hoặc mở ngay bằng `unlock` trên máy chủ. Chỉnh hai giá trị này tại `config/auth.yaml`. Phiên đang đăng nhập không bị ngắt khi tài khoản bị khóa kiểu này. API trả cùng lỗi 401 cho sai mật khẩu, tài khoản không tồn tại và tài khoản bị khóa.
 

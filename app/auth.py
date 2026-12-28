@@ -43,6 +43,10 @@ class Principal:
     def is_admin(self) -> bool:
         return self.role == "Admin"
 
+    @property
+    def is_guest(self) -> bool:
+        return self.role == "Guest"
+
 
 CLI = Principal(None, "cli", "Admin")
 
@@ -223,6 +227,14 @@ def current_user(request: Request,
     if not user or not user["active"] or user["token_version"] != claims["ver"]:
         raise ApiError("UNAUTHENTICATED")
     return Principal(user["id"], user["username"], user["role"], trace_id)
+
+
+def current_asker(request: Request,
+                  credentials: HTTPAuthorizationCredentials | None = Depends(bearer)) -> Principal:
+    """The signed-in user, or a guest when guests may ask. A refused token never turns into a guest."""
+    if "Authorization" not in request.headers and Settings().guest_questions:
+        return Principal(None, "guest", "Guest", request.state.trace_id)
+    return current_user(request, credentials)
 
 
 def record_denied(user: Principal, action: str, document_id: str | None = None) -> None:

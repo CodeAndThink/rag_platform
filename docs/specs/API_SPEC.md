@@ -36,8 +36,8 @@
 |---|---|---|---|
 | GET | `/health/live` | Public/infra | Liveness |
 | GET | `/health/ready` | Public/infra | Readiness DB/config |
-| POST | `/v1/query` | User, Admin | Hỏi đáp RAG; hybrid dense + BM25, rerank và kiểm tra căn cứ |
-| POST | `/v1/query/stream` | User, Admin | Hỏi đáp SSE |
+| POST | `/v1/query` | User, Admin, khách khi bật `GUEST_QUESTIONS` | Hỏi đáp RAG; hybrid dense + BM25, rerank và kiểm tra căn cứ |
+| POST | `/v1/query/stream` | User, Admin, khách khi bật `GUEST_QUESTIONS` | Hỏi đáp SSE |
 | GET | `/v1/datasets` | User, Admin | Liệt kê bộ dữ liệu được hỏi theo role |
 | POST | `/v1/structured-query` | User, Admin* | Hỏi dữ liệu cấu trúc qua Text-to-SQL có kiểm soát |
 | POST | `/v1/documents` | Admin | Upload và ingest tài liệu |
@@ -271,7 +271,7 @@ Groq rate limits gắn theo organization và có thể được tùy chỉnh the
 Các bảng giới hạn thay đổi theo tổ chức, project, model và gói dịch vụ; API không cam kết một RPM/TPM cố định. Trước deploy cần đối chiếu giá trị đang hiển thị trong Groq Console của project dùng thực tế.
 # Trạng thái triển khai API hiện tại
 
-Các hợp đồng trong tài liệu mô tả thiết kế mục tiêu. Bản chạy hiện có `GET /health/live`, `GET /health/ready`, `POST /v1/query`, `POST /v1/query/stream` `POST /v1/auth/login` và nhóm `/v1/documents`. Mọi API `/v1` trừ đăng nhập cần Bearer token. User gọi thao tác quản trị nhận 403, đọc tài liệu private nhận 404.
+Các hợp đồng trong tài liệu mô tả thiết kế mục tiêu. Bản chạy hiện có `GET /health/live`, `GET /health/ready`, `POST /v1/query`, `POST /v1/query/stream` `POST /v1/auth/login` và nhóm `/v1/documents`. Mọi API `/v1` trừ đăng nhập cần Bearer token; hai API `/v1/query` có ngoại lệ ở mục Hỏi khi chưa đăng nhập. User gọi thao tác quản trị nhận 403, đọc tài liệu private nhận 404.
 
 | Phương thức | Đường dẫn | Kết quả hiện tại |
 |---|---|---|
@@ -298,6 +298,17 @@ Các hợp đồng trong tài liệu mô tả thiết kế mục tiêu. Bản ch
 | POST | `/v1/documents/{id}/delete-confirmations` | Admin đã tạo yêu cầu. Xác nhận bằng `confirmation_id` và xóa tài liệu |
 
 Trạng thái gồm `queued`, `processing`, `ready`, `failed`. Định dạng hỗ trợ là PDF, DOCX, MD và TXT. `engine` nhận `rapid` hoặc `easy`. Form `metadata` nhận JSON object tùy chọn. Xem [IMPLEMENTATION_STATUS.md](../planning/IMPLEMENTATION_STATUS.md) để biết các phần còn mở.
+
+## Hỏi khi chưa đăng nhập
+
+Tắt theo mặc định. Khi đặt `GUEST_QUESTIONS=true`, `/v1/query` và `/v1/query/stream` nhận yêu cầu không có header `Authorization`:
+
+- Chỉ tìm trong tài liệu public.
+- `citations` luôn là mảng rỗng, kể cả khi `status` là `answered`.
+- Gửi `filters` thì nhận 401, vì khách không được chọn hay dò tài liệu.
+- Token sai hoặc hết hạn vẫn nhận 401, không được coi là khách.
+
+Các API khác vẫn cần đăng nhập. Bỏ trích dẫn không che được nội dung: câu trả lời vẫn lấy từ tài liệu public.
 
 ## Gọi từ trình duyệt
 

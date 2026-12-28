@@ -20,7 +20,8 @@ TRACE = "11111111-1111-4111-8111-111111111111"
 class ErrorFormatTests(unittest.TestCase):
     def setUp(self):
         self.client = TestClient(app, raise_server_exceptions=False, headers={"X-Request-ID": TRACE})
-        app.dependency_overrides[auth.current_user] = lambda: auth.Principal("a1", "admin", "Admin", TRACE)
+        for dependency in (auth.current_user, auth.current_asker):
+            app.dependency_overrides[dependency] = lambda: auth.Principal("a1", "admin", "Admin", TRACE)
         self.addCleanup(app.dependency_overrides.clear)
 
     def check(self, response, status, code):

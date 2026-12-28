@@ -25,7 +25,7 @@ CALL_SECONDS = {"rag_answer": 1.3, "evidence_judge": 1.0, "query_translation": 0
 
 def serve(port: int):
     import uvicorn
-    from app.auth import Principal, current_user
+    from app.auth import Principal, current_asker
     from app.main import app, pipeline
 
     asked = questions()
@@ -43,7 +43,7 @@ def serve(port: int):
 
     pipeline.llm.complete = complete
     pipeline.config["rerank_enabled"] = "--no-rerank" not in sys.argv
-    app.dependency_overrides[current_user] = lambda: Principal("load", "load", "User")
+    app.dependency_overrides[current_asker] = lambda: Principal("load", "load", "User")
     uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")
 
 

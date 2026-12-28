@@ -10,6 +10,7 @@ Cài đặt lần đầu xem [README.md](../README.md). Mã lỗi API xem [API_S
 - [ ] Tạo ít nhất hai Admin, phòng khi một tài khoản bị khóa.
 - [ ] Đặt reverse proxy có HTTPS và giới hạn tần suất theo IP. Tắt buffering cho `/v1/query/stream`.
 - [ ] Đặt `CORS_ORIGINS` là địa chỉ chính xác của web, nếu dùng web.
+- [ ] Chỉ đặt `GUEST_QUESTIONS=true` khi mọi tài liệu public đều được phép cho người ngoài biết. Khách dùng chung hạn mức Groq với người đã đăng nhập, và chỉ bị giới hạn chung 5 câu mỗi phút bởi `deploy/nginx.conf`. Chưa có giới hạn theo ngày, nên khách vẫn có thể dùng hết hạn mức ngày của Groq.
 - [ ] Nâng gói Groq. Gói hiện tại chỉ đủ khoảng 100 câu hỏi tài liệu mỗi ngày với hai model chính.
 - [ ] Đồng ý với chủ dữ liệu về việc gửi nội dung tài liệu và kết quả truy vấn tới Groq.
 
