@@ -4,6 +4,10 @@ Ghi các thay đổi ảnh hưởng tới người dùng API hoặc người v�
 
 ## [Unreleased]
 
+### Changed
+
+- Khi `gpt-oss-20b` hết hạn mức, câu hỏi được dịch bằng `gpt-oss-safeguard-20b` trước rồi mới tới `qwen3.8-27b`, để dành lượt của `qwen3.8-27b` cho câu trả lời.
+
 ## [0.6.0] - 2026-12-28
 
 ### Added
