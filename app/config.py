@@ -3,7 +3,7 @@ import os
 import tomllib
 
 import yaml
-from pydantic import field_validator
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,6 +24,8 @@ class Settings(BaseSettings):
     cors_origins: str = ""
     # Lets people without an account ask about public documents. They get answers without sources.
     guest_questions: bool = False
+    # Questions a day for all guests together. The day follows Vietnam time.
+    guest_daily_limit: int = Field(default=50, ge=0)
     # Overrides rerank_enabled in config/retrieval.yaml for this machine. Empty keeps the value of the file.
     rerank_enabled: bool | None = None
     database_url: str = "postgresql://rag:rag@localhost:5432/rag"

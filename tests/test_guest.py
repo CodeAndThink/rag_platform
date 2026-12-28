@@ -1,7 +1,9 @@
 import unittest
 from unittest.mock import AsyncMock, patch
 
+import psycopg
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 
 from app import auth
 from app.config import Settings
@@ -28,6 +30,9 @@ class GuestTests(unittest.TestCase):
         mocked = patch.object(pipeline, "query", new_callable=AsyncMock, return_value=RESULT)
         self.query = mocked.start()
         self.addCleanup(mocked.stop)
+        counter = patch("app.main.take_guest_question", return_value=True)
+        self.take = counter.start()
+        self.addCleanup(counter.stop)
 
     def ask(self, path, enabled=True, headers=None, **body):
         with patch.dict("os.environ", {"GUEST_QUESTIONS": str(enabled).lower()}):
@@ -74,6 +79,47 @@ class GuestTests(unittest.TestCase):
             response = self.ask(path, headers={"Authorization": f"Bearer {token}"}, filters={"document_ids": ["doc-1"]})
             self.assertEqual(response.status_code, 200)
             self.assertIn("handbook.pdf", response.text)
+
+    def test_daily_limit_stops_guests_before_any_model_is_called(self):
+        self.take.return_value = False
+        for path in PATHS:
+            response = self.ask(path)
+            self.assertEqual(response.status_code, 429)
+            self.assertEqual(response.json()["error"]["code"], "GUEST_LIMIT_REACHED")
+        self.query.assert_not_awaited()
+
+    def test_every_answered_question_counts_once_against_the_setting(self):
+        for path in PATHS:
+            self.take.reset_mock()
+            with patch.dict("os.environ", {"GUEST_DAILY_LIMIT": "7"}):
+                self.ask(path)
+            self.take.assert_called_once()
+            self.assertEqual(self.take.call_args.args[1], 7)
+
+    def test_refused_questions_do_not_count(self):
+        for path in PATHS:
+            self.ask(path, filters={"document_ids": ["doc-1"]})
+            with patch("app.main.Pipeline.token_count", return_value=513):
+                self.assertEqual(self.ask(path).status_code, 413)
+        self.take.assert_not_called()
+
+    def test_signed_in_users_are_not_counted(self):
+        self.take.return_value = False
+        token, _ = auth.issue_token(USER)
+        for path in PATHS:
+            self.assertEqual(self.ask(path, headers={"Authorization": f"Bearer {token}"}).status_code, 200)
+        self.take.assert_not_called()
+
+    def test_guests_wait_when_they_cannot_be_counted(self):
+        self.take.side_effect = psycopg.OperationalError("down")
+        for path in PATHS:
+            self.assertEqual(self.ask(path).status_code, 503)
+        self.query.assert_not_awaited()
+
+    def test_limit_setting(self):
+        self.assertEqual(Settings.model_fields["guest_daily_limit"].default, 50)
+        with patch.dict("os.environ", {"GUEST_DAILY_LIMIT": "-1"}), self.assertRaises(ValidationError):
+            Settings()
 
     def test_everything_else_still_needs_an_account(self):
         with patch.dict("os.environ", {"GUEST_QUESTIONS": "true"}):

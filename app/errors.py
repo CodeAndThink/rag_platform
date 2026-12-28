@@ -34,6 +34,7 @@ ERRORS = {
     "UNSUPPORTED_MEDIA_TYPE": (415, "Chỉ hỗ trợ PDF, DOCX, MD và TXT."),
     "VALIDATION_ERROR": (422, "Dữ liệu gửi lên không hợp lệ."),
     "RATE_LIMITED": (429, "Yêu cầu đang vượt giới hạn, vui lòng thử lại sau."),
+    "GUEST_LIMIT_REACHED": (429, "Hôm nay đã hết lượt hỏi cho khách. Vui lòng đăng nhập để hỏi tiếp."),
     "INTERNAL_ERROR": (500, "Hệ thống gặp lỗi, vui lòng thử lại sau."),
     "UPSTREAM_BAD_RESPONSE": (502, "Mô hình trả về kết quả không hợp lệ, vui lòng thử lại."),
     "UPSTREAM_ERROR": (502, "Dịch vụ mô hình gặp lỗi, vui lòng thử lại sau."),
