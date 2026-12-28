@@ -32,7 +32,8 @@ class WebSupportTests(unittest.TestCase):
         app.middleware_stack = None
 
     def act_as(self, principal):
-        app.dependency_overrides[auth.current_user] = lambda: principal
+        for dependency in (auth.current_user, auth.current_asker):
+            app.dependency_overrides[dependency] = lambda: principal
 
     def preflight(self, origin):
         return self.client.options("/v1/query/stream", headers={
