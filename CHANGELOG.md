@@ -7,6 +7,7 @@ Ghi các thay đổi ảnh hưởng tới người dùng API hoặc người v�
 ### Added
 
 - `GUEST_QUESTIONS=true` trong `.env` cho người chưa đăng nhập hỏi qua `/v1/query` và `/v1/query/stream`. Họ chỉ nhận câu trả lời từ tài liệu public, không có trích dẫn và không chọn được tài liệu. Mặc định tắt.
+- `deploy/nginx.conf` giới hạn tổng số câu hỏi của khách ở 5 câu mỗi phút. Máy chủ đang chạy cần thêm `map ... $guest` và hai dòng `rag_guests` vào cấu hình hiện có rồi nạp lại nginx; không chép đè, vì sẽ mất phần HTTPS do certbot thêm.
 
 ## [0.5.0] - 2026-12-25
 
