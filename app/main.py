@@ -11,9 +11,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 
 from app import logs
-from app.auth import Principal, current_user, jwt_secret, router as auth_router
+from app.auth import Principal, current_asker, jwt_secret, router as auth_router
 from app.config import VERSION, Settings, load_config
 from app.errors import ApiError, ErrorResponse, handle, install, to_api_error
+from app.guests import take_guest_question
 from app.pipeline import Pipeline
 from app.schemas import QueryRequest, QueryResponse
 from app.document_api import router as document_router
@@ -96,25 +97,43 @@ def ready():
     return {"status": "ready"}
 
 
-async def execute(request: QueryRequest, trace_id: str | None = None,
-                  include_private: bool = False) -> QueryResponse:
-    trace_id = trace_id or str(uuid4())
+def check_scope(request: QueryRequest, user: Principal) -> None:
+    """Guests cannot list documents, so they cannot pick or probe them either."""
+    if user.is_guest and request.filters is not None:
+        raise ApiError("UNAUTHENTICATED")
+
+
+async def count_guest(user: Principal) -> None:
+    """Call after every other check, so that only questions that reach the models count."""
+    if user.is_guest and not await asyncio.to_thread(take_guest_question, pipeline.repo, Settings().guest_daily_limit):
+        raise ApiError("GUEST_LIMIT_REACHED")
+
+
+def readable_by(user: Principal, result: QueryResponse) -> QueryResponse:
+    return result.model_copy(update={"citations": []}) if user.is_guest else result
+
+
+async def execute(request: QueryRequest, trace_id: str, user: Principal) -> QueryResponse:
     if Pipeline.token_count(request.question) > 512:
         raise ApiError("QUESTION_TOO_LONG")
+    await count_guest(user)
     filters = request.filters.model_dump(exclude_none=True) if request.filters else None
-    return await pipeline.query(request.question, trace_id, filters, include_private=include_private)
+    return await pipeline.query(request.question, trace_id, filters, include_private=user.is_admin)
 
 
 @app.post("/v1/query", response_model=QueryResponse)
-async def query(request: QueryRequest, http_request: Request, user: Principal = Depends(current_user)):
-    return await execute(request, http_request.state.trace_id, user.is_admin)
+async def query(request: QueryRequest, http_request: Request, user: Principal = Depends(current_asker)):
+    check_scope(request, user)
+    return readable_by(user, await execute(request, http_request.state.trace_id, user))
 
 
 @app.post("/v1/query/stream")
-async def stream(request: QueryRequest, http_request: Request, user: Principal = Depends(current_user)):
+async def stream(request: QueryRequest, http_request: Request, user: Principal = Depends(current_asker)):
+    check_scope(request, user)
     trace_id = http_request.state.trace_id
     if Pipeline.token_count(request.question) > 512:
         raise ApiError("QUESTION_TOO_LONG")
+    await count_guest(user)
 
     async def events():
         def event(name: str, data: dict) -> str:
@@ -130,7 +149,7 @@ async def stream(request: QueryRequest, http_request: Request, user: Principal =
                 filters = request.filters.model_dump(exclude_none=True) if request.filters else None
                 result = await pipeline.query(request.question, trace_id, filters, on_delta=delta,
                                               include_private=user.is_admin)
-                await queue.put(("result", result))
+                await queue.put(("result", readable_by(user, result)))
             except Exception as exc:
                 error = to_api_error(exc)
                 logging.getLogger(__name__).error("Stream failed code=%s cause=%s trace_id=%s",

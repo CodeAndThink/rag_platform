@@ -92,6 +92,7 @@ class AuthTests(unittest.TestCase):
         self.assertEqual(response.status_code, 403)
         denied.assert_called_once()
 
+    @patch.dict("os.environ", {"GUEST_QUESTIONS": "false"})
     def test_every_v1_route_requires_token(self):
         checked = 0
         for path, operations in app.openapi()["paths"].items():

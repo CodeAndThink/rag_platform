@@ -4,6 +4,14 @@ Ghi các thay đổi ảnh hưởng tới người dùng API hoặc người v�
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-28
+
+### Added
+
+- `GUEST_QUESTIONS=true` trong `.env` cho người chưa đăng nhập hỏi qua `/v1/query` và `/v1/query/stream`. Họ chỉ nhận câu trả lời từ tài liệu public, không có trích dẫn và không chọn được tài liệu. Mặc định tắt.
+- `deploy/nginx.conf` giới hạn tổng số câu hỏi của khách ở 5 câu mỗi phút. Máy chủ đang chạy cần thêm `map ... $guest` và hai dòng `rag_guests` vào cấu hình hiện có rồi nạp lại nginx; không chép đè, vì sẽ mất phần HTTPS do certbot thêm.
+- `GUEST_DAILY_LIMIT` trong `.env` giới hạn tổng số câu hỏi mỗi ngày của khách, mặc định 50, tính theo giờ Việt Nam. Hết lượt thì API trả mã lỗi mới `GUEST_LIMIT_REACHED`. Cần chạy `python -m app.migrate` khi cập nhật.
+
 ## [0.5.0] - 2026-12-25
 
 ### Changed

@@ -23,7 +23,8 @@ class QueryApiTests(unittest.TestCase):
         )
 
     def act_as(self, role):
-        app.dependency_overrides[auth.current_user] = lambda: auth.Principal("id", "name", role, "trace")
+        for dependency in (auth.current_user, auth.current_asker):
+            app.dependency_overrides[dependency] = lambda: auth.Principal("id", "name", role, "trace")
 
     def test_role_controls_private_retrieval(self):
         for role, expected in (("User", False), ("Admin", True)):

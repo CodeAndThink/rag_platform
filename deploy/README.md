@@ -112,6 +112,7 @@ Kết quả đúng là `200` và `{"status":"ready"}`. Sau đó đặt `VITE_API
 ## 7. Điều chỉnh
 
 - **Giới hạn mỗi địa chỉ IP:** 10 lượt đăng nhập và 30 câu hỏi mỗi phút, chung là 10 yêu cầu mỗi giây. Cả văn phòng dùng chung một IP thì tính chung; khi đông người cần tăng `rate` trong `nginx.conf`.
+- **Giới hạn tổng của khách:** khi bật `GUEST_QUESTIONS`, mọi người chưa đăng nhập dùng chung 5 câu hỏi mỗi phút, cho phép dồn thêm 5 câu một lúc. Đổi ở zone `rag_guests` trong `nginx.conf`. Người đã đăng nhập không bị tính vào đây. Một khách hỏi liên tục có thể dùng hết phần của các khách khác. Tổng mỗi ngày do backend giới hạn bằng `GUEST_DAILY_LIMIT` trong `.env`, mặc định 50; đổi xong phải khởi động lại API.
 - **Không có GPU:** nếu trả lời quá chậm, đặt `RERANK_ENABLED=false` trong `.env` rồi chạy `sudo systemctl restart rag-platform`. Nhanh hơn nhưng tìm đúng trang ít hơn một chút; số đo ở [OPERATIONS.md](../docs/OPERATIONS.md).
 
 ## 8. Cập nhật
@@ -126,7 +127,7 @@ sudo -u rag git pull && sudo -u rag .venv/bin/pip install -e '.[retrieval,ocr-ea
 
 | Phần | Ngày 2026-12-23 |
 |---|---|
-| `nginx.conf` | Đạt với nginx 1.24 và API giả: CORS cho cả lỗi do nginx tạo, stream đến từng phần, tệp 51 MiB qua được, 60 MiB bị chặn, giới hạn đăng nhập |
+| `nginx.conf` | Đạt với nginx 1.24 và API giả: CORS cho cả lỗi do nginx tạo, stream đến từng phần, tệp 51 MiB qua được, 60 MiB bị chặn, giới hạn đăng nhập. Ngày 2026-12-28: giới hạn tổng của khách, không ảnh hưởng người đã đăng nhập |
 | `warm_models.py` | Đạt trên máy Mac với model đã có sẵn, không dùng mạng |
 | `compose.server.yml` | Cú pháp đúng, dừng khi thiếu mật khẩu |
 | `rag-platform.service`, certbot, tường lửa, tải model từ đầu | Chưa thử, cần máy chủ thật |
