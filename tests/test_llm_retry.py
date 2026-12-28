@@ -1,9 +1,11 @@
+import json
 import time
 import unittest
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import httpx
 
+from app.config import load_config
 from app.groq import GroqClient, ModelUnavailable
 
 
@@ -136,6 +138,44 @@ class LlmRetryTests(unittest.IsolatedAsyncioTestCase):
         result, calls, waits = await self.call_with([response(429, headers={"Retry-After": "60"})])
         self.assertIsNone(result)
         self.assertEqual((calls, waits), (1, 0))
+
+
+class AnswerFallbackTests(unittest.IsolatedAsyncioTestCase):
+    """The shipped models.yaml: answers continue with the second model when the first is out of quota."""
+
+    MAIN, FALLBACK = "openai/gpt-oss-120b", "qwen/qwen3.8-27b"
+
+    def setUp(self):
+        self.client = GroqClient("example", load_config("models.yaml"))
+        self.requests = []
+        original = httpx.AsyncClient
+        clients = patch("app.groq.httpx.AsyncClient",
+                        lambda **kwargs: original(transport=httpx.MockTransport(self.reply), **kwargs))
+        clients.start()
+        self.addCleanup(clients.stop)
+
+    def reply(self, request):
+        body = json.loads(request.content)
+        self.requests.append((body["model"], body.get("reasoning_effort")))
+        if body["model"] == self.MAIN:
+            return httpx.Response(429, headers={"Retry-After": "864"})
+        if body.get("stream"):
+            return httpx.Response(200, text='data: {"choices":[{"delta":{"content":"ok"}}]}\n\ndata: [DONE]\n\n')
+        return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}]})
+
+    async def ask(self, stream):
+        if stream:
+            return "".join([part async for part in self.client.stream_complete("rag_answer", [])])
+        return await self.client.complete("rag_answer", [])
+
+    async def test_answer_moves_to_the_fallback_and_skips_the_empty_model(self):
+        for stream in (False, True):
+            with self.subTest(stream=stream):
+                self.client.blocked.clear()
+                self.requests.clear()
+                self.assertEqual([await self.ask(stream), await self.ask(stream)], ["ok", "ok"])
+                # Reasoning is off for the fallback: it would use up the few output tokens of the free plan.
+                self.assertEqual(self.requests, [(self.MAIN, "low"), (self.FALLBACK, "none"), (self.FALLBACK, "none")])
 
 
 if __name__ == "__main__":

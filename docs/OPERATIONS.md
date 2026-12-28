@@ -50,7 +50,7 @@ BM25 trong ứng dụng đọc toàn bộ đoạn văn ở mỗi câu hỏi: 0,0
 | Tài liệu | khoảng 0,0018 | khoảng 1,8 |
 | Dữ liệu dạng bảng | khoảng 0,0014 | khoảng 1,4 |
 
-Câu hỏi không phải tiếng Anh thêm một lần gọi `gpt-oss-20b`, khoảng 160 token, tính vào hạn mức chung với bước đối chiếu. Khi model này lỗi hoặc hết hạn mức, việc dịch chuyển sang `qwen3.8-27b`. Câu phải viết lại tốn gần gấp đôi. `qwen3.8-27b` đắt hơn khoảng 2–6 lần. Embedding và reranking chạy cục bộ. Giá lưu ở `prices` trong `config/models.yaml`.
+Câu hỏi không phải tiếng Anh thêm một lần gọi `gpt-oss-20b`, khoảng 160 token, tính vào hạn mức chung với bước đối chiếu. Khi model này lỗi hoặc hết hạn mức, việc dịch chuyển sang `gpt-oss-safeguard-20b` (cùng giá), rồi tới `qwen3.8-27b`. Câu phải viết lại tốn gần gấp đôi. `qwen3.8-27b` đắt hơn khoảng 2–6 lần. Embedding và reranking chạy cục bộ. Giá lưu ở `prices` trong `config/models.yaml`.
 
 Tính từ log thật:
 
@@ -58,13 +58,23 @@ Tính từ log thật:
 .venv/bin/python -m app.usage duong-dan-toi-log
 ```
 
+## Khi Groq hết hạn mức
+
+Câu trả lời do `openai/gpt-oss-120b` viết. Khi model này hết hạn mức, `qwen/qwen3.8-27b` viết thay, theo `fallback_models` của `rag_answer` trong `config/models.yaml`. Bước đối chiếu, dịch câu hỏi và hỏi dữ liệu dạng bảng cũng dự phòng bằng model này.
+
+- Groq yêu cầu chờ quá 20 giây: chuyển ngay, và bỏ qua model chính tới khi có lượt lại.
+- Chờ ngắn hơn: thử lại model chính một lần, vẫn lỗi thì chuyển. Riêng bước dịch chuyển ngay.
+- Cả hai model đều hết: API trả `RATE_LIMITED`, thường kèm `retry_after_seconds`.
+
+`qwen3.8-27b` dùng chung cho mọi bước. Gói Groq đo ở giai đoạn 8 chỉ cho mỗi model 8.000 token mỗi phút, riêng model này 1.000 token đầu ra mỗi phút, trong khi một câu hỏi cần khoảng 3.000 token đầu vào chỉ để viết câu trả lời. Vì vậy dự phòng giúp qua lúc cao điểm ngắn, không thay được việc nâng gói. Kết quả đo của model này ở [báo cáo giai đoạn 8](reports/PHASE8_REPORT.md).
+
 ## Theo dõi
 
 Log ghi ra stderr, mỗi dòng có `trace_id` trùng với header `X-Request-ID` và trường `trace_id` trong lỗi. Log không ghi câu hỏi, câu trả lời hay SQL. Mức log chỉnh bằng `LOG_LEVEL`.
 
 | Dấu hiệu trong log | Ý nghĩa | Xử lý |
 |---|---|---|
-| `leaves model=... code=RATE_LIMITED` | Model chính hết lượt, đã sang dự phòng | Kiểm tra hạn mức, cân nhắc nâng gói |
+| `leaves model=... code=RATE_LIMITED` | Model chính hết lượt, đã sang dự phòng | Kiểm tra hạn mức, cân nhắc nâng gói. Xem [Khi Groq hết hạn mức](#khi-groq-hết-hạn-mức) |
 | `leaves model=... code=MODEL_CONFIGURATION_ERROR` | Model đã bị gỡ | Đổi model trong `config/models.yaml` rồi chạy lại bộ đo |
 | `verification attempt=1 unsupported=` lớn hơn 0 | Câu trả lời bị giữ lại vì thiếu căn cứ | Xem lại tài liệu hoặc prompt nếu xảy ra nhiều |
 | `Dataset ... is not set up` | Thiếu view hoặc quyền | Tạo view và `GRANT SELECT` cho `rag_structured_reader` |

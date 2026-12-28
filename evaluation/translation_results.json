@@ -1,0 +1,49 @@
+{
+ "median_translation_seconds": {
+  "gpt-oss-safeguard-20b": 0.37
+ },
+ "corpora": {
+  "RAG_module.pdf": {
+   "passages": 65,
+   "other_passages": 11,
+   "original": {
+    "top5": 21,
+    "first": 14,
+    "missed": {
+     "hybrid_routing": 8,
+     "distillation": null,
+     "ra_dit": 17
+    }
+   },
+   "handwritten": {
+    "top5": 24,
+    "first": 22,
+    "missed": {}
+   },
+   "gpt-oss-safeguard-20b": {
+    "top5": 24,
+    "first": 22,
+    "missed": {}
+   }
+  },
+  "RAG_module_vi.pdf": {
+   "passages": 59,
+   "other_passages": 11,
+   "original": {
+    "top5": 24,
+    "first": 22,
+    "missed": {}
+   },
+   "handwritten": {
+    "top5": 24,
+    "first": 22,
+    "missed": {}
+   },
+   "gpt-oss-safeguard-20b": {
+    "top5": 24,
+    "first": 22,
+    "missed": {}
+   }
+  }
+ }
+}
