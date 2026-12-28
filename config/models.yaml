@@ -15,6 +15,7 @@ groq:
 prices:
   openai/gpt-oss-120b: [0.33, 0.71]
   openai/gpt-oss-20b: [0.17, 0.36]
+  openai/gpt-oss-safeguard-20b: [0.17, 0.36]
   qwen/qwen3.8-27b: [0.80, 4.00]
 # fallback_models chỉ gồm model đã đạt bộ đo của vai trò đó. Xem docs/reports/PHASE8_REPORT.md trước khi thêm.
 models:
@@ -26,7 +27,8 @@ models:
   # Khi mọi model đều lỗi thì tìm bằng câu hỏi gốc.
   query_translation:
     id: openai/gpt-oss-20b
-    fallback_models: [qwen/qwen3.8-27b]
+    # safeguard đứng trước để dành lượt của qwen cho câu trả lời. Gói miễn phí chỉ cho 3 lượt mỗi phút, nên vẫn cần qwen.
+    fallback_models: [openai/gpt-oss-safeguard-20b, qwen/qwen3.8-27b]
     # Lỗi là chuyển model ngay, không chờ, vì translation_timeout_seconds rất ngắn.
     switch_at_once: true
     temperature: 0

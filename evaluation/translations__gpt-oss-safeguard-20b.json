@@ -1,0 +1,98 @@
+{
+ "few_shot": {
+  "english": "Which model combines retrieval with fine-tuning on few examples?",
+  "seconds": 0.37
+ },
+ "six_modules": {
+  "english": "Which main modules does the paper divide the RAG system into?",
+  "seconds": 0.36
+ },
+ "window": {
+  "english": "What are the limitations of using overlapping segments?",
+  "seconds": 0.39
+ },
+ "metadata": {
+  "english": "What additional information can be attached to each section to narrow the search scope?",
+  "seconds": 0.4
+ },
+ "cove": {
+  "english": "What method is used to verify expanded queries in the model to reduce hallucination?",
+  "seconds": 0.31
+ },
+ "step_back": {
+  "english": "After generalizing the original question into higher-level questions, how does the system use those two questions?",
+  "seconds": 0.53
+ },
+ "text2sql": {
+  "english": "How do you query table and graph data from a user's question?",
+  "seconds": 0.37
+ },
+ "dense": {
+  "english": "Which models are examples of a special retrieval set?",
+  "seconds": 0.45
+ },
+ "contrastive": {
+  "english": "How is the retrieval model trained on labeled domain-specific data?",
+  "seconds": 0.33
+ },
+ "adapter": {
+  "english": "What should be done when fine-tuning a large retrieval set is too expensive?",
+  "seconds": 0.52
+ },
+ "mmr": {
+  "english": "Which criterion balances the relevance to the query and the novelty of the information?",
+  "seconds": 0.37
+ },
+ "chatlaw": {
+  "english": "How does a legal assistant evaluate the relevance of the cited provisions?",
+  "seconds": 0.35
+ },
+ "hybrid_routing": {
+  "english": "How do you combine keyword-based routing with semantic routing?",
+  "seconds": 0.36
+ },
+ "summarise_branches": {
+  "english": "What should be done when the answers from multiple branches exceed the context window?",
+  "seconds": 0.37
+ },
+ "replug": {
+  "english": "Which retrieval component does REPLUG use feedback to fine-tune?",
+  "seconds": 0.38
+ },
+ "iter": {
+  "english": "What does ITER-RETGEN use the output of the previous loop for?",
+  "seconds": 0.39
+ },
+ "toc": {
+  "english": "When does the tree expansion that clarifies the question stop?",
+  "seconds": 0.45
+ },
+ "self_rag": {
+  "english": "In Self-RAG, what are the critique tokens used to evaluate?",
+  "seconds": 0.41
+ },
+ "distillation": {
+  "english": "How can you use a more powerful model to improve the locally deployed open-source model?",
+  "seconds": 0.37
+ },
+ "ra_dit": {
+  "english": "Which method fine-tunes both the language model and the retriever?",
+  "seconds": 0.36
+ },
+ "dr_rag": {
+  "english": "How to retrieve two phases and then use a classifier to filter documents?",
+  "seconds": 0.34
+ },
+ "plan": {
+  "english": "What step does PlanRAG perform before retrieval?",
+  "seconds": 0.45
+ },
+ "multi_head": {
+  "english": "How can a query retrieve many documents with very different content?",
+  "seconds": 0.35
+ },
+ "kl": {
+  "english": "By what is the scoring function of the retrieval and generation modules aligned?",
+  "seconds": 0.34
+ }
+}

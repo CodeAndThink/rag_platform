@@ -140,6 +140,22 @@ Trộn chung hai kết quả tìm rồi lấy 10 đoạn, với bản dịch vi�
 
 Đoạn được cả hai câu tìm ra bị chấm hai lần, nên thời gian reranking tương đương mức 20 đoạn. 24 câu này đã được dùng để chọn cách làm. Chưa đo câu hỏi tiếng Anh trên tài liệu tiếng Việt, và chưa đo câu trả lời cuối cùng.
 
+### Model dự phòng `gpt-oss-safeguard-20b`
+
+Đo ngày 2026-12-28, cùng 24 câu hỏi và cùng hai loại kho, sau khi cách chia đoạn đã đổi ở bản 0.5.0. Vì vậy không so trực tiếp với bảng trên. Bảng đếm số câu có đoạn đúng trong 5 đoạn đầu, trong ngoặc là ở vị trí đầu tiên:
+
+| Cách tìm | PDF tiếng Anh | PDF tiếng Việt |
+|---|---|---|
+| Chỉ câu gốc, 20 đoạn | 21 (14) | 24 (22) |
+| Bản dịch viết tay, 10 + 10 | 24 (22) | 24 (22) |
+| **Bản dịch của `gpt-oss-safeguard-20b`, 10 + 10** | **24 (22)** | **24 (22)** |
+
+Thời gian dịch trung vị là 0,37 giây. Một câu bị dịch sai thuật ngữ, "bộ truy xuất đặc" thành "special retrieval set", nhưng vẫn tìm ra đoạn đúng. Vì vậy model này đứng trước `qwen3.8-27b` trong danh sách dự phòng của bước dịch, để dành lượt của `qwen3.8-27b` cho câu trả lời.
+
+- Gói Groq hiện tại chỉ cho model này 3 lượt mỗi phút, 2.000 token mỗi phút và 100 lượt mỗi ngày. Không đủ để viết câu trả lời.
+- Groq xếp model này vào bản preview, dành cho phân loại an toàn nội dung, và có thể gỡ bất cứ lúc nào.
+- Chưa đo lại `gpt-oss-20b` và `qwen3.8-27b` với cách chia đoạn mới.
+
 ## Giới hạn
 
 - Chỉ có hai PDF 17 trang cùng nội dung, một tiếng Anh và một tiếng Việt. Kho tài liệu lớn và đa dạng hơn có thể cho kết quả khác.
@@ -155,4 +171,13 @@ Không dùng Groq, khoảng 4–5 phút trên Apple M1:
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 .venv/bin/python -m evaluation.check_rerank_comparison
 ```
 
-Câu hỏi nằm ở [rerank_questions.py](../../evaluation/rerank_questions.py), kết quả từng câu ở [rerank_comparison_results.json](../../evaluation/rerank_comparison_results.json).
+Đo một model dịch, 24 request Groq rồi tìm bằng model cục bộ. PDF thứ hai là một tài liệu tiếng Việt khác chủ đề:
+
+```bash
+.venv/bin/python -m evaluation.with_model openai/gpt-oss-safeguard-20b evaluation.check_translation translate 3
+```
+```bash
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 .venv/bin/python -m evaluation.check_translation search TAI-LIEU-KHAC.pdf
+```
+
+Kết quả ở [translation_results.json](../../evaluation/translation_results.json). Câu hỏi nằm ở [rerank_questions.py](../../evaluation/rerank_questions.py), kết quả từng câu ở [rerank_comparison_results.json](../../evaluation/rerank_comparison_results.json).
