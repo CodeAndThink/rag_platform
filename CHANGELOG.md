@@ -4,6 +4,8 @@ Ghi các thay đổi ảnh hưởng tới người dùng API hoặc người v�
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-29
+
 ### Added
 
 - `GUEST_ADDRESS_DAILY_LIMIT` trong `.env` giới hạn số câu hỏi mỗi ngày của từng địa chỉ mạng, nằm trong tổng `GUEST_DAILY_LIMIT`. Hết lượt thì API trả mã lỗi mới `GUEST_ADDRESS_LIMIT_REACHED`. Database chỉ lưu mã của địa chỉ, không lưu địa chỉ. Mặc định không đặt. Cần chạy `python -m app.migrate` khi cập nhật.
