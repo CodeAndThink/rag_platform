@@ -27,6 +27,14 @@ Chạy một tiến trình. Mỗi tiến trình nạp riêng khoảng 4,6 GB mod
 
 `GET /health/live` cho biết tiến trình còn chạy. `GET /health/ready` kiểm tra PostgreSQL và cấu hình, không gọi Groq.
 
+## Nhiều bản trên một máy
+
+Cách dựng ở [MAC.md](../deploy/MAC.md#chạy-thêm-một-bản).
+
+- Mỗi bản là một tiến trình nạp riêng khoảng 4,5 GB model, và các bản tranh nhau GPU. Đo thời gian trả lời khi cả hai cùng hỏi trước khi mở cho người dùng. Máy không đủ thì đặt `RERANK_ENABLED=false` cho một bản và đo lại chất lượng, hoặc chuyển bản đó sang máy khác.
+- Hạn mức Groq tính theo tổ chức, nên các API key trong cùng tổ chức dùng chung lượt. `GUEST_DAILY_LIMIT` giữ lại phần cho bản có đăng nhập.
+- Mỗi bản có thể ở một tag khác nhau. Ghi rõ `-p <tên>` khi chạy Docker Compose trong script, để không đụng database của bản kia.
+
 ## Công suất
 
 Đo trên Apple M1 16 GB, hai PDF, thời gian gọi Groq được mô phỏng theo số đo thật (tổng 2,3 giây mỗi câu, thêm 0,6 giây khi cần dịch câu hỏi). Khoảng một nửa số câu là tiếng Việt và được dịch. Reranking chấm tối đa 20 lượt mỗi câu.

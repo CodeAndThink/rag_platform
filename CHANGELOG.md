@@ -4,6 +4,11 @@ Ghi các thay đổi ảnh hưởng tới người dùng API hoặc người v�
 
 ## [Unreleased]
 
+### Added
+
+- `CONFIG_DIR` trong `.env` trỏ tới thư mục ngoài repo chứa cấu hình và prompt riêng của bản đang chạy, nên không cần sửa `config/` trên máy chủ. Cấu hình sai thì API không khởi động; kiểm tra trước bằng `python -m app.config`. Không đặt thì không có gì đổi.
+- `POSTGRES_PORT` trong `.env` và `deploy/nginx.guest.conf` để chạy thêm một bản chỉ trả lời khách trên cùng máy. Máy chủ đang chạy cần chuyển `limit_req_status` trong cấu hình nginx vào khối `server` trước khi thêm bản thứ hai.
+
 ## [0.7.0] - 2026-12-28
 
 ### Changed
