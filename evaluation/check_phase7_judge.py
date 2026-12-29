@@ -3,7 +3,7 @@ import asyncio
 import json
 import time
 
-from app.config import ROOT, Settings, load_config
+from app.config import ROOT, Settings, load_config, load_prompt
 from app.groq import GroqClient, ModelUnavailable
 from app.verification import EvidenceVerifier
 
@@ -14,7 +14,7 @@ async def main():
     models, settings = load_config("models.yaml"), load_config("verification.yaml")
     alias = models["models"]["evidence_judge"]
     verifier = EvidenceVerifier(GroqClient(Settings().groq_api_key, models),
-                                (ROOT / alias["prompt"]).read_text(encoding="utf-8"), settings["judge_attempts"])
+                                load_prompt(alias["prompt"]), settings["judge_attempts"])
     results = []
     for case in json.loads((ROOT / "evaluation/judge_cases.json").read_text(encoding="utf-8")):
         started = time.perf_counter()

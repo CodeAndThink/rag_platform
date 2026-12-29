@@ -23,6 +23,8 @@ CHECKS = {
 
 
 def main():
+    # The checks expect the settings and the sample dataset of the repository, not those of one instance.
+    os.environ["CONFIG_DIR"] = ""
     env = {**os.environ, "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"}
     results = {}
     for name, command in CHECKS.items():
