@@ -109,8 +109,10 @@ datasets:
 - `CONFIG_DIR` không phải đường dẫn tuyệt đối hoặc không phải thư mục.
 - Có file `.yaml`, `.yml` hoặc `.md` không trùng tên và vị trí với file nào trong `config/`. Bỏ qua `README.md` và file ẩn.
 - Có mục không tồn tại trong mặc định, ngoài ba nhóm trên.
-- Kiểu dữ liệu khác mặc định, ví dụ chữ thay cho số. Số nguyên và số thực được coi là một kiểu.
-- YAML sai cú pháp, prompt rỗng, hoặc `models.yaml` trỏ tới prompt không có.
+- Kiểu dữ liệu khác mặc định, ví dụ chữ thay cho số. Chỗ mặc định là số nguyên không nhận số lẻ, trừ `temperature`. Danh sách số phải giữ nguyên số phần tử.
+- Mục mới trong ba nhóm trên thiếu phần mà mã cần đọc, ví dụ dataset không có `as_of`.
+- Có thư mục con là liên kết (symlink), vì file bên trong sẽ không được kiểm tra.
+- YAML sai cú pháp, prompt rỗng hoặc không phải UTF-8, hoặc `models.yaml` trỏ tới prompt không có.
 
 Khi khởi động, log ghi tên các file đang ghi đè, không ghi nội dung. Đổi cấu hình thì khởi động lại bản đó, vì có phần chỉ đọc một lần lúc khởi động. `python -m app.config` kiểm tra thư mục trước khi khởi động lại.
 

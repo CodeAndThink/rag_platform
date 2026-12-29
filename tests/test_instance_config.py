@@ -15,6 +15,9 @@ from app.pipeline import Pipeline
 from app.structured_query import StructuredQuery
 
 
+ORDERS = '{description: Orders, as_of: "2026-01-01", views: {lines: {description: Line, columns: {}}}}\n'
+
+
 class InstanceTestCase(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -47,14 +50,18 @@ class MergeTests(InstanceTestCase):
         self.assertEqual(load_config("models.yaml"), expected)
         self.assertEqual(load_config("retrieval.yaml"), self.default("retrieval.yaml"))
 
+    def test_temperature_takes_a_fraction_where_the_default_is_zero(self):
+        self.write("models.yaml", "models:\n  evidence_judge:\n    temperature: 0.1\n")
+        self.assertEqual(load_config("models.yaml")["models"]["evidence_judge"]["temperature"], 0.1)
+
     def test_a_list_is_replaced(self):
         self.write("retrieval.yaml", "rrf_weights: [1, 2]\nallowed_domains: [example.com]\n")
         self.assertEqual(load_config("retrieval.yaml")["rrf_weights"], [1, 2])
         self.assertEqual(load_config("retrieval.yaml")["allowed_domains"], ["example.com"])
 
     def test_named_items_can_be_removed_and_added(self):
-        self.write("datasets.yaml", "datasets:\n  sales_demo: null\n  orders:\n    roles: [Admin]\n")
-        self.assertEqual(load_config("datasets.yaml")["datasets"], {"orders": {"roles": ["Admin"]}})
+        self.write("datasets.yaml", "datasets:\n  sales_demo: null\n  orders: " + ORDERS)
+        self.assertEqual(list(load_config("datasets.yaml")["datasets"]), ["orders"])
         self.write("models.yaml", "prices:\n  new/model: [1, 2]\ngroq:\n  model_options:\n    qwen/qwen3.8-27b: null\n")
         models = load_config("models.yaml")
         self.assertEqual(models["prices"]["new/model"], [1, 2])
@@ -100,6 +107,13 @@ class RefusalTests(InstanceTestCase):
             ("retrieval.yaml", "context_top_k: null\n", "context_top_k"),
             ("datasets.yaml", "datasets:\n  sales_dmo: null\n", "datasets.sales_dmo"),
             ("datasets.yaml", "datasets: null\n", "datasets"),
+            ("datasets.yaml", "datasets:\n  orders: 5\n", "datasets.orders"),
+            ("datasets.yaml", "datasets:\n  orders: " + ORDERS.replace('"', ""), "datasets.orders.as_of"),
+            ("datasets.yaml", "datasets:\n  orders: " + ORDERS.replace(", columns: {}", ""), "datasets.orders.views.lines"),
+            ("models.yaml", "prices:\n  a/b: cheap\n", "prices.a/b"),
+            ("models.yaml", "groq:\n  model_options:\n    a/b: low\n", "groq.model_options.a/b"),
+            ("retrieval.yaml", "rrf_weights: [1]\n", "rrf_weights"),
+            ("retrieval.yaml", "context_top_k: 4.5\n", "context_top_k"),
             ("retrieval.yaml", "- context_top_k\n", "retrieval.yaml"),
             ("retrieval.yaml", "context_top_k: [4\n", "retrieval.yaml"),
             ("models.yaml", "models:\n  rag_answer:\n    prompt: config/prompts/none.md\n", "none.md"),
@@ -120,6 +134,16 @@ class RefusalTests(InstanceTestCase):
     def test_empty_prompt(self):
         self.write("prompts/rag_answer.md", " \n")
         self.assert_refused("prompts/rag_answer.md")
+
+    def test_prompt_that_is_not_utf8(self):
+        self.write("prompts/rag_answer.md", "")
+        (self.folder / "prompts/rag_answer.md").write_bytes(b"\xff\xfe")
+        self.assert_refused("prompts/rag_answer.md")
+
+    def test_linked_folder(self):
+        with tempfile.TemporaryDirectory() as other:
+            (self.folder / "prompts").symlink_to(other)
+            self.assert_refused("prompts")
 
     def test_folder_that_is_missing_or_relative(self):
         for value in (str(self.folder / "none"), "config"):

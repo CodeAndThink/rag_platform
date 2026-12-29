@@ -66,10 +66,38 @@ def kind(value) -> type:
     return float if type(value) is int else type(value)
 
 
-def same_kind(default, value) -> bool:
+def fits(key: str, default, value) -> bool:
     if isinstance(default, list) and isinstance(value, list):
-        return not default or {kind(item) for item in value} <= {kind(item) for item in default}
+        kinds = {kind(item) for item in default}
+        # Lists of numbers have a place for each number, such as rrf_weights.
+        return not default or ({kind(item) for item in value} <= kinds and (kinds != {float} or len(value) == len(default)))
+    if type(default) is int and isinstance(value, float) and key != "temperature":
+        return False
     return kind(default) is kind(value)
+
+
+def check_items(name: str, config: dict) -> None:
+    """Items an instance adds have no default to compare with, so check what the code reads from them."""
+    def need(ok: bool, place: str, expected: str) -> None:
+        if not ok:
+            raise ConfigError(f"{name}: {place} must be {expected}")
+
+    if name == "datasets.yaml":
+        for key, item in config["datasets"].items():
+            place = f"datasets.{key}"
+            need(isinstance(item, dict), place, "a dataset with description, as_of and views")
+            for field in ("description", "as_of"):
+                need(isinstance(item.get(field), str), f"{place}.{field}", "text, in quotes if it is a date")
+            need(isinstance(item.get("views"), dict), f"{place}.views", "a list of views with names")
+            for view, details in item["views"].items():
+                need(isinstance(details, dict) and isinstance(details.get("columns"), dict),
+                     f"{place}.views.{view}", "a view with columns")
+    if name == "models.yaml":
+        for key, price in config["prices"].items():
+            need(isinstance(price, list) and len(price) == 2 and all(kind(item) is float for item in price),
+                 f"prices.{key}", "two numbers")
+        for key, options in config["groq"]["model_options"].items():
+            need(isinstance(options, dict), f"groq.model_options.{key}", "options with names")
 
 
 def merge(name: str, default: dict, changes: dict, parent: str = "") -> dict:
@@ -85,8 +113,8 @@ def merge(name: str, default: dict, changes: dict, parent: str = "") -> dict:
             del result[key]
         elif key not in default:
             result[key] = value
-        elif not same_kind(default[key], value):
-            raise ConfigError(f"{name}: {place} has another type than the default")
+        elif not fits(key, default[key], value):
+            raise ConfigError(f"{name}: {place} does not have the type of the default: {default[key]!r:.80}")
         else:
             result[key] = merge(name, default[key], value, place) if isinstance(value, dict) else value
     return result
@@ -104,6 +132,7 @@ def load_config(name: str) -> dict:
         if changes is not None and not isinstance(changes, dict):
             raise ConfigError(f"{name}: needs settings with names")
         config = merge(name, config, changes or {})
+        check_items(name, config)
     if name == "retrieval.yaml" and (override := Settings().rerank_enabled) is not None:
         config["rerank_enabled"] = override
     return config
@@ -115,7 +144,10 @@ def load_prompt(path: str) -> str:
     own = folder / "prompts" / Path(path).name if folder else None
     if not own or not own.is_file():
         return (ROOT / path).read_text(encoding="utf-8")
-    text = own.read_text(encoding="utf-8")
+    try:
+        text = own.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        raise ConfigError(f"prompts/{own.name}: is not UTF-8") from exc
     if not text.strip():
         raise ConfigError(f"prompts/{own.name}: is empty")
     return text
@@ -130,8 +162,11 @@ def check_config() -> list[str]:
     found = []
     for path in folder.rglob("*"):
         name = path.relative_to(folder)
-        if (path.suffix not in (".yaml", ".yml", ".md") or name.name == "README.md"
-                or any(part.startswith(".") for part in name.parts)):
+        if any(part.startswith(".") for part in name.parts):
+            continue
+        if path.is_symlink() and path.is_dir():
+            raise ConfigError(f"{name.as_posix()}: a linked folder is not checked, use a real one")
+        if path.suffix not in (".yaml", ".yml", ".md") or name.name == "README.md":
             continue
         if name.as_posix() not in known:
             raise ConfigError(f"{name.as_posix()}: no file of config/ has this name")
