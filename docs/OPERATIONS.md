@@ -109,7 +109,7 @@ docker compose exec -T postgres psql -U rag -d postgres -c "CREATE ROLE rag_stru
 docker compose exec -T postgres pg_restore -U rag -d ten_database_trong --exit-on-error < rag.dump
 ```
 
-Đã thử khôi phục vào một database tạm trên cùng máy chủ: số tài liệu, đoạn, đơn hàng mẫu và chỉ mục đều khớp. Chưa thử trên máy chủ mới. `.env` không nằm trong bản sao lưu, cần cất riêng.
+Đã thử khôi phục vào một database tạm trên cùng máy chủ: số tài liệu, đoạn, đơn hàng mẫu và chỉ mục đều khớp. Chưa thử trên máy chủ mới. `.env` và thư mục `CONFIG_DIR` không nằm trong hai file trên, cần cất riêng.
 
 ## Nâng cấp
 
@@ -120,6 +120,8 @@ docker compose exec -T postgres pg_restore -U rag -d ten_database_trong --exit-o
 ```bash
 .venv/bin/python -m evaluation.run_acceptance
 ```
+
+Nghiệm thu luôn dùng cấu hình mặc định trong `config/`. Cấu hình riêng của bản đang chạy kiểm tra bằng `.venv/bin/python -m app.config`.
 
 Khi đổi model hoặc prompt, chạy thêm các bộ đo dùng Groq trong [PHASE7_REPORT.md](reports/PHASE7_REPORT.md) và [PHASE8_REPORT.md](reports/PHASE8_REPORT.md). Đổi model embedding cần nạp lại toàn bộ tài liệu.
 

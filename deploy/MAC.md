@@ -121,7 +121,7 @@ Nhấn `Ctrl+C` ở lệnh `cloudflared tunnel run rag` là ngắt truy cập t�
 
 Mỗi bản có thư mục mã, `.env`, database và cấu hình riêng, dùng chung nginx và tunnel. Ví dụ dưới đây là bản chỉ trả lời khách cho web `https://shop.example.com`, qua `chat-api.example.com`. Mỗi bản nạp riêng khoảng 4,5 GB model; xem [OPERATIONS.md](../docs/OPERATIONS.md#nhiều-bản-trên-một-máy) trước khi làm.
 
-1. Clone repo vào thư mục mới, chuyển tới tag muốn chạy (`git checkout vX.Y.Z`) và cài đặt như [README chính](../README.md). Chép model đã tải từ bản cũ bằng `cp -Rc <bản-cũ>/.cache .cache`; trên ổ APFS cách này gần như không tốn thêm chỗ.
+1. Clone repo vào thư mục mới, chuyển tới tag muốn chạy (`git checkout vX.Y.Z`), rồi chỉ tạo `.venv` và cài thư viện bằng hai lệnh đầu của [README chính](../README.md#chuẩn-bị). **Chưa chạy `docker compose` hay `app.migrate`**: khi chưa có `.env`, hai lệnh này có thể trỏ vào database của bản đang chạy. Chép model đã tải từ bản cũ bằng `cp -Rc <bản-cũ>/.cache .cache`; trên ổ APFS cách này gần như không tốn thêm chỗ.
 2. Tạo `.env` riêng. Không dùng lại `JWT_SECRET` hay mật khẩu database của bản kia:
 
    ```text
@@ -153,7 +153,17 @@ Mỗi bản có thư mục mã, `.env`, database và cấu hình riêng, dùng c
    WEB=shop.example.com API=chat-api.example.com; sed -e "s|https://shop.example.com|https://$WEB|" -e "s|chat-api.example.com|$API|" -e 's|listen 80;|listen 127.0.0.1:8081;|' -e '/listen \[::\]:80;/d' -e 's|server_tokens off;|server_tokens off; set_real_ip_from 127.0.0.1; real_ip_header CF-Connecting-IP;|' deploy/nginx.guest.conf > "$(brew --prefix)/etc/nginx/servers/rag-guest.conf"
    ```
 
-   nginx báo `limit_req_status` bị trùng thì `rag.conf` được tạo từ bản cũ: chuyển dòng `limit_req_status 429;` vào trong khối `server`.
+   nginx báo `limit_req_status` bị trùng thì `rag.conf` được tạo từ bản cũ: chuyển dòng `limit_req_status 429;` vào trong khối `server`. Phải nạp lại nginx trước bước 7; nếu không, tên miền mới sẽ đi vào bản nội bộ:
+
+   ```bash
+   nginx -t && nginx -s reload
+   ```
+
+   ```bash
+   curl -s -o /dev/null -w '%{http_code}\n' -H 'Host: chat-api.example.com' http://127.0.0.1:8081/v1/documents
+   ```
+
+   Lệnh sau phải in `404`. In `401` nghĩa là yêu cầu đang đi vào bản nội bộ.
 7. Thêm `chat-api.example.com` vào `ingress` trong `~/.cloudflared/config.yml`, phía trên dòng `http_status:404`, chạy `cloudflared tunnel route dns rag chat-api.example.com` rồi khởi động lại tunnel. Bản đang chạy bị ngắt vài giây.
 
 Tên miền này chỉ mở `/v1/query` và `/health/ready`. Đăng nhập và quản lý tài liệu làm trên máy chủ, qua `http://127.0.0.1:8001`. Sao lưu gồm database, `data/` và thư mục `CONFIG_DIR` của từng bản.
