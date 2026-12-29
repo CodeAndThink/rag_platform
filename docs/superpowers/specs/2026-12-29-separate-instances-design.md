@@ -1,6 +1,6 @@
 # Một repo, nhiều bản chạy với cấu hình riêng
 
-Ngày 2026-12-29. Trạng thái: chờ duyệt.
+Ngày 2026-12-29. Trạng thái: đã duyệt ngày 2026-12-29. Các bước làm nằm trong [kế hoạch](../plans/2026-12-29-separate-instances.md).
 
 ## Mục đích
 
@@ -63,7 +63,7 @@ web cửa hàng ─── chat-api.example.com ─┘    (dùng chung) └─ AP
 | `CORS_ORIGINS` | địa chỉ `rag_web` | địa chỉ cửa hàng |
 | `JWT_SECRET`, mật khẩu database, Admin | riêng | riêng |
 
-- Mỗi thư mục mã là một `git clone` của repo này, ở `main`, có `.venv` riêng. Không sửa file được Git theo dõi ở đó.
+- Mỗi thư mục mã là một `git clone` của repo này, ở một tag phiên bản như `v0.8.0`, có `.venv` riêng. Không sửa file được Git theo dõi ở đó. Hai bản có thể ở hai tag khác nhau; không có nhánh riêng cho từng bản.
 - Cổng 5433 đã dành cho `docker-compose.searchbench.yml`.
 - Model tải sẵn: trên cùng ổ APFS, sao chép `.cache` bằng `cp -Rc` để gần như không tốn thêm chỗ mà hai bản vẫn độc lập.
 - Mỗi thư mục vận hành chứa script khởi động, script sao lưu, log và thư mục `config/` nói ở dưới.
@@ -107,12 +107,12 @@ datasets:
 **Từ chối khởi động**, kèm thông báo nêu tên file và mục sai, khi:
 
 - `CONFIG_DIR` không phải đường dẫn tuyệt đối hoặc không phải thư mục.
-- Có file YAML hoặc prompt không trùng tên với file nào trong `config/`.
+- Có file `.yaml`, `.yml` hoặc `.md` không trùng tên và vị trí với file nào trong `config/`. Bỏ qua `README.md` và file ẩn.
 - Có mục không tồn tại trong mặc định, ngoài ba nhóm trên.
 - Kiểu dữ liệu khác mặc định, ví dụ chữ thay cho số. Số nguyên và số thực được coi là một kiểu.
-- YAML sai cú pháp hoặc prompt rỗng.
+- YAML sai cú pháp, prompt rỗng, hoặc `models.yaml` trỏ tới prompt không có.
 
-Khi khởi động, log ghi tên các file đang ghi đè, không ghi nội dung. Đổi cấu hình thì khởi động lại bản đó, vì có phần chỉ đọc một lần lúc khởi động.
+Khi khởi động, log ghi tên các file đang ghi đè, không ghi nội dung. Đổi cấu hình thì khởi động lại bản đó, vì có phần chỉ đọc một lần lúc khởi động. `python -m app.config` kiểm tra thư mục trước khi khởi động lại.
 
 **Nơi sửa:** `app/config.py` nhận việc ghép, kiểm tra và tìm prompt. `Pipeline.prompt` và `StructuredQuery.prompt` cùng gọi một hàm ở đó. Mỗi lần đọc một file, `load_config` tự kiểm tra file đó, vì `Pipeline` được tạo ngay khi import `app.main`. Lúc khởi động, `lifespan` kiểm tra thêm toàn bộ thư mục trước khi nạp model, để bắt cả file sai tên và file chưa được đọc tới. Các lệnh như `app.ingest` dùng chung `load_config` nên tự theo `CONFIG_DIR`.
 
@@ -182,9 +182,9 @@ Mỗi bước chỉ làm khi bước trước đạt. Sao lưu bản nội bộ 
 - Dừng bản cửa hàng: bản nội bộ vẫn trả lời.
 - Khôi phục thử bản sao lưu của bản cửa hàng vào một database tạm.
 
-## Quyết định cần chủ dự án xem
+## Quyết định đi kèm
 
-Các điểm sau là đề xuất của người viết, chưa được chủ dự án chọn riêng:
+Đề xuất của người viết, được duyệt cùng thiết kế:
 
 1. Cấu hình riêng nằm ngoài repo, vì repo công khai. Đổi lại, thay đổi ở đó không qua PR, nên script sao lưu phải gồm cả thư mục `config/`.
 2. Tên miền cửa hàng chỉ mở đường hỏi đáp; quản lý tài liệu cửa hàng làm trên máy chủ, không qua `rag_web`.
