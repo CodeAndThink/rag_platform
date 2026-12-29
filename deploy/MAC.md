@@ -132,6 +132,7 @@ Mỗi bản có thư mục mã, `.env`, database và cấu hình riêng, dùng c
    CONFIG_DIR=/duong-dan-tuyet-doi/toi/rag-shop-config
    GUEST_QUESTIONS=true
    GUEST_DAILY_LIMIT=50
+   GUEST_ADDRESS_DAILY_LIMIT=10
    CORS_ORIGINS=https://shop.example.com
    PRELOAD_MODELS=true
    ```
