@@ -4,6 +4,8 @@ Ghi các thay đổi ảnh hưởng tới người dùng API hoặc người v�
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-29
+
 ### Added
 
 - `CONFIG_DIR` trong `.env` trỏ tới thư mục ngoài repo chứa cấu hình và prompt riêng của bản đang chạy, nên không cần sửa `config/` trên máy chủ. Cấu hình sai thì API không khởi động; kiểm tra trước bằng `python -m app.config`. Không đặt thì không có gì đổi.
