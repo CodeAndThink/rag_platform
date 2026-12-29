@@ -12,7 +12,7 @@ from fastapi.responses import StreamingResponse
 
 from app import logs
 from app.auth import Principal, current_asker, jwt_secret, router as auth_router
-from app.config import VERSION, Settings, load_config
+from app.config import VERSION, Settings, check_config, load_config
 from app.errors import ApiError, ErrorResponse, handle, install, to_api_error
 from app.guests import take_guest_question
 from app.pipeline import Pipeline
@@ -28,6 +28,9 @@ from app.user_api import router as user_router
 async def lifespan(_: FastAPI):
     settings = Settings()
     logs.configure(settings.log_level)
+    # Before the models: a mistake should show at once.
+    if files := check_config():
+        logging.getLogger(__name__).info("CONFIG_DIR changes %s", ", ".join(files))
     if settings.preload_models:
         await asyncio.to_thread(pipeline.local.preload)
     yield

@@ -11,7 +11,7 @@ import re
 import psycopg
 from psycopg.rows import dict_row
 
-from app.config import ROOT, Settings, load_config
+from app.config import Settings, load_config, load_prompt
 from app.errors import ApiError
 from app.language import detect
 from app.pipeline import insufficient_message, real_line_breaks
@@ -69,7 +69,7 @@ class StructuredQuery:
         self.url = database_url or Settings().database_url
 
     def prompt(self, alias: str) -> str:
-        return (ROOT / load_config("models.yaml")["models"][alias]["prompt"]).read_text(encoding="utf-8")
+        return load_prompt(load_config("models.yaml")["models"][alias]["prompt"])
 
     def execute(self, sql: str, params: dict, limits: dict) -> list[dict]:
         """Run checked SQL as the read-only role, inside a read-only transaction."""

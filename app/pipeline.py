@@ -3,7 +3,7 @@ import json
 import logging
 import re
 
-from app.config import ROOT, Settings, load_config
+from app.config import Settings, load_config, load_prompt
 from app.groq import GroqClient, ModelUnavailable
 from app.answer_stream import AnswerStreamDecoder
 from app.language import detect
@@ -54,7 +54,7 @@ class Pipeline:
         self.verifier = EvidenceVerifier(self.llm, self.prompt("evidence_judge"), self.verification["judge_attempts"])
 
     def prompt(self, alias: str) -> str:
-        return (ROOT / self.models_config["models"][alias]["prompt"]).read_text(encoding="utf-8")
+        return load_prompt(self.models_config["models"][alias]["prompt"])
 
     @staticmethod
     def token_count(question: str) -> int:
