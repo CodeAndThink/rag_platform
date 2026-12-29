@@ -14,7 +14,7 @@ from app import logs
 from app.auth import Principal, current_asker, jwt_secret, router as auth_router
 from app.config import VERSION, Settings, check_config, load_config
 from app.errors import ApiError, ErrorResponse, handle, install, to_api_error
-from app.guests import take_guest_question
+from app.guests import address_key, take_guest_question
 from app.pipeline import Pipeline
 from app.schemas import QueryRequest, QueryResponse
 from app.document_api import router as document_router
@@ -106,28 +106,36 @@ def check_scope(request: QueryRequest, user: Principal) -> None:
         raise ApiError("UNAUTHENTICATED")
 
 
-async def count_guest(user: Principal) -> None:
+async def count_guest(user: Principal, http_request: Request) -> None:
     """Call after every other check, so that only questions that reach the models count."""
-    if user.is_guest and not await asyncio.to_thread(take_guest_question, pipeline.repo, Settings().guest_daily_limit):
-        raise ApiError("GUEST_LIMIT_REACHED")
+    if not user.is_guest:
+        return
+    settings = Settings()
+    address = None
+    if settings.guest_address_daily_limit is not None:
+        # uvicorn reads the address from X-Forwarded-For, and only when a proxy on this machine sent it.
+        address = address_key(http_request.client.host if http_request.client else "", jwt_secret())
+    await asyncio.to_thread(take_guest_question, pipeline.repo, settings.guest_daily_limit,
+                            address, settings.guest_address_daily_limit)
 
 
 def readable_by(user: Principal, result: QueryResponse) -> QueryResponse:
     return result.model_copy(update={"citations": []}) if user.is_guest else result
 
 
-async def execute(request: QueryRequest, trace_id: str, user: Principal) -> QueryResponse:
+async def execute(request: QueryRequest, http_request: Request, user: Principal) -> QueryResponse:
     if Pipeline.token_count(request.question) > 512:
         raise ApiError("QUESTION_TOO_LONG")
-    await count_guest(user)
+    await count_guest(user, http_request)
     filters = request.filters.model_dump(exclude_none=True) if request.filters else None
-    return await pipeline.query(request.question, trace_id, filters, include_private=user.is_admin)
+    return await pipeline.query(request.question, http_request.state.trace_id, filters,
+                                include_private=user.is_admin)
 
 
 @app.post("/v1/query", response_model=QueryResponse)
 async def query(request: QueryRequest, http_request: Request, user: Principal = Depends(current_asker)):
     check_scope(request, user)
-    return readable_by(user, await execute(request, http_request.state.trace_id, user))
+    return readable_by(user, await execute(request, http_request, user))
 
 
 @app.post("/v1/query/stream")
@@ -136,7 +144,7 @@ async def stream(request: QueryRequest, http_request: Request, user: Principal =
     trace_id = http_request.state.trace_id
     if Pipeline.token_count(request.question) > 512:
         raise ApiError("QUESTION_TOO_LONG")
-    await count_guest(user)
+    await count_guest(user, http_request)
 
     async def events():
         def event(name: str, data: dict) -> str:

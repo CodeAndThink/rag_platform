@@ -7,6 +7,8 @@ from pydantic import ValidationError
 
 from app import auth
 from app.config import Settings
+from app.errors import ApiError
+from app.guests import address_key
 from app.main import app, pipeline
 from app.schemas import Citation, QueryResponse
 
@@ -30,7 +32,7 @@ class GuestTests(unittest.TestCase):
         mocked = patch.object(pipeline, "query", new_callable=AsyncMock, return_value=RESULT)
         self.query = mocked.start()
         self.addCleanup(mocked.stop)
-        counter = patch("app.main.take_guest_question", return_value=True)
+        counter = patch("app.main.take_guest_question")
         self.take = counter.start()
         self.addCleanup(counter.stop)
 
@@ -81,11 +83,12 @@ class GuestTests(unittest.TestCase):
             self.assertIn("handbook.pdf", response.text)
 
     def test_daily_limit_stops_guests_before_any_model_is_called(self):
-        self.take.return_value = False
-        for path in PATHS:
-            response = self.ask(path)
-            self.assertEqual(response.status_code, 429)
-            self.assertEqual(response.json()["error"]["code"], "GUEST_LIMIT_REACHED")
+        for code in ("GUEST_LIMIT_REACHED", "GUEST_ADDRESS_LIMIT_REACHED"):
+            self.take.side_effect = ApiError(code)
+            for path in PATHS:
+                response = self.ask(path)
+                self.assertEqual(response.status_code, 429)
+                self.assertEqual(response.json()["error"]["code"], code)
         self.query.assert_not_awaited()
 
     def test_every_answered_question_counts_once_against_the_setting(self):
@@ -104,7 +107,7 @@ class GuestTests(unittest.TestCase):
         self.take.assert_not_called()
 
     def test_signed_in_users_are_not_counted(self):
-        self.take.return_value = False
+        self.take.side_effect = ApiError("GUEST_LIMIT_REACHED")
         token, _ = auth.issue_token(USER)
         for path in PATHS:
             self.assertEqual(self.ask(path, headers={"Authorization": f"Bearer {token}"}).status_code, 200)
@@ -121,12 +124,47 @@ class GuestTests(unittest.TestCase):
         with patch.dict("os.environ", {"GUEST_DAILY_LIMIT": "-1"}), self.assertRaises(ValidationError):
             Settings()
 
+    def test_address_is_not_used_unless_configured(self):
+        for value in ({}, {"GUEST_ADDRESS_DAILY_LIMIT": ""}):
+            with patch.dict("os.environ", value):
+                self.ask(PATHS[0])
+            self.assertEqual(self.take.call_args.args[2:], (None, None))
+
+    def test_address_limit_counts_a_code_in_place_of_the_address(self):
+        with patch.dict("os.environ", {"GUEST_ADDRESS_DAILY_LIMIT": "10", "JWT_SECRET": SECRET}):
+            for path in PATHS:
+                self.ask(path)
+                self.assertEqual(self.take.call_args.args[2:], (address_key("testclient", SECRET), 10))
+
+    def test_address_limit_setting(self):
+        self.assertIsNone(Settings.model_fields["guest_address_daily_limit"].default)
+        for value in ("0", "-1", "x"):
+            with patch.dict("os.environ", {"GUEST_ADDRESS_DAILY_LIMIT": value}), self.assertRaises(ValidationError):
+                Settings()
+
     def test_everything_else_still_needs_an_account(self):
         with patch.dict("os.environ", {"GUEST_QUESTIONS": "true"}):
             for path in ("/v1/documents", "/v1/documents/doc-1/original", "/v1/datasets", "/v1/users", "/v1/auth/me"):
                 self.assertEqual(self.client.get(path).status_code, 401, path)
             response = self.client.post("/v1/structured-query", json={"question": "x", "dataset": "sales_demo"})
             self.assertEqual(response.status_code, 401)
+
+
+class AddressKeyTests(unittest.TestCase):
+    def test_hides_the_address_and_needs_the_secret(self):
+        key = address_key("203.0.113.7", SECRET)
+        self.assertNotIn("203.0.113.7", key)
+        self.assertEqual(key, address_key("203.0.113.7", SECRET))
+        self.assertNotEqual(key, address_key("203.0.113.8", SECRET))
+        self.assertNotEqual(key, address_key("203.0.113.7", "another-secret"))
+
+    def test_one_ipv6_network_is_one_guest(self):
+        key = address_key("2001:db8:1:2::1", SECRET)
+        self.assertEqual(key, address_key("2001:db8:1:2:ffff::9", SECRET))
+        self.assertNotEqual(key, address_key("2001:db8:1:3::1", SECRET))
+
+    def test_ipv4_written_as_ipv6_is_the_same_guest(self):
+        self.assertEqual(address_key("::ffff:203.0.113.7", SECRET), address_key("203.0.113.7", SECRET))
 
 
 if __name__ == "__main__":

@@ -35,13 +35,15 @@ class Settings(BaseSettings):
     guest_questions: bool = False
     # Questions a day for all guests together. The day follows Vietnam time.
     guest_daily_limit: int = Field(default=50, ge=0)
+    # Questions a day for each guest network address, within the limit above. Empty sets no such limit.
+    guest_address_daily_limit: int | None = Field(default=None, ge=1)
     # Overrides rerank_enabled in config/retrieval.yaml for this machine. Empty keeps the value of the file.
     rerank_enabled: bool | None = None
     # Absolute path of a folder with only what this instance changes in config/. Empty changes nothing.
     config_dir: str = ""
     database_url: str = "postgresql://rag:rag@localhost:5432/rag"
 
-    @field_validator("rerank_enabled", mode="before")
+    @field_validator("rerank_enabled", "guest_address_daily_limit", mode="before")
     @classmethod
     def empty_is_unset(cls, value):
         return None if value == "" else value
