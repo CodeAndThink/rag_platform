@@ -117,6 +117,57 @@ Kết quả đúng là `{"status":"ready"}`. Sau đó làm theo mục "Kiểm tr
 
 Nhấn `Ctrl+C` ở lệnh `cloudflared tunnel run rag` là ngắt truy cập từ ngoài.
 
+## Chạy thêm một bản
+
+Mỗi bản có thư mục mã, `.env`, database và cấu hình riêng, dùng chung nginx và tunnel. Ví dụ dưới đây là bản chỉ trả lời khách cho web `https://shop.example.com`, qua `chat-api.example.com`. Mỗi bản nạp riêng khoảng 4,5 GB model; xem [OPERATIONS.md](../docs/OPERATIONS.md#nhiều-bản-trên-một-máy) trước khi làm.
+
+1. Clone repo vào thư mục mới, chuyển tới tag muốn chạy (`git checkout vX.Y.Z`), rồi chỉ tạo `.venv` và cài thư viện bằng hai lệnh đầu của [README chính](../README.md#chuẩn-bị). **Chưa chạy `docker compose` hay `app.migrate`**: khi chưa có `.env`, hai lệnh này có thể trỏ vào database của bản đang chạy. Chép model đã tải từ bản cũ bằng `cp -Rc <bản-cũ>/.cache .cache`; trên ổ APFS cách này gần như không tốn thêm chỗ.
+2. Tạo `.env` riêng. Không dùng lại `JWT_SECRET` hay mật khẩu database của bản kia:
+
+   ```text
+   COMPOSE_PROJECT_NAME=rag-shop
+   POSTGRES_PORT=5434
+   POSTGRES_PASSWORD=MAT-KHAU-MOI
+   DATABASE_URL=postgresql://rag:MAT-KHAU-MOI@127.0.0.1:5434/rag
+   CONFIG_DIR=/duong-dan-tuyet-doi/toi/rag-shop-config
+   GUEST_QUESTIONS=true
+   GUEST_DAILY_LIMIT=50
+   CORS_ORIGINS=https://shop.example.com
+   PRELOAD_MODELS=true
+   ```
+
+   Thêm `GROQ_API_KEY` và `JWT_SECRET`.
+3. Khởi động database, rồi kiểm tra tên trước khi đi tiếp. Tên phải là `rag-shop-postgres-1`, cổng 5434:
+
+   ```bash
+   docker compose -f docker-compose.yml -f deploy/compose.server.yml up -d --wait
+   ```
+   ```bash
+   docker compose ps
+   ```
+4. Chạy `.venv/bin/python -m app.migrate`, tạo Admin, nạp tài liệu. **Mọi tài liệu public đều có thể lọt vào câu trả lời cho khách.**
+5. Chạy API như mục 2, đổi thành `--port 8001`.
+6. Thêm nginx cho bản này:
+
+   ```bash
+   WEB=shop.example.com API=chat-api.example.com; sed -e "s|https://shop.example.com|https://$WEB|" -e "s|chat-api.example.com|$API|" -e 's|listen 80;|listen 127.0.0.1:8081;|' -e '/listen \[::\]:80;/d' -e 's|server_tokens off;|server_tokens off; set_real_ip_from 127.0.0.1; real_ip_header CF-Connecting-IP;|' deploy/nginx.guest.conf > "$(brew --prefix)/etc/nginx/servers/rag-guest.conf"
+   ```
+
+   nginx báo `limit_req_status` bị trùng thì `rag.conf` được tạo từ bản cũ: chuyển dòng `limit_req_status 429;` vào trong khối `server`. Phải nạp lại nginx trước bước 7; nếu không, tên miền mới sẽ đi vào bản nội bộ:
+
+   ```bash
+   nginx -t && nginx -s reload
+   ```
+
+   ```bash
+   curl -s -o /dev/null -w '%{http_code}\n' -H 'Host: chat-api.example.com' http://127.0.0.1:8081/v1/documents
+   ```
+
+   Lệnh sau phải in `404`. In `401` nghĩa là yêu cầu đang đi vào bản nội bộ.
+7. Thêm `chat-api.example.com` vào `ingress` trong `~/.cloudflared/config.yml`, phía trên dòng `http_status:404`, chạy `cloudflared tunnel route dns rag chat-api.example.com` rồi khởi động lại tunnel. Bản đang chạy bị ngắt vài giây.
+
+Tên miền này chỉ mở `/v1/query` và `/health/ready`. Đăng nhập và quản lý tài liệu làm trên máy chủ, qua `http://127.0.0.1:8001`. Sao lưu gồm database, `data/` và thư mục `CONFIG_DIR` của từng bản.
+
 ## Hạn chế
 
 - API và tunnel chạy trong terminal, khởi động lại máy là dừng. Chưa có cấu hình `launchd`.
