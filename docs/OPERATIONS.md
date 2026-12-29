@@ -27,6 +27,14 @@ Chạy một tiến trình. Mỗi tiến trình nạp riêng khoảng 4,6 GB mod
 
 `GET /health/live` cho biết tiến trình còn chạy. `GET /health/ready` kiểm tra PostgreSQL và cấu hình, không gọi Groq.
 
+## Nhiều bản trên một máy
+
+Cách dựng ở [MAC.md](../deploy/MAC.md#chạy-thêm-một-bản).
+
+- Mỗi bản là một tiến trình nạp riêng khoảng 4,5 GB model, và các bản tranh nhau GPU. Đo thời gian trả lời khi cả hai cùng hỏi trước khi mở cho người dùng. Máy không đủ thì đặt `RERANK_ENABLED=false` cho một bản và đo lại chất lượng, hoặc chuyển bản đó sang máy khác.
+- Hạn mức Groq tính theo tổ chức, nên các API key trong cùng tổ chức dùng chung lượt. `GUEST_DAILY_LIMIT` giữ lại phần cho bản có đăng nhập.
+- Mỗi bản có thể ở một tag khác nhau. Ghi rõ `-p <tên>` khi chạy Docker Compose trong script, để không đụng database của bản kia.
+
 ## Công suất
 
 Đo trên Apple M1 16 GB, hai PDF, thời gian gọi Groq được mô phỏng theo số đo thật (tổng 2,3 giây mỗi câu, thêm 0,6 giây khi cần dịch câu hỏi). Khoảng một nửa số câu là tiếng Việt và được dịch. Reranking chấm tối đa 20 lượt mỗi câu.
@@ -101,7 +109,7 @@ docker compose exec -T postgres psql -U rag -d postgres -c "CREATE ROLE rag_stru
 docker compose exec -T postgres pg_restore -U rag -d ten_database_trong --exit-on-error < rag.dump
 ```
 
-Đã thử khôi phục vào một database tạm trên cùng máy chủ: số tài liệu, đoạn, đơn hàng mẫu và chỉ mục đều khớp. Chưa thử trên máy chủ mới. `.env` không nằm trong bản sao lưu, cần cất riêng.
+Đã thử khôi phục vào một database tạm trên cùng máy chủ: số tài liệu, đoạn, đơn hàng mẫu và chỉ mục đều khớp. Chưa thử trên máy chủ mới. `.env` và thư mục `CONFIG_DIR` không nằm trong hai file trên, cần cất riêng.
 
 ## Nâng cấp
 
@@ -112,6 +120,8 @@ docker compose exec -T postgres pg_restore -U rag -d ten_database_trong --exit-o
 ```bash
 .venv/bin/python -m evaluation.run_acceptance
 ```
+
+Nghiệm thu luôn dùng cấu hình mặc định trong `config/`. Cấu hình riêng của bản đang chạy kiểm tra bằng `.venv/bin/python -m app.config`.
 
 Khi đổi model hoặc prompt, chạy thêm các bộ đo dùng Groq trong [PHASE7_REPORT.md](reports/PHASE7_REPORT.md) và [PHASE8_REPORT.md](reports/PHASE8_REPORT.md). Đổi model embedding cần nạp lại toàn bộ tài liệu.
 

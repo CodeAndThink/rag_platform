@@ -5,7 +5,7 @@ import json
 import os
 import time
 
-from app.config import ROOT, Settings, load_config
+from app.config import ROOT, Settings, load_config, load_prompt
 from app.groq import GroqClient, ModelUnavailable
 from app.storage import Repository
 
@@ -17,7 +17,7 @@ async def main():
     settings = Settings()
     client = GroqClient(settings.groq_api_key, load_config("models.yaml"))
     repo = Repository(os.environ.get("SEARCHBENCH_DATABASE_URL", "postgresql://rag:rag@localhost:5433/rag"))
-    prompt = (ROOT / "config/prompts/evidence_judge.md").read_text(encoding="utf-8")
+    prompt = load_prompt("config/prompts/evidence_judge.md")
     answers = json.loads((ROOT / "evaluation/answer_results.json").read_text())
     questions = {q["id"]: q["question"] for q in json.loads((ROOT / "evaluation/phase1_questions.json").read_text())}
     results = []

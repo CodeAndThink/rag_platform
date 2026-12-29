@@ -110,6 +110,7 @@ Mọi API trả lỗi dạng `{"error":{"code","message","trace_id"}}`. Client d
 
 ## Cấu hình
 
+- `CONFIG_DIR` trong `.env` trỏ tới một thư mục ngoài repo, chứa phần khác mặc định của riêng bản đang chạy. Xem [Cấu hình riêng cho từng bản](#cấu-hình-riêng-cho-từng-bản).
 - `config/models.yaml` và `config/prompts/` quản lý model Groq, model dự phòng, prompt và retry. Khi `gpt-oss-120b` hết hạn mức, câu trả lời do `qwen3.8-27b` viết; xem [OPERATIONS.md](docs/OPERATIONS.md#khi-groq-hết-hạn-mức).
 - `config/retrieval.yaml` quản lý embedding, chunking, RRF và reranking. Reranking bật mặc định với 20 ứng viên, cần model BGE Reranker (khoảng 2,3 GB). Câu hỏi không phải tiếng Anh được dịch sang tiếng Anh để tìm bằng cả hai câu; đặt `translate_question: false` để tắt. Đặt `rerank_enabled: false` nếu cần giảm bộ nhớ hoặc độ trễ. `RERANK_ENABLED` trong `.env` thay giá trị này cho riêng một máy. Xem [báo cáo giai đoạn 7](docs/reports/PHASE7_REPORT.md).
 - `config/verification.yaml` quản lý bước đối chiếu câu trả lời với nguồn. `enabled: false` tắt bước này và cho SSE phát chữ ngay khi mô hình sinh ra.
@@ -119,6 +120,26 @@ Mọi API trả lỗi dạng `{"error":{"code","message","trace_id"}}`. Client d
 Để mô tả ảnh tùy chọn, tải mô hình đã cấu hình bằng `.venv/bin/python -m app.prepare_vision`. Sau đó gửi `caption_images=true` khi tải tài liệu hoặc dùng `--caption-images` với CLI. API `GET /v1/documents/{id}/assets` trả mô tả và trang nguồn, còn `GET /v1/documents/{id}/assets/{asset_id}` trả ảnh. Mô tả có thể sai và hiện được lưu riêng khỏi căn cứ hỏi đáp.
 
 API query nhận thêm `filters` với `document_ids` và `metadata` để thu hẹp tìm kiếm. Ví dụ `{"question":"RAG là gì?","filters":{"metadata":{"category":"manual"}}}`.
+
+### Cấu hình riêng cho từng bản
+
+Không sửa `config/` trên máy chủ, vì lần cập nhật sau sẽ xung đột. Tạo thư mục riêng, chỉ ghi phần cần đổi, rồi đặt `CONFIG_DIR` là đường dẫn tuyệt đối của nó:
+
+```text
+my-config/
+├── retrieval.yaml          context_top_k: 4
+└── prompts/rag_answer.md   thay cả prompt cùng tên
+```
+
+- Mục không ghi thì giữ mặc định. Danh sách được thay cả, không nối thêm. `RERANK_ENABLED` trong `.env` vẫn được ưu tiên hơn.
+- Chỉ thêm mục mới, hoặc xóa bằng `null`, trong `datasets` của `datasets.yaml`, và `prices`, `groq.model_options` của `models.yaml`. Ví dụ bỏ dữ liệu mẫu: `datasets: {sales_demo: null}`.
+- Sai tên file, tên mục hoặc kiểu dữ liệu thì API không khởi động. Kiểm tra trước, rồi khởi động lại API để áp dụng:
+
+```bash
+.venv/bin/python -m app.config
+```
+
+Chạy hai bản trên một máy: xem [MAC.md](deploy/MAC.md#chạy-thêm-một-bản).
 
 ## Hỏi dữ liệu dạng bảng
 
