@@ -223,6 +223,7 @@ Danh sách này khớp với `app/errors.py`, có kiểm thử tự động đ�
 | 422 | `VALIDATION_ERROR` | Dữ liệu gửi lên không hợp lệ. |
 | 429 | `RATE_LIMITED` | Yêu cầu đang vượt giới hạn, vui lòng thử lại sau. |
 | 429 | `GUEST_LIMIT_REACHED` | Hôm nay đã hết lượt hỏi cho khách. Vui lòng đăng nhập để hỏi tiếp. |
+| 429 | `GUEST_ADDRESS_LIMIT_REACHED` | Hôm nay mạng của bạn đã hết lượt hỏi cho khách. Vui lòng đăng nhập để hỏi tiếp. |
 | 500 | `INTERNAL_ERROR` | Hệ thống gặp lỗi, vui lòng thử lại sau. |
 | 502 | `UPSTREAM_BAD_RESPONSE` | Mô hình trả về kết quả không hợp lệ, vui lòng thử lại. |
 | 502 | `UPSTREAM_ERROR` | Dịch vụ mô hình gặp lỗi, vui lòng thử lại sau. |
@@ -309,6 +310,7 @@ Tắt theo mặc định. Khi đặt `GUEST_QUESTIONS=true`, `/v1/query` và `/v
 - Gửi `filters` thì nhận 401, vì khách không được chọn hay dò tài liệu.
 - Token sai hoặc hết hạn vẫn nhận 401, không được coi là khách.
 - Mọi khách dùng chung `GUEST_DAILY_LIMIT` câu mỗi ngày, mặc định 50, tính lại lúc 0 giờ Việt Nam. Hết lượt thì nhận `429 GUEST_LIMIT_REACHED`, không kèm `Retry-After`. Câu bị từ chối trước khi xử lý không bị tính; câu gặp lỗi mô hình vẫn bị tính.
+- Khi đặt `GUEST_ADDRESS_DAILY_LIMIT`, mỗi địa chỉ mạng còn có mức riêng trong tổng đó. Hết lượt riêng thì nhận `429 GUEST_ADDRESS_LIMIT_REACHED` và không trừ vào tổng. Các địa chỉ IPv6 cùng dải `/64` tính là một; người dùng chung mạng tính chung. Mặc định không đặt.
 
 Các API khác vẫn cần đăng nhập. Bỏ trích dẫn không che được nội dung: câu trả lời vẫn lấy từ tài liệu public.
 
