@@ -22,6 +22,7 @@ def main():
     scripts.append("010_management.sql")
     scripts.append("011_structured_data.sql")
     scripts.append("012_guest_usage.sql")
+    scripts.append("013_guest_address_usage.sql")
     with Repository(Settings().database_url).connect() as conn:
         for script in scripts:
             conn.execute((ROOT / "migrations" / script).read_text(encoding="utf-8"))
